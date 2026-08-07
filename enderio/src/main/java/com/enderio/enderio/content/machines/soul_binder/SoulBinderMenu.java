@@ -42,8 +42,8 @@ public class SoulBinderMenu extends PoweredMachineMenu<SoulBinderBlockEntity> {
 
         addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_SOUL, 38, 34, Slot.Section.INPUT));
         addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_OTHER, 59, 34, Slot.Section.SECOND_INPUT));
-        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(0), 112, 34, Slot.Section.RESULT));
-        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(1), 134, 34, Slot.Section.RESULT));
+        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUTS.slot(0), 112, 34, Slot.Section.RESULT));
+        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUTS.slot(1), 134, 34, Slot.Section.RESULT));
 
         addPlayerInventorySlots(8, 105);
     }
