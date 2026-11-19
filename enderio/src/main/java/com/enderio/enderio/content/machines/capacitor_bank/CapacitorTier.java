@@ -4,21 +4,20 @@ import com.enderio.enderio.config.machines.MachinesConfig;
 import com.enderio.enderio.foundation.block.entity.multienergy.CapacityTier;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-public enum CapacitorTier implements CapacityTier {
+import java.util.List;
 
-    BASIC(MachinesConfig.COMMON.ENERGY.BASIC_CAPACITOR_BANK_CAPACITY),
-    ADVANCED(MachinesConfig.COMMON.ENERGY.ADVANCED_CAPACITOR_BANK_CAPACITY),
-    VIBRANT(MachinesConfig.COMMON.ENERGY.VIBRANT_CAPACITOR_BANK_CAPACITY);
+public record CapacitorTier(String name, ModConfigSpec.IntValue capacity) implements CapacityTier {
 
-    private final ModConfigSpec.IntValue capacity;
-
-    CapacitorTier(ModConfigSpec.IntValue capacity) {
-        this.capacity = capacity;
-    }
+    public static final CapacitorTier BASIC = new CapacitorTier("basic", MachinesConfig.COMMON.ENERGY.BASIC_CAPACITOR_BANK_CAPACITY);
+    public static final CapacitorTier ADVANCED = new CapacitorTier("advanced", MachinesConfig.COMMON.ENERGY.ADVANCED_CAPACITOR_BANK_CAPACITY);
+    public static final CapacitorTier VIBRANT = new CapacitorTier("vibrant", MachinesConfig.COMMON.ENERGY.VIBRANT_CAPACITOR_BANK_CAPACITY);
 
     @Override
     public int getStorageCapacity() {
         return capacity.get();
     }
-}
 
+    public static List<CapacitorTier> values(){
+        return List.of(BASIC, ADVANCED, VIBRANT);
+    }
+}

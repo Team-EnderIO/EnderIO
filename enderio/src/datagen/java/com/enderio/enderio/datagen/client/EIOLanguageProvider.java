@@ -19,6 +19,7 @@ import com.enderio.enderio.content.glass.GlassLang;
 import com.enderio.enderio.content.glass.GlassLighting;
 import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.alloy.AlloySmelterMode;
+import com.enderio.enderio.content.machines.capacitor_bank.CapacitorTier;
 import com.enderio.enderio.content.machines.powered_spawner.PoweredSpawnerMode;
 import com.enderio.enderio.content.tools.ToolsLang;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
@@ -680,14 +681,9 @@ public class EIOLanguageProvider extends LanguageProvider {
         }
 
         // Capacitor Banks
-        for (var entry : EIOBlocks.CAPACITOR_BANKS.entrySet()) {
-            String displayName = switch (entry.getKey()) {
-                case BASIC -> "Basic Capacitor Bank";
-                case ADVANCED -> "Advanced Capacitor Bank";
-                case VIBRANT -> "Vibrant Capacitor Bank";
-            };
-            add(entry.getValue().get(), displayName);
-        }
+        add(EIOBlocks.CAPACITOR_BANKS.get(CapacitorTier.BASIC).get(), "Basic Capacitor Bank");
+        add(EIOBlocks.CAPACITOR_BANKS.get(CapacitorTier.ADVANCED).get(), "Advanced Capacitor Bank");
+        add(EIOBlocks.CAPACITOR_BANKS.get(CapacitorTier.VIBRANT).get(), "Vibrant Capacitor Bank");
     }
 
     private void addFluids() {

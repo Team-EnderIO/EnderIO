@@ -452,7 +452,7 @@ public class EIOBlocks {
     public static final Map<CapacitorTier, DeferredBlock<CapacitorBankBlock>> CAPACITOR_BANKS = Util.make(() -> {
         Map<CapacitorTier, DeferredBlock<CapacitorBankBlock>> banks = new HashMap<>();
         for (CapacitorTier tier : CapacitorTier.values()) {
-            banks.put(tier, capacitorBank(tier.name().toLowerCase(Locale.ROOT) + "_capacitor_bank",
+            banks.put(tier, capacitorBank(tier.name() + "_capacitor_bank",
                 () -> EIOBlockEntities.CAPACITOR_BANKS.get(tier)::get, tier));
         }
         return ImmutableMap.copyOf(banks);
