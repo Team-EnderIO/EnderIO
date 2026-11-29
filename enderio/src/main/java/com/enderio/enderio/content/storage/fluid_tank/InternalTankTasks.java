@@ -41,7 +41,7 @@ public class InternalTankTasks {
 
         // See what fluid is available to drain from the item.
         // We act here because we're acting on a copy of the input.
-        FluidStack availableFluid = fluidHandlerItem.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.SIMULATE);
+        FluidStack availableFluid = fluidHandlerItem.drain(Integer.MAX_VALUE, IFluidHandler.FluidAction.EXECUTE);
 
         // See if we can insert this fluid into the block's tank.
         int filled = tank.fill(blockEntity, availableFluid, IFluidHandler.FluidAction.SIMULATE);
