@@ -37,14 +37,14 @@ public class SoulBinderMenu extends PoweredMachineMenu<SoulBinderBlockEntity> {
     }
 
     private void addSlots() {
-        addCapacitorSlot(12, 60);
+        addCapacitorSlot(8, 68);
 
         addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_SOUL, 38, 34));
         addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_OTHER, 59, 34));
         addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(0), 112, 34));
         addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(1), 134, 34));
 
-        addPlayerInventorySlots(8, 84);
+        addPlayerInventorySlots(8, 105);
     }
 
     public float getCraftingProgress() {
