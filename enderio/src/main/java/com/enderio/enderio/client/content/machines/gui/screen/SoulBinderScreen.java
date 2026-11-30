@@ -18,7 +18,7 @@ import net.minecraft.world.entity.player.Inventory;
 public class SoulBinderScreen extends MachineScreen<SoulBinderMenu> {
 
     public static final Identifier BG_TEXTURE = EnderIO.id("textures/gui/screen/soul_binder.png");
-    private static final Identifier PROGRESS = EnderIO.id("screen/powered_spawner/capture_progress");
+    private static final Identifier PROGRESS = EnderIO.id("screen/soul_binder/progress");
     private static final int WIDTH = 176;
     private static final int HEIGHT = 186;
 
