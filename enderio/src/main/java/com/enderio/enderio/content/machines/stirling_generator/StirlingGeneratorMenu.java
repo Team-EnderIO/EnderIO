@@ -28,11 +28,11 @@ public class StirlingGeneratorMenu extends PoweredMachineMenu<StirlingGeneratorB
     }
 
     private void addSlots() {
-        addCapacitorSlot(12, 60);
+        addCapacitorSlot(8, 68);
 
         addSlot(new MachineSlot(getMachineInventory(), StirlingGeneratorBlockEntity.FUEL, 80, 34));
 
-        addPlayerInventorySlots(8, 84);
+        addPlayerInventorySlots(8, 105);
     }
 
     public float getBurnProgress() {
