@@ -4,8 +4,8 @@ import com.enderio.core.common.util.TooltipUtil;
 import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.client.content.machines.gui.screen.base.MachineScreen;
 import com.enderio.enderio.client.content.machines.gui.widget.ActivityWidget;
-import com.enderio.enderio.client.content.machines.gui.widget.CapacitorEnergyWidget;
-import com.enderio.enderio.client.foundation.widgets.ProgressWidget;
+import com.enderio.enderio.client.content.machines.gui.widget.NewCapacitorEnergyWidget;
+import com.enderio.enderio.client.foundation.widgets.NewProgressWidget;
 import com.enderio.enderio.client.foundation.widgets.RedstoneControlPickerWidget;
 import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.stirling_generator.StirlingGeneratorMenu;
@@ -23,27 +23,33 @@ import java.text.DecimalFormat;
 public class StirlingGeneratorScreen extends MachineScreen<StirlingGeneratorMenu> {
     private static final DecimalFormat FORMAT = new DecimalFormat("0.00");
     public static final Identifier BG_TEXTURE = EnderIO.id("textures/gui/screen/stirling_generator.png");
+    private static final Identifier PROGRESS_SPRITE = EnderIO.id("screen/stirling_generator/burn_progress");
     private static final int WIDTH = 176;
-    private static final int HEIGHT = 166;
+    private static final int HEIGHT = 186;
 
     public StirlingGeneratorScreen(StirlingGeneratorMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, WIDTH, HEIGHT);
+
+        shouldRenderLabels = true;
+
+        titleLabelY = 6 + 2;
+        inventoryLabelY = 94;
     }
 
     @Override
     protected void init() {
         super.init();
+        centerAlignTitleLabelX();
 
-        addRenderableOnly(new ProgressWidget.BottomUp(BG_TEXTURE, menu::getBurnProgress, getGuiLeft() + 80,
-                getGuiTop() + 52, 14, 14, 176, 0));
+        addRenderableOnly(NewProgressWidget.bottomUp(leftPos + 80, topPos + 52, 14, 14, PROGRESS_SPRITE,
+            menu::getBurnProgress, true));
 
-        addRenderableOnly(new CapacitorEnergyWidget(16 + leftPos, 14 + topPos, 9, 42, menu::getEnergyStorage,
-                menu::isCapacitorInstalled));
+        addRenderableOnly(new NewCapacitorEnergyWidget(7 + leftPos, 6 + topPos, menu::getEnergyStorage, menu::isCapacitorInstalled));
 
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 6 - 16, topPos + 6,
                 menu::getRedstoneControl, menu::setRedstoneControl, EIOCommonLang.REDSTONE_MODE));
 
-        addRenderableWidget(new ActivityWidget(leftPos + imageWidth - 6 - 16, topPos + 16 * 4, menu::getMachineStates));
+        addRenderableWidget(new ActivityWidget(leftPos + 153, topPos + 68, menu::getMachineStates, true));
 
         var overlay = addIOConfigOverlay(1, leftPos + 7, topPos + 83, 162, 76);
         addIOConfigButton(leftPos + imageWidth - 6 - 16, topPos + 24, overlay);
@@ -62,9 +68,9 @@ public class StirlingGeneratorScreen extends MachineScreen<StirlingGeneratorMenu
         float efficiency = menu.getBlockEntity().getFuelEfficiency();
         MutableComponent gen = TooltipUtil.withArgs(MachinesLang.GENERATING, FORMAT.format(genRate));
         MutableComponent eff = TooltipUtil.withArgs(MachinesLang.FUEL_EFFICIENCY, (int) efficiency);
-        graphics.text(font, gen, imageWidth / 2 - font.width(gen.getString()) / 2, 9, CommonColors.DARK_GRAY, false);
+        graphics.text(font, gen, imageWidth / 2 - font.width(gen.getString()) / 2, 68, CommonColors.DARK_GRAY, false);
         if (menu.getBlockEntity().isCapacitorInstalled()) {
-            graphics.text(font, eff, imageWidth / 2 - font.width(eff.getString()) / 2, 9 + font.lineHeight + 2,
+            graphics.text(font, eff, imageWidth / 2 - font.width(eff.getString()) / 2, 68 + font.lineHeight + 2,
                 CommonColors.DARK_GRAY, false);
         }
     }
