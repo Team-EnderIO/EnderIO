@@ -29,35 +29,62 @@ public class ExperienceRodTests {
             .set(0, 0, 0, EIOBlocks.FLUID_TANK.get().defaultBlockState()));
 
         test.onGameTest(EnderGameTestHelper.class, helper -> {
-            var player = helper.makeMockPlayer(GameType.SURVIVAL);
-            var xpJuice = EIOFluids.XP_JUICE.source().get();
-
             // Exactly the amount the rod asks for in one use: the next level's worth of XP.
-            int xpStored = player.getXpNeededForNextLevel();
+            int xpStored = ExperienceUtil.getXpNeededForNextLevel(0);
             int fluidStored = xpStored * ExperienceUtil.EXP_TO_FLUID;
 
-            helper.startSequence()
-                .thenExecute(() -> helper.fillContainer(0, 1, 0, new FluidStack(xpJuice, fluidStored)))
-                .thenExecute(() -> {
-                    var rod = new ItemStack(EIOItems.EXPERIENCE_ROD.get());
-                    var pos = helper.absolutePos(new BlockPos(0, 1, 0));
-                    var hit = new BlockHitResult(pos.getCenter(), Direction.UP, pos, false);
-                    rod.getItem().onItemUseFirst(rod, new UseOnContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, rod, hit));
-                })
-                .thenExecute(() -> {
-                    long fluidLeft = helper.getAmountInHandler(0, 1, 0, xpJuice);
-                    long xpRemoved = (fluidStored - fluidLeft) / ExperienceUtil.EXP_TO_FLUID;
-
-                    if (xpRemoved <= 0) {
-                        throw new GameTestAssertException("The experience rod did not take any XP from the tank");
-                    }
-
-                    if (player.totalExperience != xpRemoved) {
-                        throw new GameTestAssertException(xpRemoved + " XP was removed from the tank but the player received "
-                            + player.totalExperience);
-                    }
-                })
-                .thenSucceed();
+            runRodScenario(helper, fluidStored, xpStored, 0);
         });
+    }
+
+    @GameTest
+    @TestHolder(description = "The experience rod must leave any fractional XP in the tank rather than losing it.")
+    public static void experienceRodKeepsFractionalXp(final DynamicTest test) {
+        test.registerGameTestTemplate(() -> StructureTemplateBuilder.withSize(1, 1, 1)
+            .set(0, 0, 0, EIOBlocks.FLUID_TANK.get().defaultBlockState()));
+
+        test.onGameTest(EnderGameTestHelper.class, helper -> {
+            // A fresh player asks for 7 XP (140 mB). Store 1 mB less than that (139 mB).
+            // Only whole XP points can be taken: 6 XP (120 mB), leaving 19 mB in the tank.
+            int xpRequested = ExperienceUtil.getXpNeededForNextLevel(0);
+            runRodScenario(helper, xpRequested * ExperienceUtil.EXP_TO_FLUID - 1, xpRequested - 1, ExperienceUtil.EXP_TO_FLUID - 1);
+        });
+    }
+
+    /**
+     * Fills the tank, uses the experience rod on it with a fresh player and checks the outcome.
+     */
+    private static void runRodScenario(EnderGameTestHelper helper, int fluidStored, int expectedXp, int expectedFluidLeft) {
+        var player = helper.makeMockPlayer(GameType.SURVIVAL);
+        var xpJuice = EIOFluids.XP_JUICE.source().get();
+
+        helper.startSequence()
+            .thenExecute(() -> helper.fillContainer(0, 1, 0, new FluidStack(xpJuice, fluidStored)))
+            .thenExecute(() -> {
+                var rod = new ItemStack(EIOItems.EXPERIENCE_ROD.get());
+                var pos = helper.absolutePos(new BlockPos(0, 1, 0));
+                var hit = new BlockHitResult(pos.getCenter(), Direction.UP, pos, false);
+                rod.getItem().onItemUseFirst(rod, new UseOnContext(helper.getLevel(), player, InteractionHand.MAIN_HAND, rod, hit));
+            })
+            .thenExecute(() -> {
+                long fluidLeft = helper.getAmountInHandler(0, 1, 0, xpJuice);
+                long fluidRemoved = fluidStored - fluidLeft;
+
+                // Compare fluid directly so a lost fractional remainder can't hide behind integer division.
+                if (fluidRemoved != (long) player.totalExperience * ExperienceUtil.EXP_TO_FLUID) {
+                    throw new GameTestAssertException(fluidRemoved + " mB was removed from the tank but the player received "
+                        + player.totalExperience + " XP (" + player.totalExperience * ExperienceUtil.EXP_TO_FLUID + " mB)");
+                }
+
+                if (player.totalExperience != expectedXp) {
+                    throw new GameTestAssertException("Expected the player to receive " + expectedXp + " XP but they received "
+                        + player.totalExperience);
+                }
+
+                if (fluidLeft != expectedFluidLeft) {
+                    throw new GameTestAssertException("Expected " + expectedFluidLeft + " mB to remain in the tank but found " + fluidLeft);
+                }
+            })
+            .thenSucceed();
     }
 }
