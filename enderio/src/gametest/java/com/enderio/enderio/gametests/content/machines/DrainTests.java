@@ -5,6 +5,7 @@ import com.enderio.enderio.foundation.attachment.ActionRange;
 import com.enderio.enderio.gametests.util.EnderGameTestHelper;
 import com.enderio.enderio.init.EIOBlocks;
 import com.enderio.enderio.init.EIOItems;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.world.level.block.Blocks;
@@ -21,7 +22,8 @@ public class DrainTests {
     @TestHolder(description = "The drain must not destroy waterlogged blocks in its range.")
     public static void drainKeepsWaterloggedBlocks(final DynamicTest test) {
         test.registerGameTestTemplate(() -> {
-            // A sealed stone basin with one water source (under the drain) and one waterlogged slab next to it.
+            // A sealed stone basin with one water source (under the drain) and one waterlogged slab diagonal to it,
+            // so the slab can't be refilled by the source.
             var builder = StructureTemplateBuilder.withSize(5, 3, 5);
             for (int x = 0; x < 5; x++) {
                 for (int z = 0; z < 5; z++) {
@@ -32,7 +34,7 @@ public class DrainTests {
 
             return builder
                 .set(2, 1, 2, Blocks.WATER.defaultBlockState())
-                .set(2, 1, 3, Blocks.OAK_SLAB.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true))
+                .set(1, 1, 1, Blocks.OAK_SLAB.defaultBlockState().setValue(BlockStateProperties.WATERLOGGED, true))
                 .set(2, 2, 2, EIOBlocks.DRAIN.get().defaultBlockState());
         });
 
@@ -54,7 +56,11 @@ public class DrainTests {
                     if (helper.getAmountInHandler(2, 3, 2, Fluids.WATER) < 1000) {
                         throw new GameTestAssertException("Waiting for the drain to collect a bucket of water");
                     }
-                }).thenExecute(() -> helper.assertBlockPresent(Blocks.OAK_SLAB, 2, 2, 3)).thenSucceed();
+                }).thenExecute(() -> {
+                    // The slab is the only other source, so it is drained first: it must remain, but no longer be waterlogged.
+                    helper.assertBlockPresent(Blocks.OAK_SLAB, 1, 2, 1);
+                    helper.assertBlockProperty(new BlockPos(1, 2, 1), BlockStateProperties.WATERLOGGED, false);
+                }).thenSucceed();
         });
     }
 }

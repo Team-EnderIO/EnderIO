@@ -183,7 +183,8 @@ public class InternalTankTasks {
         int xpAmount = (int) Math.floor(damage / tool.getXpRepairRatio());
         int fluidAmount = xpAmount * ExperienceUtil.EXP_TO_FLUID;
         if (fluidAmount <= 0) {
-            // Nothing to repair, leave the tank and tool untouched.
+            // Nothing to repair (undamaged, or damage too small to cost any XP).
+            // Intentionally leave the tool in the input slot and the tank untouched.
             return;
         }
 

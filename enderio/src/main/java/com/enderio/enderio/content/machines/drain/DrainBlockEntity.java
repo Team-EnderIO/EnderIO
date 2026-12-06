@@ -159,6 +159,13 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
     }
 
     public void drainFluids() {
+        // If the previous scan ran off the end without consuming anything (e.g. the block below can't be drained),
+        // restart from the beginning so we don't stall forever.
+        if (currentIndex >= positions.size()) {
+            currentIndex = 0;
+            fluidFound = false;
+        }
+
         int stop = Math.min(currentIndex + getRange(), positions.size());
         while (currentIndex < stop) {
             if (currentIndex >= positions.size()) {

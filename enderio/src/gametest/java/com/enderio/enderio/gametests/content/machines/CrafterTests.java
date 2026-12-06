@@ -49,6 +49,15 @@ public class CrafterTests {
                 if (output.getCount() > output.getMaxStackSize()) {
                     throw new GameTestAssertException("Output holds " + output.getCount() + " oak signs, which only stack to " + output.getMaxStackSize());
                 }
+
+                // Make room for exactly one more craft
+                CrafterBlockEntity.OUTPUT.setStackInSlot(crafter.getInventory(), new ItemStack(Items.OAK_SIGN, 13));
+            }).thenExecuteAfter(45, () -> {
+                // Ensure the crafter still merges into the output when there is space
+                var output = CrafterBlockEntity.OUTPUT.getItemStack(crafter);
+                if (output.getCount() != 16) {
+                    throw new GameTestAssertException("Expected 16 oak signs after merging a craft, but output holds " + output.getCount());
+                }
             }).thenSucceed();
         });
     }
