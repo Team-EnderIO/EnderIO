@@ -3,7 +3,6 @@ package com.enderio.enderio.compat.jei_machines_to_merge.category;
 import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.api.soul.Soul;
 import com.enderio.enderio.api.soul.SoulBoundUtils;
-import com.enderio.enderio.client.content.machines.gui.screen.SoulBinderScreen;
 import com.enderio.enderio.compat.jei.JEILang;
 import com.enderio.enderio.compat.jei.JEIUtils;
 import com.enderio.enderio.compat.jei_machines_to_merge.util.MachineRecipeCategory;
@@ -44,11 +43,13 @@ public class SoulBindingCategory extends MachineRecipeCategory<RecipeHolder<Soul
     public static final IRecipeType<RecipeHolder<SoulBindingRecipe>> TYPE = JEIUtils.createRecipeType(EnderIO.MOD_ID,
             "soul_binding", SoulBindingRecipe.class);
 
+    public static final Identifier BG_TEXTURE = EnderIO.id("textures/gui/viewer/soul_binder.png");
+
     private final IDrawable background;
     private final IDrawable icon;
 
     public SoulBindingCategory(IGuiHelper guiHelper) {
-        this.background = guiHelper.createDrawable(SoulBinderScreen.BG_TEXTURE, 35, 30, 118, 44);
+        this.background = guiHelper.createDrawable(BG_TEXTURE, 0, 0, 118, 44);
         this.icon = guiHelper.createDrawableItemStack(new ItemStack(EIOBlocks.SOUL_BINDER.get()));
     }
 
