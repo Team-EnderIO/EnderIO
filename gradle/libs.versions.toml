@@ -13,8 +13,8 @@ graphlib = { strictly = "[3.0.4, 3.1)", prefer = "3.0.5" }
 ftbLibrary = { strictly = "[26.1.1.1-SNAPSHOT, 26.2)", prefer = "26.1.1.1-SNAPSHOT" }
 ftbUltimine = { strictly = "[26.1, 26.2)", prefer = "26.1.0.1-SNAPSHOT" }
 curios = "15.0.0-beta.1+26.1"
-sodium = "mc1.21.1-0.6.13-neoforge"
-iris = "1.8.12+1.21.1-neoforge"
+sodium = "mc26.1.2-0.9.2-neoforge"
+iris = "1.11.4+26.1-neoforge"
 mockito = "5.23.0"
 
 [libraries]
