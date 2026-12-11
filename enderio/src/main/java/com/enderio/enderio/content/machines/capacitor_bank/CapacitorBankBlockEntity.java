@@ -180,10 +180,6 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
         if (isValidPushTargetCacheDirty) {
             validPushTargetCache.clear();
             for (Direction side : Direction.values()) {
-                if (side == Direction.UP) {
-                    continue;
-                }
-
                 var cache = energyStorageCaches.computeIfAbsent(side, ignored -> BlockCapabilityCache.create(
                     Capabilities.EnergyStorage.BLOCK,
                     serverLevel,
