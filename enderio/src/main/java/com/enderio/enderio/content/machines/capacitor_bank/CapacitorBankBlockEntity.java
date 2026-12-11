@@ -153,6 +153,17 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
     }
 
     @Override
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+
+        if (level instanceof ServerLevel serverLevel) {
+            var data = CapacitorBankSavedData.get(serverLevel);
+            this.node.unload();
+            data.returnNode(this.getBlockPos(), this.node);
+        }
+    }
+
+    @Override
     public void neighborChanged(Block neighborBlock, BlockPos neighborPos) {
         super.neighborChanged(neighborBlock, neighborPos);
 
