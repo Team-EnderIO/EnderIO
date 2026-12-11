@@ -48,8 +48,11 @@ public class CapacitorBankNode implements INetworkNode<CapacitorBankNetwork, Cap
         this.blockEntity = null;
     }
 
-    public int getMaxEnergyStored() {
-        return blockEntity.tier().getStorageCapacity();
+    public long getMaxEnergyStored() {
+        if (hasBlockEntity()) {
+            return blockEntity.tier().getStorageCapacity();
+        }
+        return savedCapacity;
     }
 
     @Nullable
