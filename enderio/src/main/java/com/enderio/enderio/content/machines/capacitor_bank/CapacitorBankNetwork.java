@@ -18,6 +18,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +41,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
     private long totalEnergyStored;
     private long totalMaxEnergyStored;
     private long energyToDistribute;
-    private List<BlockPos> positions = new ArrayList<>();
+    private Set<BlockPos> positions = new HashSet<>();
     private long lastSync;
 
     //Map to keep track if IO for each position and side
@@ -86,7 +87,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
     }
 
     public List<BlockPos> positions() {
-        return positions;
+        return List.copyOf(positions);
     }
 
     public long getAddedEnergy() {
@@ -280,10 +281,6 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
 
     @Override
     protected void onNodeAdded(CapacitorBankNode node) {
-        if (!node.hasBlockEntity()) {
-            return;
-        }
-
         totalMaxEnergyStored = Mth.clamp(totalMaxEnergyStored + node.getMaxEnergyStored(),0, Long.MAX_VALUE);
         if (positions == null) { //This is called in init when it's not ready yet, so just wait
             return;
@@ -328,35 +325,38 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
     protected void onGraphSplit(Set<CapacitorBankNetwork> newGraphs) {
         long energy = this.getTotalEnergyStored();
         long capacity = this.getTotalMaxEnergyStored();
+        this.positions.clear();
+        this.positions.addAll(nodes().stream().map(CapacitorBankNode::getPos).toList());
+        ServerLevel level = getLevel();
         for (CapacitorBankNetwork n : newGraphs) {
             n.uuid = UUID.randomUUID();
-            n.positions = new ArrayList<>();
+            n.positions = new HashSet<>();
             n.positions.addAll(n.nodes().stream().map(CapacitorBankNode::getPos).toList());
             n.setRedstoneControl(this.redstoneControl);
             n.markDirty();
 
-            Iterator<CapacitorBankNode> it = n.nodes().iterator();
-
-            if (it.hasNext()) {
-                CapacitorBankNode node = it.next();
-
-                if (node.getBlockEntity().getLevel() instanceof ServerLevel level) {
-                    CapacitorBankSavedData.onNetworkCreated(level, n);
-                }
+            if (level != null) { //Should not happen, this means an unloaded network is split
+                CapacitorBankSavedData.onNetworkCreated(level, n);
             }
 
-            capacity += n.getTotalMaxEnergyStored();
             this.totalMaxEnergyStored -= n.getTotalMaxEnergyStored();
         }
 
         for (CapacitorBankNetwork n : newGraphs) {
             long toShare = energy * n.getTotalMaxEnergyStored() / capacity;
-            n.totalEnergyStored = toShare;
-            energy -= toShare;
+            n.totalEnergyStored = Mth.clamp(toShare,0, n.getTotalMaxEnergyStored());
+            energy -= n.totalEnergyStored;
         }
 
-        this.positions.addAll(nodes().stream().map(CapacitorBankNode::getPos).toList());
-        this.totalEnergyStored = energy;
+        this.totalEnergyStored = Mth.clamp(energy,0, this.getTotalMaxEnergyStored());
+        this.totalMaxEnergyStored = Mth.clamp(getTotalMaxEnergyStored(),0, Long.MAX_VALUE);
+        this.markDirty();
+    }
+
+    @Nullable
+    private ServerLevel getLevel() {
+        var node = nodes().stream().filter(CapacitorBankNode::hasBlockEntity).findAny().orElse(null);
+        return node == null? null:  (ServerLevel) node.getBlockEntity().getLevel();
     }
 
     public record SidedPos(BlockPos pos, @Nullable Direction side) {}
