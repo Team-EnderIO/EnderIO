@@ -31,7 +31,10 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ArmorStandItem;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.HangingEntityItem;
+import net.minecraft.world.item.ItemFrameItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -359,7 +362,9 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
         }
 
         if (player.getMainHandItem().getItem() instanceof BlockItem
-            || player.getOffhandItem().getItem() instanceof BlockItem) {
+            || player.getOffhandItem().getItem() instanceof BlockItem
+            || placesHangingEntityOrStand(player.getMainHandItem())
+            || placesHangingEntityOrStand(player.getOffhandItem())) {
             return false;
         }
 
@@ -372,6 +377,16 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
         setChanged();
         level.sendBlockUpdated(getBlockPos(), getBlockState(), getBlockState(), Block.UPDATE_ALL);
         return true;
+    }
+
+    /**
+     * Items that spawn an entity on a block face, such as item frames, paintings and armor stands, use the same
+     * shift-right-click that cycles the display mode. They are not {@link BlockItem}s, so they need their own check.
+     */
+    private static boolean placesHangingEntityOrStand(ItemStack stack) {
+        return stack.getItem() instanceof ItemFrameItem
+            || stack.getItem() instanceof HangingEntityItem
+            || stack.getItem() instanceof ArmorStandItem;
     }
 
     @Override
