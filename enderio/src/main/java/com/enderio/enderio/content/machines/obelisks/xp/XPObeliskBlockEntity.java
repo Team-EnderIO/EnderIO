@@ -1,5 +1,6 @@
 package com.enderio.enderio.content.machines.obelisks.xp;
 
+import com.enderio.core.common.storage.ExternalResourceStorageView;
 import com.enderio.core.common.storage.FluidStorage;
 import com.enderio.core.common.storage.layout.FluidStorageLayout;
 import com.enderio.core.common.storage.layout.SlotTemplates;
@@ -37,7 +38,7 @@ import org.slf4j.Logger;
 public class XPObeliskBlockEntity extends MachineBlockEntity {
 
     public static final ICapabilityProvider<XPObeliskBlockEntity, Direction, ResourceHandler<FluidResource>> FLUID_HANDLER_PROVIDER = (be,
-        side) -> be.fluidStorage != null ? SidedResourceHandler.of(be.fluidStorage, side, be) : null;
+        side) -> be.fluidStorage != null ? SidedResourceHandler.of(new ExternalResourceStorageView<>(be.fluidStorage), side, be) : null;
 
     public static final SingleResourceSlotKey<FluidResource> TANK_SLOT = new SingleResourceSlotKey<>();
 
@@ -66,7 +67,7 @@ public class XPObeliskBlockEntity extends MachineBlockEntity {
                 // Convert into XP Juice - allow any XP fluid type to be inserted but normalize to the current fluid
                 if (isValid(index, resource)) {
                     var currentFluid = getResource(index);
-                    if (currentFluid.getFluid() == Fluids.EMPTY || resource.getFluid().isSame(currentFluid.getFluid())) {
+                    if (currentFluid.isEmpty() || resource.equals(currentFluid)) {
                         return super.insert(index, resource, amount, transaction);
                     } else {
                         // Insert the same amount but as the current fluid type
@@ -139,7 +140,7 @@ public class XPObeliskBlockEntity extends MachineBlockEntity {
         // Drain the fluid
         int drained;
         try (Transaction transaction = Transaction.openRoot()) {
-            drained = fluidStorage.extract(TANK_SLOT, FluidResource.of(currentFluid.getFluid()), cappedVolume, transaction);
+            drained = fluidStorage.extract(TANK_SLOT, FluidResource.of(currentFluid), cappedVolume, transaction);
             transaction.commit();
         }
 

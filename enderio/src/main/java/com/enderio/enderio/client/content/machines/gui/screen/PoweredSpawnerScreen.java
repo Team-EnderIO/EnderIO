@@ -64,7 +64,7 @@ public class PoweredSpawnerScreen extends MachineScreen<PoweredSpawnerMenu> {
         addRenderableWidget(new PoweredSpawnerModeWidget(leftPos + imageWidth - 6 - 16 - 18, topPos + 6, menu::getMode,
                 menu::setMode, MachinesLang.POWERED_SPAWNER_MODE));
 
-        addRenderableWidget(new ActivityWidget(152 + leftPos, 68 + topPos, menu::getMachineStates));
+        addRenderableWidget(new ActivityWidget(leftPos + 153, topPos + 68, menu::getMachineStates, true));
 
         var overlay = addIOConfigOverlay(1, leftPos + 7, topPos + 93, 162, 87);
         addIOConfigButton(leftPos + imageWidth - 6 - 16, topPos + 6 + (16 + 2) * 2, overlay);

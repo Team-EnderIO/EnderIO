@@ -39,7 +39,7 @@ public class PoweredSpawnerMenu extends PoweredMachineMenu<PoweredSpawnerBlockEn
     }
 
     private void addSlots() {
-        addCapacitorSlot(8, 67);
+        addCapacitorSlot(8, 68);
 
         addSlot(new SpawnerSlot(getMachineInventory(), PoweredSpawnerBlockEntity.INPUT, 54, 42));
         addSlot(new SpawnerSlot(getMachineInventory(), PoweredSpawnerBlockEntity.OUTPUT, 105, 42));

@@ -8,6 +8,8 @@ public class BaseClientConfig {
     public final ModConfigSpec.BooleanValue ANCHORS_USE_ICON_AS_BLOCK;
     public final ModConfigSpec.BooleanValue NOSTALGIC_SOUL_NAME_OVERLAY;
     public final ModConfigSpec.BooleanValue SOUL_NAME_OVERLAY_FALLBACK;
+    public final ModConfigSpec.ConfigValue<String> ANCHORS_BACKGROUND_COLOR;
+    public final ModConfigSpec.ConfigValue<String> ANCHORS_ACTIVE_COLOR;
 
     public BaseClientConfig(ModConfigSpec.Builder builder) {
         builder.push("behavior");
@@ -22,6 +24,10 @@ public class BaseClientConfig {
             .define("nostalgicSoulNameOverlay", false);
         SOUL_NAME_OVERLAY_FALLBACK = builder.comment("Fall back onto the classic blue text overlay if no spawn egg exists for the stored mob.")
             .define("soulNameOverlayFallback", true);
+        ANCHORS_BACKGROUND_COLOR = builder.comment("The color of the travel anchor background")
+            .define("anchorBackgroundColor", "0B4D42");
+        ANCHORS_ACTIVE_COLOR = builder.comment("The color of the travel anchor background when selected")
+            .define("anchorActiveColor", "55FFFF");
         builder.pop();
     }
 }

@@ -1,5 +1,6 @@
 package com.enderio.enderio.content.machines.soul_binder;
 
+import com.enderio.core.common.storage.ExternalResourceStorageView;
 import com.enderio.core.common.storage.FluidStorage;
 import com.enderio.core.common.storage.layout.FluidStorageLayout;
 import com.enderio.core.common.storage.layout.ItemStorageLayout;
@@ -69,7 +70,7 @@ public class SoulBinderBlockEntity extends PoweredMachineBlockEntity {
             MachinesConfig.COMMON.ENERGY.SOUL_BINDER_USAGE);
 
     public static final ICapabilityProvider<SoulBinderBlockEntity, Direction, ResourceHandler<FluidResource>> FLUID_HANDLER_PROVIDER = (be,
-        side) -> be.fluidStorage != null ? SidedResourceHandler.of(be.fluidStorage, side, be) : null;
+        side) -> be.fluidStorage != null ? SidedResourceHandler.of(new ExternalResourceStorageView<>(be.fluidStorage), side, be) : null;
 
     public static final int TANK_CAPACITY = 10000;
 
@@ -112,7 +113,7 @@ public class SoulBinderBlockEntity extends PoweredMachineBlockEntity {
                 // Convert into XP Juice - allow any XP fluid type to be inserted but normalize to the current fluid
                 if (isValid(index, resource)) {
                     var currentFluid = getResource(index);
-                    if (currentFluid.getFluid() == Fluids.EMPTY || resource.getFluid().isSame(currentFluid.getFluid())) {
+                    if (currentFluid.isEmpty() || resource.equals(currentFluid)) {
                         return super.insert(index, resource, amount, transaction);
                     } else {
                         // Insert the same amount but as the current fluid type
@@ -274,7 +275,7 @@ public class SoulBinderBlockEntity extends PoweredMachineBlockEntity {
                 FluidStack currentFluid = getStoredFluid();
                 if (!currentFluid.isEmpty() && toExtract > 0) {
                     try (Transaction transaction = Transaction.openRoot()) {
-                        fluidStorage.extract(TANK_SLOT, FluidResource.of(currentFluid.getFluid()), toExtract, transaction);
+                        fluidStorage.extract(TANK_SLOT, FluidResource.of(currentFluid), toExtract, transaction);
                         transaction.commit();
                     }
                 }
