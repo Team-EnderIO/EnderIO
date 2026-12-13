@@ -1,6 +1,7 @@
 package com.enderio.enderio.datagen.common.loot;
 
 import com.enderio.enderio.EnderIO;
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.content.broken_spawner.BrokenSpawnerLootModifier;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +24,7 @@ import java.util.stream.Stream;
 public class EIOLootModifiersProvider extends GlobalLootModifierProvider {
 
     public EIOLootModifiersProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
-        super(output, registries, EnderIO.MOD_ID);
+        super(output.withModId(EnderIOAPI.MOD_ID), registries);
     }
 
     @Override

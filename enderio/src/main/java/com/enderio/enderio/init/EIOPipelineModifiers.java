@@ -1,4 +1,4 @@
-package com.enderio.enderio.client;
+package com.enderio.enderio.init;
 
 import com.enderio.enderio.EnderIO;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;

@@ -91,8 +91,8 @@ dependencies {
     jarJar(project(":endercore"))
 
     // Include built-in "addons"
-     jarJar(project(":enderio-modded-conduits"))
-     localRuntime(project(":enderio-modded-conduits"))
+     //jarJar(project(":enderio-modded-conduits"))
+     //localRuntime(project(":enderio-modded-conduits"))
 
     // Almost Unified
 //    compileOnly(variantOf(libs.almostUnified) {
@@ -101,7 +101,7 @@ dependencies {
 
     // JEI
     compileOnly(libs.bundles.jeiApi)
-     localRuntime(libs.bundles.jei)
+     //localRuntime(libs.bundles.jei)
 
     // CC: Tweaked
     compileOnly(libs.bundles.ccTweakedApi)
@@ -109,13 +109,13 @@ dependencies {
 
     // Jade for conduit addon
     compileOnly(libs.jade)
-    localRuntime(libs.jade)
+    //localRuntime(libs.jade)
 
     //Athena ctm
-    localRuntime(libs.athena)
+    //localRuntime(libs.athena)
 
     // AE2
-    localRuntime(libs.ae2)
+    //localRuntime(libs.ae2)
 
     // TODO: Re-add Enchantment descriptions if we add enchantments again
 
@@ -124,7 +124,7 @@ dependencies {
         classifier("api")
     })
 
-    localRuntime(libs.mekanism)
+    //localRuntime(libs.mekanism)
 
     //Laserio
 //    compileOnly(libs.laserio)
@@ -140,7 +140,7 @@ dependencies {
 
 	// Curio compat
     compileOnly(libs.curios)
-    localRuntime(libs.curios)
+    //localRuntime(libs.curios)
 
     // Sodium + Iris to test shader compatibility
     compileOnly(libs.iris)

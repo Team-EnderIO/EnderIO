@@ -5,7 +5,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -60,14 +59,7 @@ public abstract class EIOEntityBlock<T extends EIOBlockEntity> extends BaseEntit
 
         if (level.getBlockEntity(pos) instanceof EIOBlockEntity blockEntity) {
             blockEntity.markRedstoneDirty();
-        }
-    }
-
-    @Override
-    public void onNeighborChange(BlockState state, LevelReader level, BlockPos pos, BlockPos neighbor) {
-        super.onNeighborChange(state, level, pos, neighbor);
-        if (level.getBlockEntity(pos) instanceof EIOBlockEntity blockEntity) {
-            blockEntity.onNeighbourBlockChanged(level.getBlockState(neighbor).getBlock(), neighbor);
+            blockEntity.neighbourBlockChanged(neighborBlock);
         }
     }
 }

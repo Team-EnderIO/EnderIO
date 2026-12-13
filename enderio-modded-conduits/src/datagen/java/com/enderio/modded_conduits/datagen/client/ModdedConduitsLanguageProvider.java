@@ -16,7 +16,7 @@ import net.neoforged.neoforge.common.data.LanguageProvider;
 public class ModdedConduitsLanguageProvider extends LanguageProvider {
     
     public ModdedConduitsLanguageProvider(PackOutput output) {
-        super(output, ModdedConduits.MOD_ID, "en_us");
+        super(output.withModId(ModdedConduits.MOD_ID), "en_us");
     }
 
     @Override

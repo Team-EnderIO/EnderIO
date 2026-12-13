@@ -14,14 +14,11 @@ public class ModdedConduitsDataGen {
     // TODO: Modular datagen so missing mods don't matter too much.
     @SubscribeEvent
     public static void onGatherData(GatherDataEvent.Client event) {
-        PackOutput packOutput = event.getGenerator().getPackOutput();
 
+        // TODO 26.4 double check
         // Add language provider
-        event.getGenerator().addProvider(
-            true,
-            new ModdedConduitsLanguageProvider(packOutput)
-        );
+        event.addProvider(ModdedConduitsLanguageProvider::new);
 
-        event.addProvider(new ModdedConduitsItemModelProvider(packOutput));
+        event.addProvider(ModdedConduitsItemModelProvider::new);
     }
 }

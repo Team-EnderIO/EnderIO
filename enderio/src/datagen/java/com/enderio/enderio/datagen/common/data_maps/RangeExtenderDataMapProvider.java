@@ -1,5 +1,6 @@
 package com.enderio.enderio.datagen.common.data_maps;
 
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.foundation.datamap.RangeExtender;
 import com.enderio.enderio.foundation.tag.EIOTags;
 import com.enderio.enderio.init.EIOBlocks;
@@ -17,7 +18,7 @@ public class RangeExtenderDataMapProvider extends DataMapProvider {
     private final Map<Block, Map<TagKey<Block>, Integer>> data = new HashMap<>();
 
     public RangeExtenderDataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider);
+        super(packOutput.withModId(EnderIOAPI.MOD_ID), lookupProvider);
     }
 
     public void addData(TagKey<Block> tag, Block block, int value) {

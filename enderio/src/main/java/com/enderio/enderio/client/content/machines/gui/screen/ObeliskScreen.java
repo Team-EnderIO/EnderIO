@@ -13,6 +13,7 @@ import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import com.enderio.enderio.init.EIOItems;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -20,6 +21,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public abstract class ObeliskScreen<J extends ObeliskBlockEntity<J>, T extends ObeliskMenu<J>>
         extends MachineScreen<T> {
@@ -86,15 +90,23 @@ public abstract class ObeliskScreen<J extends ObeliskBlockEntity<J>, T extends O
     }
 
     @Override
-    protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemstack, Slot slot,
-            @Nullable String countString) {
-        if (menu.getBlockEntity().requiresFilter() && slot.index == 1 && itemstack.isEmpty()) {
-            ItemStack stack = new ItemStack(EIOItems.BASIC_SOUL_FILTER.get());
-            graphics.fakeItem(stack, slot.x, slot.y);
-            graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x80888888);
-        } else {
-            super.renderSlotContents(graphics, itemstack, slot, countString);
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : this.menu.slots) {
+            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                @Override
+                protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                    if (menu.getBlockEntity().requiresFilter() && slot.index == 1 && !slot.hasItem()) {
+                        ItemStack stack = new ItemStack(EIOItems.BASIC_SOUL_FILTER.get());
+                        graphics.fakeItem(stack, slot.x, slot.y);
+                        graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x80888888);
+                    } else {
+                        super.extractWidgetRenderState(graphics);
+                    }
+                }
+            });
         }
-    }
 
+        setSlotWidgets(widgets);
+    }
 }

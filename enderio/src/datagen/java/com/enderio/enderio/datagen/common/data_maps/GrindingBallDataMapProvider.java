@@ -1,5 +1,6 @@
 package com.enderio.enderio.datagen.common.data_maps;
 
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.api.components.GrindingBallData;
 import com.enderio.enderio.init.EIOItems;
 import net.minecraft.core.HolderLookup;
@@ -12,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 public class GrindingBallDataMapProvider extends DataMapProvider {
 
     public GrindingBallDataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider);
+        super(packOutput.withModId(EnderIOAPI.MOD_ID), lookupProvider);
     }
 
     @Override

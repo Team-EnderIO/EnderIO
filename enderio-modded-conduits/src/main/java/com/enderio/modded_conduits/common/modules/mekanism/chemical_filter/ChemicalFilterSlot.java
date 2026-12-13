@@ -15,7 +15,7 @@ import java.util.function.Supplier;
 public class ChemicalFilterSlot extends FilterSlot<ChemicalStack> {
 
     public ChemicalFilterSlot(Supplier<ChemicalStack> getter, Consumer<ChemicalStack> setter, int slot, int x, int y) {
-        super(getter, setter, slot, x, y);
+        super(getter, setter, slot, x, y, Section.CONTAINER);
     }
 
     @Override

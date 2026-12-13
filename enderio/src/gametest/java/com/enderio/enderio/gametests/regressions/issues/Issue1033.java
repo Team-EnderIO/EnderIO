@@ -48,7 +48,7 @@ public class Issue1033 {
             
             helper.startSequence()
                 // Fill tank with XP Juice (1000 mB = 50 XP, enough to repair golden axes)
-                .thenExecute(() -> helper.fillContainer(0, 0, 0, EIOFluids.XP_JUICE.source().get(), 1000))
+                .thenExecute(() -> helper.fillContainer(0, 0, 0, EIOFluids.XP_JUICE.fluid().get(), 1000))
                 
                 // Create first damaged golden axe with mending enchantment
                 .thenExecute(() -> {

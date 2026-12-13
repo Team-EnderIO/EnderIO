@@ -23,7 +23,7 @@ import java.util.concurrent.CompletableFuture;
 public class EIOBlockTagsProvider extends BlockTagsProvider {
 
     public EIOBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, EnderIOAPI.MOD_ID);
+        super(output.withModId(EnderIOAPI.MOD_ID), lookupProvider);
     }
 
     @Override

@@ -271,7 +271,7 @@ public class MiscBlockRecipeProvider extends SubRecipeProvider {
 
         ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, EIOBlocks.BLOCK_DETECTOR.get())
             .define('G', EIOTags.Items.DUSTS_GRAINS_OF_INFINITY)
-            .define('S', Tags.Items.STONES)
+            .define('S', Tags.BlockItems.STONES.item())
             .define('R', Tags.Items.DUSTS_REDSTONE)
             .pattern("SSS")
             .pattern("RGR")

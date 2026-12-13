@@ -35,7 +35,7 @@ public class Issue1211 {
                 // Wait for recipe to complete
                 .thenExecuteAfter(20, () -> {
                     // Verify that cloud seed was produced
-                    long stored = helper.getAmountInHandler(0, 0, 0, EIOFluids.CLOUD_SEED.source().get());
+                    long stored = helper.getAmountInHandler(0, 0, 0, EIOFluids.CLOUD_SEED.fluid().get());
                     helper.assertValueEqual(stored, 1000L, "output fluid amount");
                 })
                 .thenSucceed();
@@ -58,7 +58,7 @@ public class Issue1211 {
                 })
                 .thenExecuteAfter(20, () -> {
                     // Verify that cloud seed was produced
-                    long stored = helper.getAmountInHandler(0, 0, 0, EIOFluids.CLOUD_SEED.source().get());
+                    long stored = helper.getAmountInHandler(0, 0, 0, EIOFluids.CLOUD_SEED.fluid().get());
                     helper.assertValueEqual(stored, 1000L, "output fluid amount");
                 })
                 .thenSucceed();

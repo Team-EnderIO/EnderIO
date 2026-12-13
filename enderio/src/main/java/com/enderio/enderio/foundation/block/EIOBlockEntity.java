@@ -47,7 +47,7 @@ public class EIOBlockEntity extends EnderBlockEntity {
         }
     }
 
-    public void onNeighbourBlockChanged(Block neighborBlock, BlockPos neighborPos) {
+    public void neighbourBlockChanged(Block neighborBlock) {
     }
 
     // region Redstone

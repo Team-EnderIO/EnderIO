@@ -9,7 +9,6 @@ import com.enderio.modded_conduits.common.modules.mekanism.MekanismModule;
 import com.enderio.modded_conduits.common.modules.mekanism.chemical_filter.EnderChemicalFilter;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 
 public class MekanismClientModule implements ConduitClientModule {
 
@@ -21,7 +20,7 @@ public class MekanismClientModule implements ConduitClientModule {
     @Override
     public void initialize(IEventBus modEventBus) {
         modEventBus.addListener(this::registerConduitScreenTypes);
-        modEventBus.addListener(this::registerMenuScreens);
+        //modEventBus.addListener(this::registerMenuScreens);
         modEventBus.addListener(this::registerClientComponents);
     }
 
@@ -30,9 +29,10 @@ public class MekanismClientModule implements ConduitClientModule {
         event.register(MekanismModule.TYPE_HEAT.get(), new HeatConduitScreenType());
     }
 
-    private void registerMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(MekanismModule.CHEMICAL_FILTER_MENU.get(), EnderChemicalFilterScreen::new);
-    }
+    // TODO 26.4
+//    private void registerMenuScreens(RegisterMenuScreensEvent event) {
+//        event.register(MekanismModule.CHEMICAL_FILTER_MENU.get(), EnderChemicalFilterScreen::new);
+//    }
 
     private void registerClientComponents(RegisterClientTooltipComponentFactoriesEvent event) {
         event.register(EnderChemicalFilter.class, ClientEnderChemicalFilterTooltip::new);

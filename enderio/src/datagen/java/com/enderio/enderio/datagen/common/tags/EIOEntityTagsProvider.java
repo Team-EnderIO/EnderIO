@@ -13,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class EIOEntityTagsProvider extends EntityTypeTagsProvider {
     public EIOEntityTagsProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> provider) {
-        super(packOutput, provider, EnderIOAPI.MOD_ID);
+        super(packOutput.withModId(EnderIOAPI.MOD_ID), provider);
     }
 
     @Override

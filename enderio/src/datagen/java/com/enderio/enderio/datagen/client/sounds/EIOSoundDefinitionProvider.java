@@ -1,6 +1,7 @@
 package com.enderio.enderio.datagen.client.sounds;
 
 import com.enderio.enderio.EnderIO;
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.init.EIOSounds;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
@@ -8,7 +9,7 @@ import net.neoforged.neoforge.common.data.SoundDefinitionsProvider;
 public class EIOSoundDefinitionProvider extends SoundDefinitionsProvider {
 
     public EIOSoundDefinitionProvider(PackOutput output) {
-        super(output, EnderIO.MOD_ID);
+        super(output.withModId(EnderIOAPI.MOD_ID));
     }
 
     @Override

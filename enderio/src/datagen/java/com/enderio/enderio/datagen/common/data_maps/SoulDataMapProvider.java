@@ -1,5 +1,6 @@
 package com.enderio.enderio.datagen.common.data_maps;
 
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.content.machines.powered_spawner.MobSpawnMode;
 import com.enderio.enderio.foundation.datamap.EngineSoul;
 import com.enderio.enderio.foundation.datamap.FarmSoul;
@@ -24,7 +25,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class SoulDataMapProvider extends DataMapProvider {
     public SoulDataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider);
+        super(packOutput.withModId(EnderIOAPI.MOD_ID), lookupProvider);
     }
 
     @Override
@@ -33,9 +34,9 @@ public class SoulDataMapProvider extends DataMapProvider {
 
         builder(EIODataMaps.ENGINE_SOUL)
             .add(EntityTypeIds.BLAZE, new EngineSoul(FluidIngredient.of(fluids.getOrThrow(FluidTags.LAVA)), 800, 18), false)
-            .add(EIOTags.EntityTypes.ZOMBIES, new EngineSoul(FluidIngredient.of(EIOFluids.NUTRIENT_DISTILLATION.source().get()), 1000, 18), false)
-            .add(EIOTags.EntityTypes.ENDERMEN, new EngineSoul(FluidIngredient.of(EIOFluids.DEW_OF_THE_VOID.source().get()), 1200, 12), false)
-            .add(EIOTags.EntityTypes.CREEPERS, new EngineSoul(FluidIngredient.of(EIOFluids.ROCKET_FUEL.source().get()), 800, 12), false)
+            .add(EIOTags.EntityTypes.ZOMBIES, new EngineSoul(FluidIngredient.of(EIOFluids.NUTRIENT_DISTILLATION.fluid().get()), 1000, 18), false)
+            .add(EIOTags.EntityTypes.ENDERMEN, new EngineSoul(FluidIngredient.of(EIOFluids.DEW_OF_THE_VOID.fluid().get()), 1200, 12), false)
+            .add(EIOTags.EntityTypes.CREEPERS, new EngineSoul(FluidIngredient.of(EIOFluids.ROCKET_FUEL.fluid().get()), 800, 12), false)
             .build();
 
         builder(EIODataMaps.FARM_SOUL)

@@ -13,7 +13,7 @@ import net.neoforged.fml.ModList;
 
 public class ModdedConduitsItemModelProvider extends ModelProvider {
     public ModdedConduitsItemModelProvider(PackOutput output) {
-        super(output, ModdedConduits.MOD_ID);
+        super(output.withModId(ModdedConduits.MOD_ID));
     }
 
     @Override

@@ -47,7 +47,7 @@ public class EIOPressurePlateBlock extends PressurePlateBlock {
     private final Detector detector;
 
     public EIOPressurePlateBlock(Properties props, Detector detector, boolean silent) {
-        super(silent ? EIOBlockSetType.SILENT : BlockSetType.IRON, props);
+        super(BlockSetType.IRON, props); // TODO 26.4 silent
         this.detector = detector;
         this.silent = silent;
         this.registerDefaultState(this.stateDefinition.any().setValue(POWERED, false));

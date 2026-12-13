@@ -7,7 +7,6 @@ import com.enderio.enderio.foundation.block.EIOBlockEntity;
 import com.enderio.enderio.foundation.tag.EIOTags;
 import com.enderio.enderio.init.EIODataComponents;
 import com.enderio.enderio.init.EIODataMaps;
-import com.google.common.base.Preconditions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
@@ -21,11 +20,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.capabilities.BlockCapabilityCache;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
-import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
@@ -33,7 +30,6 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
 
 public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindable {
@@ -89,8 +85,8 @@ public class SolarPanelBlockEntity extends EIOBlockEntity implements SoulBindabl
     }
 
     @Override
-    public void onNeighbourBlockChanged(Block neighborBlock, BlockPos neighborPos) {
-        super.onNeighbourBlockChanged(neighborBlock, neighborPos);
+    public void neighbourBlockChanged(Block neighborBlock) {
+        super.neighbourBlockChanged(neighborBlock);
 
         if (!level.isClientSide()) {
             isValidPushTargetCacheDirty = true;

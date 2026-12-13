@@ -42,7 +42,7 @@ import static net.minecraft.client.data.models.BlockModelGenerators.*;
 public class EIOBlockStateProvider extends ModelProvider {
 
     public EIOBlockStateProvider(PackOutput output) {
-        super(output, EnderIO.MOD_ID);
+        super(output);
     }
 
     @Override

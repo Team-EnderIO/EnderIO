@@ -69,24 +69,22 @@ public class EnderIODataGen {
     }
 
     public void onGatherData(GatherDataEvent.Client event) {
-        PackOutput packOutput = event.getGenerator().getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getWorldLookupProvider();
 
-        event.addProvider(new EIOBlockTagsProvider(packOutput, lookupProvider));
-        event.addProvider(new EIOItemTagsProvider(packOutput, lookupProvider));
-        event.addProvider(new EIOFluidTagsProvider(packOutput, lookupProvider));
-        event.addProvider(new EIOEntityTagsProvider(packOutput, lookupProvider));
+        event.addProvider(EIOBlockTagsProvider::new);
+        event.addProvider(EIOItemTagsProvider::new);
+        event.addProvider(EIOFluidTagsProvider::new);
+        event.addProvider(EIOEntityTagsProvider::new);
 
-        event.addProvider(new GrindingBallDataMapProvider(packOutput, lookupProvider));
-        event.addProvider(new ReagentDataMapProvider(packOutput, lookupProvider));
-        event.addProvider(new RangeExtenderDataMapProvider(packOutput, lookupProvider));
-        event.addProvider(new SoulDataMapProvider(packOutput, lookupProvider));
+        event.addProvider(GrindingBallDataMapProvider::new);
+        event.addProvider(ReagentDataMapProvider::new);
+        event.addProvider(RangeExtenderDataMapProvider::new);
+        event.addProvider(SoulDataMapProvider::new);
 
-        event.addProvider(new EIOLootModifiersProvider(packOutput, lookupProvider));
+        event.addProvider(EIOLootModifiersProvider::new);
 
-        event.addProvider(new EIOModelProvider(packOutput));
-        event.addProvider(new EIOLanguageProvider(packOutput));
-        event.addProvider(new EIOSoundDefinitionProvider(packOutput));
+        event.addProvider(EIOModelProvider::new);
+        event.addProvider(EIOLanguageProvider::new);
+        event.addProvider(EIOSoundDefinitionProvider::new);
 
         var athenaPack = event.getGenerator().getPackGenerator(true, "enderio_athena", EnderIO.ATHENA_RESOURCE_PACK_PATH);
         athenaPack.addProvider(AthenaProvider::new);

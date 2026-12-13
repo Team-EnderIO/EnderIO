@@ -44,7 +44,7 @@ public class TankRecipeProvider extends SubRecipeProvider {
         buildFilling(Ingredient.of(Items.SPONGE), Items.WET_SPONGE, SizedFluidIngredient.of(Fluids.WATER, 1000), recipeOutput);
 
         buildFilling(Ingredient.of(Items.STICK), EIOItems.NUTRITIOUS_STICK,
-                SizedFluidIngredient.of(EIOFluids.NUTRIENT_DISTILLATION.source().get(), 1000), recipeOutput);
+                SizedFluidIngredient.of(EIOFluids.NUTRIENT_DISTILLATION.fluid().get(), 1000), recipeOutput);
 
         buildFilling(Ingredient.of(Items.CONCRETE_POWDER.pick(DyeColor.WHITE)), Items.CONCRETE.pick(DyeColor.WHITE),
                 SizedFluidIngredient.of(Fluids.WATER, 1000), recipeOutput);

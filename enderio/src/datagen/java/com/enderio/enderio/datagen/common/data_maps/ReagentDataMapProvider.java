@@ -1,5 +1,6 @@
 package com.enderio.enderio.datagen.common.data_maps;
 
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.foundation.datamap.VatReagent;
 import com.enderio.enderio.foundation.tag.EIOTags;
 import com.enderio.enderio.init.EIODataMaps;
@@ -19,7 +20,7 @@ public class ReagentDataMapProvider extends DataMapProvider {
     private final Map<Item, Map<TagKey<Item>, Double>> dataMap = new HashMap<>();
 
     public ReagentDataMapProvider(PackOutput packOutput, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(packOutput, lookupProvider);
+        super(packOutput.withModId(EnderIOAPI.MOD_ID), lookupProvider);
     }
 
     protected void gather(HolderLookup.Provider provide) {

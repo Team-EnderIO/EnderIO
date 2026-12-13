@@ -14,6 +14,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,6 +24,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import org.apache.commons.lang3.NotImplementedException;
 import org.jspecify.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterMenu> {
 
@@ -99,20 +103,30 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
     }
 
     @Override
-    protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemstack, Slot slot, @Nullable String countString) {
-        super.renderSlotContents(graphics, itemstack, slot, countString);
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : this.menu.slots) {
+            if (slot instanceof SoulFilterSlot soulFilterSlot) {
+                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                    @Override
+                    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                        var soul = soulFilterSlot.getResource();
+                        if (!soul.hasEntity()) {
+                            return;
+                        }
 
-        if (slot instanceof SoulFilterSlot soulFilterSlot) {
-            var soul = soulFilterSlot.getResource();
-            if (!soul.hasEntity()) {
-                return;
+                        ItemStack renderStack = getRenderStack(soul);
+                        this.overrideItemToRender(renderStack, null);
+                        super.extractWidgetRenderState(graphics);
+
+                    }
+                });
+            } else {
+                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
             }
-
-            ItemStack renderStack = getRenderStack(soul);
-            super.renderSlotContents(graphics, renderStack, slot, countString);
         }
 
-        super.renderSlotContents(graphics, itemstack, slot, countString);
+        setSlotWidgets(widgets);
     }
 
     @Override

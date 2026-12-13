@@ -27,7 +27,7 @@ import java.util.concurrent.CompletableFuture;
 public class EIOItemTagsProvider extends ItemTagsProvider {
 
     public EIOItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, EnderIOAPI.MOD_ID);
+        super(output.withModId(EnderIOAPI.MOD_ID), lookupProvider);
     }
 
     @Override

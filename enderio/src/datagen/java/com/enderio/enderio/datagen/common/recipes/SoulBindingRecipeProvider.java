@@ -43,15 +43,15 @@ public class SoulBindingRecipeProvider extends SubRecipeProvider {
         build(EIOItems.ENDER_CRYSTAL, ingredientFromTag(EIOTags.Items.GEMS_VIBRANT_CRYSTAL), SoulIngredient.of(EntityTypes.ENDERMAN), 76800, 6, recipeOutput);
         build(EIOItems.PRESCIENT_CRYSTAL, ingredientFromTag(EIOTags.Items.GEMS_VIBRANT_CRYSTAL), SoulIngredient.of(EntityTypes.SHULKER), 100000, 8,
             recipeOutput);
-        build(EIOItems.FRANK_N_ZOMBIE, Ingredient.of(EIOItems.Z_LOGIC_CONTROLLER), SoulIngredient.of(EntityTypes.ZOMBIE), 51200, 4, recipeOutput);
-        build(EIOItems.SENTIENT_ENDER, Ingredient.of(EIOItems.ENDER_RESONATOR), SoulIngredient.of(EntityTypes.WITCH), 51200, 4, recipeOutput);
+        build(EIOItems.FRANK_N_ZOMBIE, Ingredient.of(EIOItems.Z_LOGIC_CONTROLLER.asItem()), SoulIngredient.of(EntityTypes.ZOMBIE), 51200, 4, recipeOutput);
+        build(EIOItems.SENTIENT_ENDER, Ingredient.of(EIOItems.ENDER_RESONATOR.asItem()), SoulIngredient.of(EntityTypes.WITCH), 51200, 4, recipeOutput);
         build(EIOItems.BROKEN_SPAWNER, AnySoulBindableIngredient.of(EIOItems.BROKEN_SPAWNER), SoulIngredient.any(), 288000, 8, recipeOutput);
         build(EIOBlocks.POWERED_SPAWNER, AnySoulBindableIngredient.of(EIOBlocks.POWERED_SPAWNER), SoulIngredient.any(), 288000, 8, true, recipeOutput);
         build(EIOBlocks.SOUL_ENGINE, Ingredient.of(EIOBlocks.SOUL_ENGINE), EngineSoulIngredient.INSTANCE, 188000, 5, recipeOutput);
         build(EIOBlocks.FARMING_STATION, Ingredient.of(EIOBlocks.FARMING_STATION), FarmSoulIngredient.INSTANCE, 188000, 5, recipeOutput);
-        build(EIOItems.PLAYER_TOKEN, Ingredient.of(EIOItems.DARK_STEEL_BALL), SoulIngredient.of(EntityTypes.VILLAGER), 12800, 1, recipeOutput);
-        build(EIOItems.MONSTER_TOKEN, Ingredient.of(EIOItems.SOULARIUM_BALL), SoulIngredient.of(MobCategory.MONSTER), 12800, 1, recipeOutput);
-        build(EIOItems.ANIMAL_TOKEN, Ingredient.of(EIOItems.SOULARIUM_BALL), SoulIngredient.of(MobCategory.CREATURE), 12800, 1, recipeOutput);
+        build(EIOItems.PLAYER_TOKEN, Ingredient.of(EIOItems.DARK_STEEL_BALL.asItem()), SoulIngredient.of(EntityTypes.VILLAGER), 12800, 1, recipeOutput);
+        build(EIOItems.MONSTER_TOKEN, Ingredient.of(EIOItems.SOULARIUM_BALL.asItem()), SoulIngredient.of(MobCategory.MONSTER), 12800, 1, recipeOutput);
+        build(EIOItems.ANIMAL_TOKEN, Ingredient.of(EIOItems.SOULARIUM_BALL.asItem()), SoulIngredient.of(MobCategory.CREATURE), 12800, 1, recipeOutput);
         build(EIOBlocks.SOLAR_PANELS.get(SolarPanelTier.ENERGETIC), Ingredient.of(EIOBlocks.SOLAR_PANELS.get(SolarPanelTier.ENERGETIC)),
             SolarSoulIngredient.INSTANCE, 12800, 8, recipeOutput);
         build(EIOBlocks.SOLAR_PANELS.get(SolarPanelTier.PULSATING), Ingredient.of(EIOBlocks.SOLAR_PANELS.get(SolarPanelTier.PULSATING)),

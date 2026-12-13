@@ -42,7 +42,7 @@ public class Issue1196 {
                 .thenExecute(() -> {
                     // Set VAT output tank to full
                     var vat = helper.getBlockEntity(0, 0, 0, VatBlockEntity.class);
-                    vat.getFluidStorage().set(VatBlockEntity.OUTPUT_TANK, FluidResource.of(EIOFluids.CLOUD_SEED.source().get()), VatBlockEntity.TANK_CAPACITY);
+                    vat.getFluidStorage().set(VatBlockEntity.OUTPUT_TANK, FluidResource.of(EIOFluids.CLOUD_SEED.fluid().get()), VatBlockEntity.TANK_CAPACITY);
 
                     helper.fillContainer(0, 0, 0, Fluids.WATER, VatBlockEntity.TANK_CAPACITY);
                     helper.insertIntoContainer(0, 0, 0, Items.DIRT, 1);
@@ -50,8 +50,8 @@ public class Issue1196 {
                 })
                 // Make sure that after 5 seconds we have exactly 1 bucket of cloud seed, and no more.
                 .thenExecuteAfter(20 * 5, () -> {
-                    long storedInVat = helper.getAmountInHandler(0, 0, 0, EIOFluids.CLOUD_SEED.source().get());
-                    long storedInTank = helper.getAmountInHandler(0, 0, 1, EIOFluids.CLOUD_SEED.source().get());
+                    long storedInVat = helper.getAmountInHandler(0, 0, 0, EIOFluids.CLOUD_SEED.fluid().get());
+                    long storedInTank = helper.getAmountInHandler(0, 0, 1, EIOFluids.CLOUD_SEED.fluid().get());
 
                     // Determine how much Cloud Seed is created per craft
                     var recipeInput = new FermentingRecipe.Input(new ItemStack(Items.DIRT, 1), new ItemStack(Items.COBBLESTONE, 1), new FluidStack(Fluids.WATER, 1000));

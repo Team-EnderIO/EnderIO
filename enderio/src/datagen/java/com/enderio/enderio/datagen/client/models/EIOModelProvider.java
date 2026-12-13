@@ -1,6 +1,7 @@
 package com.enderio.enderio.datagen.client.models;
 
 import com.enderio.enderio.EnderIO;
+import com.enderio.enderio.api.EnderIOAPI;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
@@ -12,7 +13,7 @@ public class EIOModelProvider extends ModelProvider {
     private final EIOItemModelProvider item;
 
     public EIOModelProvider(PackOutput output) {
-        super(output, EnderIO.MOD_ID);
+        super(output.withModId(EnderIOAPI.MOD_ID));
         this.block = new EIOBlockStateProvider(output);
         this.item = new EIOItemModelProvider(output);
     }

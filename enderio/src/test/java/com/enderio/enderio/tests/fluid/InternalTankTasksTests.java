@@ -16,8 +16,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
@@ -68,7 +68,7 @@ public class InternalTankTasksTests {
     @Test
     public void fillUsingItem_WaterBucket(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
@@ -81,8 +81,8 @@ public class InternalTankTasksTests {
         int filled = InternalTankTasks.fillUsingItem(fluidStorage, TANK_SLOT, itemToDrain);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, filled);
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, filled);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
         Assertions.assertEquals(Fluids.WATER, fluidStorage.getResource(TANK_SLOT).getFluid());
 
         // Ensure the item has moved from the input to the output due to slot filtering rules.
@@ -94,7 +94,7 @@ public class InternalTankTasksTests {
     @Test
     public void fillUsingItem_MultipleWaterBuckets(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
@@ -109,8 +109,8 @@ public class InternalTankTasksTests {
         filled += InternalTankTasks.fillUsingItem(fluidStorage, TANK_SLOT, itemToDrain);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME * 2, filled);
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME * 2, fluidStorage.getAmountAsInt(TANK_SLOT));
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME * 2, filled);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME * 2, fluidStorage.getAmountAsInt(TANK_SLOT));
         Assertions.assertEquals(Fluids.WATER, fluidStorage.getResource(TANK_SLOT).getFluid());
 
         // Ensure the item has moved from the input to the output due to slot filtering rules.
@@ -122,11 +122,11 @@ public class InternalTankTasksTests {
     @Test
     public void fillUsingItem_FluidTank(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
-        itemStorage.set(INPUT_SLOT, ItemResource.of(getFilledFluidTank(Fluids.WATER, FluidType.BUCKET_VOLUME)), 1);
+        itemStorage.set(INPUT_SLOT, ItemResource.of(getFilledFluidTank(Fluids.WATER, FluidInstance.BUCKET_VOLUME)), 1);
 
         // Restricted handler, item is in input, but exchange can place items in output if they don't match the filter
         ItemAccess itemToDrain = EnderResourceUtil.getItemAccessRestricted(itemStorage, INPUT_SLOT, OUTPUT_SLOT);
@@ -135,8 +135,8 @@ public class InternalTankTasksTests {
         int filled = InternalTankTasks.fillUsingItem(fluidStorage, TANK_SLOT, itemToDrain);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, filled);
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, filled);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
         Assertions.assertEquals(Fluids.WATER, fluidStorage.getResource(TANK_SLOT).getFluid());
 
         // Ensure the item has moved from the input to the output due to slot filtering rules.
@@ -148,12 +148,12 @@ public class InternalTankTasksTests {
     @Test
     public void fillUsingItem_FluidTank_PartialFill(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME * 9);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME * 9);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
-        itemStorage.set(INPUT_SLOT, ItemResource.of(getFilledFluidTank(Fluids.WATER, FluidType.BUCKET_VOLUME * 2)), 1);
+        itemStorage.set(INPUT_SLOT, ItemResource.of(getFilledFluidTank(Fluids.WATER, FluidInstance.BUCKET_VOLUME * 2)), 1);
 
         // Restricted handler, item is in input, but exchange can place items in output if they don't match the filter
         ItemAccess itemToDrain = EnderResourceUtil.getItemAccessRestricted(itemStorage, INPUT_SLOT, OUTPUT_SLOT);
@@ -162,22 +162,22 @@ public class InternalTankTasksTests {
         int filled = InternalTankTasks.fillUsingItem(fluidStorage, TANK_SLOT, itemToDrain);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, filled);
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME * 10, fluidStorage.getAmountAsInt(TANK_SLOT));
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, filled);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME * 10, fluidStorage.getAmountAsInt(TANK_SLOT));
         Assertions.assertEquals(Fluids.WATER, fluidStorage.getResource(TANK_SLOT).getFluid());
 
         // Ensure the fluid tank remains inside the input slot, but with less fluid inside.
         Assertions.assertEquals(1, itemStorage.getAmountAsInt(INPUT_SLOT));
         Assertions.assertEquals(EIOBlocks.FLUID_TANK.asItem(), itemStorage.getResource(INPUT_SLOT).getItem());
-        Assertions.assertEquals(EnderResourceUtil.getItemAccess(itemStorage, INPUT_SLOT).getCapability(Capabilities.Fluid.ITEM).getAmountAsInt(0), FluidType.BUCKET_VOLUME);
+        Assertions.assertEquals(EnderResourceUtil.getItemAccess(itemStorage, INPUT_SLOT).getCapability(Capabilities.Fluid.ITEM).getAmountAsInt(0), FluidInstance.BUCKET_VOLUME);
         Assertions.assertEquals(0, itemStorage.getAmountAsInt(OUTPUT_SLOT));
     }
 
     @Test
     public void fillUsingItem_FullTank_NothingChanges(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME * 10);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME * 10);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
@@ -201,7 +201,7 @@ public class InternalTankTasksTests {
     @Test
     public void fillUsingItem_OutputSlotFull_NothingChanges(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
@@ -224,10 +224,10 @@ public class InternalTankTasksTests {
     }
 
     @Test
-    public void fillUsingItem_WrongFluidType_NothingChanges(MinecraftServer server) {
+    public void fillUsingItem_WrongFluidInstance_NothingChanges(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
@@ -252,7 +252,7 @@ public class InternalTankTasksTests {
     @Test
     public void fillUsingItem_NoInput_NothingChanges(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
 
         // Due to validation, the restricted ItemAccess should automatically push empties into the output
         ItemStorage itemStorage = createItemStorage(this::isNonEmptyFluidStorage);
@@ -287,8 +287,8 @@ public class InternalTankTasksTests {
     @Test
     public void drainIntoItem_EmptyBucket(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME);
 
         ItemStorage itemStorage = createItemStorage(this::isNonFullFluidStorage);
         itemStorage.set(INPUT_SLOT, ItemResource.of(Items.BUCKET), 1);
@@ -300,7 +300,7 @@ public class InternalTankTasksTests {
         int drained = InternalTankTasks.drainIntoItem(fluidStorage, TANK_SLOT, itemToFill);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, drained);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, drained);
         Assertions.assertEquals(0, fluidStorage.getAmountAsInt(TANK_SLOT));
 
         Assertions.assertEquals(0, itemStorage.getAmountAsInt(INPUT_SLOT));
@@ -311,8 +311,8 @@ public class InternalTankTasksTests {
     @Test
     public void drainIntoItem_MultipleEmptyBuckets_OneBucketFilled(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME);
 
         ItemStorage itemStorage = createItemStorage(this::isNonFullFluidStorage);
         itemStorage.set(INPUT_SLOT, ItemResource.of(Items.BUCKET), 2);
@@ -324,7 +324,7 @@ public class InternalTankTasksTests {
         int drained = InternalTankTasks.drainIntoItem(fluidStorage, TANK_SLOT, itemToFill);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, drained);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, drained);
         Assertions.assertEquals(0, fluidStorage.getAmountAsInt(TANK_SLOT));
 
         Assertions.assertEquals(1, itemStorage.getAmountAsInt(INPUT_SLOT));
@@ -335,8 +335,8 @@ public class InternalTankTasksTests {
     @Test
     public void drainIntoItem_EmptyFluidTank_TankNotFull(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME);
 
         ItemStorage itemStorage = createItemStorage(this::isNonFullFluidStorage);
         itemStorage.set(INPUT_SLOT, ItemResource.of(EIOBlocks.FLUID_TANK.asItem()), 1);
@@ -348,22 +348,22 @@ public class InternalTankTasksTests {
         int drained = InternalTankTasks.drainIntoItem(fluidStorage, TANK_SLOT, itemToFill);
 
         // Assert
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, drained);
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, drained);
         Assertions.assertEquals(0, fluidStorage.getAmountAsInt(TANK_SLOT));
 
         // n.b. the item should remain in the input slot because it still has room for more fluid.
         // the Fluid Tank should ideally also filter for whether the tank has a *different* fluid in case it's no longer a valid target, and chuck the item to output manually.
         Assertions.assertEquals(1, itemStorage.getAmountAsInt(INPUT_SLOT));
         Assertions.assertEquals(EIOBlocks.FLUID_TANK.asItem(), itemStorage.getResource(INPUT_SLOT).getItem());
-        Assertions.assertEquals(EnderResourceUtil.getItemAccess(itemStorage, INPUT_SLOT).getCapability(Capabilities.Fluid.ITEM).getAmountAsInt(0), FluidType.BUCKET_VOLUME);
+        Assertions.assertEquals(EnderResourceUtil.getItemAccess(itemStorage, INPUT_SLOT).getCapability(Capabilities.Fluid.ITEM).getAmountAsInt(0), FluidInstance.BUCKET_VOLUME);
         Assertions.assertEquals(0, itemStorage.getAmountAsInt(OUTPUT_SLOT));
     }
 
     @Test
     public void drainIntoItem_FullFluidTank_NothingChanges(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME);
 
         ItemStorage itemStorage = createItemStorage(this::isNonFullFluidStorage);
         itemStorage.setStack(INPUT_SLOT, getFilledFluidTank(Fluids.WATER, FluidTankBlockEntity.Standard.CAPACITY));
@@ -376,7 +376,7 @@ public class InternalTankTasksTests {
 
         // Assert
         Assertions.assertEquals(0, drained);
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
 
         Assertions.assertEquals(1, itemStorage.getAmountAsInt(INPUT_SLOT));
         Assertions.assertEquals(EIOBlocks.FLUID_TANK.asItem(), itemStorage.getResource(INPUT_SLOT).getItem());
@@ -385,11 +385,11 @@ public class InternalTankTasksTests {
     @Test
     public void drainIntoItem_FluidTank_WrongFluid_NothingChanges(MinecraftServer server) {
         // Arrange
-        FluidStorage fluidStorage = createFluidStorage(FluidType.BUCKET_VOLUME * 10);
-        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidType.BUCKET_VOLUME);
+        FluidStorage fluidStorage = createFluidStorage(FluidInstance.BUCKET_VOLUME * 10);
+        fluidStorage.set(TANK_SLOT, FluidResource.of(Fluids.WATER), FluidInstance.BUCKET_VOLUME);
 
         ItemStorage itemStorage = createItemStorage(this::isNonFullFluidStorage);
-        itemStorage.setStack(INPUT_SLOT, getFilledFluidTank(Fluids.LAVA, FluidType.BUCKET_VOLUME));
+        itemStorage.setStack(INPUT_SLOT, getFilledFluidTank(Fluids.LAVA, FluidInstance.BUCKET_VOLUME));
 
         // Restricted handler, item is in input, but exchange can place items in output if they don't match the filter
         ItemAccess itemToFill = EnderResourceUtil.getItemAccessRestricted(itemStorage, INPUT_SLOT, OUTPUT_SLOT);
@@ -399,7 +399,7 @@ public class InternalTankTasksTests {
 
         // Assert
         Assertions.assertEquals(0, drained);
-        Assertions.assertEquals(FluidType.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
+        Assertions.assertEquals(FluidInstance.BUCKET_VOLUME, fluidStorage.getAmountAsInt(TANK_SLOT));
 
         Assertions.assertEquals(1, itemStorage.getAmountAsInt(INPUT_SLOT));
         Assertions.assertEquals(EIOBlocks.FLUID_TANK.asItem(), itemStorage.getResource(INPUT_SLOT).getItem());

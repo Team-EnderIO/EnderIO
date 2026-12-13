@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.List;
@@ -27,23 +26,24 @@ public class PaintUtils {
         return BuiltInRegistries.BLOCK.getValue(Identifier.parse(rl));
     }
 
-    public static Optional<SoundEvent> getPlaceSound(BlockState state, Level level, BlockPos pos, Player player, Class<? extends BlockItem> blockItemClass) {
-        if (level.isClientSide()) {
-            return Optional.of(List.of(InteractionHand.values()).stream()
-                .map(player::getItemInHand)
-                .filter(itemStack -> blockItemClass.isInstance(itemStack.getItem()))
-                .map(stack -> stack.get(EIODataComponents.BLOCK_PAINT))
-                .filter(Objects::nonNull)
-                .map(BlockPaintData::paint)
-                .map(block -> block.getSoundType(block.defaultBlockState(), level, pos, player))
-                .map(SoundType::getPlaceSound)
-                .findFirst()
-                .orElse(SoundType.WOOD.getPlaceSound()));
-        }
-        if (state.getBlock() instanceof PaintedBlock paintedBlock) {
-            return Optional.of(paintedBlock.getSoundType(state, level, pos, player).getPlaceSound());
-        } else {
-            return Optional.empty();
-        }
-    }
+    // TODO 26.4
+//    public static Optional<SoundEvent> getPlaceSound(BlockState state, Level level, BlockPos pos, Player player, Class<? extends BlockItem> blockItemClass) {
+//        if (level.isClientSide()) {
+//            return Optional.of(List.of(InteractionHand.values()).stream()
+//                .map(player::getItemInHand)
+//                .filter(itemStack -> blockItemClass.isInstance(itemStack.getItem()))
+//                .map(stack -> stack.get(EIODataComponents.BLOCK_PAINT))
+//                .filter(Objects::nonNull)
+//                .map(BlockPaintData::paint)
+//                .map(block -> block.getSoundType(block.defaultBlockState(), level, pos, player))
+//                .map(SoundType::getPlaceSound)
+//                .findFirst()
+//                .orElse(SoundType.WOOD.getPlaceSound()));
+//        }
+//        if (state.getBlock() instanceof PaintedBlock paintedBlock) {
+//            return Optional.of(paintedBlock.getSoundType(state, level, pos, player).getPlaceSound());
+//        } else {
+//            return Optional.empty();
+//        }
+//    }
 }

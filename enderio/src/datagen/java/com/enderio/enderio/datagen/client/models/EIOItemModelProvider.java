@@ -47,7 +47,7 @@ import java.util.stream.Stream;
 
 public class EIOItemModelProvider extends ModelProvider {
     public EIOItemModelProvider(PackOutput output) {
-        super(output, EnderIO.MOD_ID);
+        super(output.withModId(EnderIO.MOD_ID));
     }
 
     @Override
@@ -208,8 +208,7 @@ public class EIOItemModelProvider extends ModelProvider {
         for (var item : EIOFluids.FLUIDS.itemsRegister().getEntries()) {
             // They should all be bucket items.
             if (item.get() instanceof BucketItem bucketItem) {
-                var type = bucketItem.content.getFluidType();
-                bucketItem(itemModels, bucketItem, bucketItem.content, type.isLighterThanAir(), type.getLightLevel() > 0);
+                bucketItem(itemModels, bucketItem, bucketItem.getContent(), false, bucketItem.getContent().getLightEmission() > 0); //TODO 26.4 add gas back
             }
         }
 

@@ -92,8 +92,8 @@ public abstract class AbstractFilterMenu<T> extends BaseEnderMenu {
     }
 
     @Override
-    protected Slot createPlayerInventorySlot(Inventory inventory, int slot, int x, int y) {
-        return new Slot(inventory, slot, x, y, Slot.Section.INVENTORY) {
+    protected Slot createPlayerInventorySlot(Inventory inventory, int slot, int x, int y, Slot.Section section) {
+        return new Slot(inventory, slot, x, y, section) {
             @Override
             public boolean mayPickup(Player player) {
                 return slot != playerInventorySlot.get();

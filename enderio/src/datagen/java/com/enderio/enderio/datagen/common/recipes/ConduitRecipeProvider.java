@@ -409,13 +409,13 @@ public class ConduitRecipeProvider extends SubRecipeProvider {
     }
 
     private void buildFacadePaintingRecipes(HolderGetter<Item> item, RecipeOutput recipeOutput) {
-        paintingRecipe(EIOItems.CONDUIT_FACADE, Ingredient.of(EIOItems.CONDUIT_FACADE), recipeOutput);
-        paintingRecipe(EIOItems.HARDENED_CONDUIT_FACADE, Ingredient.of(EIOItems.HARDENED_CONDUIT_FACADE),
+        paintingRecipe(EIOItems.CONDUIT_FACADE, Ingredient.of(EIOItems.CONDUIT_FACADE.asItem()), recipeOutput);
+        paintingRecipe(EIOItems.HARDENED_CONDUIT_FACADE, Ingredient.of(EIOItems.HARDENED_CONDUIT_FACADE.asItem()),
                 recipeOutput);
-        paintingRecipe(EIOItems.TRANSPARENT_CONDUIT_FACADE, Ingredient.of(EIOItems.TRANSPARENT_CONDUIT_FACADE),
+        paintingRecipe(EIOItems.TRANSPARENT_CONDUIT_FACADE, Ingredient.of(EIOItems.TRANSPARENT_CONDUIT_FACADE.asItem()),
                 recipeOutput);
         paintingRecipe(EIOItems.TRANSPARENT_HARDENED_CONDUIT_FACADE,
-                Ingredient.of(EIOItems.TRANSPARENT_HARDENED_CONDUIT_FACADE), recipeOutput);
+                Ingredient.of(EIOItems.TRANSPARENT_HARDENED_CONDUIT_FACADE.asItem()), recipeOutput);
     }
 
     // TODO: I want to have a builder for all EIO recipes in the API.

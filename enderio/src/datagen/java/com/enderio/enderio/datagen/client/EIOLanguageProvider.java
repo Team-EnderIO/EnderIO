@@ -2,6 +2,7 @@ package com.enderio.enderio.datagen.client;
 
 import com.enderio.core.common.registries.FluidDeferredHolders;
 import com.enderio.enderio.EnderIO;
+import com.enderio.enderio.api.EnderIOAPI;
 import com.enderio.enderio.api.conduits.Conduit;
 import com.enderio.enderio.api.conduits.ConduitApi;
 import com.enderio.enderio.api.io.RedstoneControl;
@@ -40,7 +41,7 @@ import java.util.Locale;
 
 public class EIOLanguageProvider extends LanguageProvider {
     public EIOLanguageProvider(PackOutput output) {
-        super(output, EnderIO.MOD_ID, "en_us");
+        super(output.withModId(EnderIOAPI.MOD_ID), "en_us");
     }
 
     @Override

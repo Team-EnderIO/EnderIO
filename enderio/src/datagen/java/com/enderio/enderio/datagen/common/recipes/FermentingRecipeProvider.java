@@ -33,33 +33,33 @@ public class FermentingRecipeProvider extends SubRecipeProvider {
     public void buildRecipes(RecipeOutput recipeOutput) {
         this.fluids = recipeOutput.lookup(Registries.FLUID);
 
-        build(new FluidStackTemplate(EIOFluids.HOOTCH.source().get(), 250), sizedFromTag(FluidTags.WATER, 1000),
+        build(new FluidStackTemplate(EIOFluids.HOOTCH.fluid().get(), 250), sizedFromTag(FluidTags.WATER, 1000),
             EIOTags.Items.SEEDS, EIOTags.Items.CROPS, 200, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.ROCKET_FUEL.source().get(), 1000),
-                SizedFluidIngredient.of(EIOFluids.HOOTCH.source().get(), 1000), EIOTags.Items.EXPLOSIVES,
+        build(new FluidStackTemplate(EIOFluids.ROCKET_FUEL.fluid().get(), 1000),
+                SizedFluidIngredient.of(EIOFluids.HOOTCH.fluid().get(), 1000), EIOTags.Items.EXPLOSIVES,
                 Tags.Items.DUSTS_REDSTONE, 400, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.NUTRIENT_DISTILLATION.source().get(), 250),
+        build(new FluidStackTemplate(EIOFluids.NUTRIENT_DISTILLATION.fluid().get(), 250),
                 sizedFromTag(FluidTags.WATER, 1000), EIOTags.Items.MEAT, EIOTags.Items.CROPS, 200,
                 recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.FIRE_WATER.source().get(), 1000),
-                SizedFluidIngredient.of(EIOFluids.HOOTCH.source().get(), 1000), EIOTags.Items.BLAZE_POWDER,
+        build(new FluidStackTemplate(EIOFluids.FIRE_WATER.fluid().get(), 1000),
+                SizedFluidIngredient.of(EIOFluids.HOOTCH.fluid().get(), 1000), EIOTags.Items.BLAZE_POWDER,
                 Tags.Items.DUSTS_REDSTONE, 400, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.LIQUID_SUNSHINE.source().get(), 1000),
+        build(new FluidStackTemplate(EIOFluids.LIQUID_SUNSHINE.fluid().get(), 1000),
                 sizedFromTag(FluidTags.WATER, 1000), EIOTags.Items.NATURAL_LIGHTS,
             EIOTags.Items.SUNFLOWER, 200, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.LIQUID_DARKNESS.source().get(), 1000),
-                SizedFluidIngredient.of(EIOFluids.LIQUID_SUNSHINE.source().get(), 500), EIOTags.Items.AMETHYST,
+        build(new FluidStackTemplate(EIOFluids.LIQUID_DARKNESS.fluid().get(), 1000),
+                SizedFluidIngredient.of(EIOFluids.LIQUID_SUNSHINE.fluid().get(), 500), EIOTags.Items.AMETHYST,
                 EIOTags.Items.DUSTS_OBSIDIAN, 600, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.CLOUD_SEED.source().get(), 1000), sizedFromTag(FluidTags.WATER, 1000),
+        build(new FluidStackTemplate(EIOFluids.CLOUD_SEED.fluid().get(), 1000), sizedFromTag(FluidTags.WATER, 1000),
             EIOTags.Items.PRISMARINE, EIOTags.Items.CLOUD_COLD, 400, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.CLOUD_SEED_CONCENTRATED.source().get(), 500),
-                SizedFluidIngredient.of(EIOFluids.CLOUD_SEED.source().get(), 1000),
+        build(new FluidStackTemplate(EIOFluids.CLOUD_SEED_CONCENTRATED.fluid().get(), 500),
+                SizedFluidIngredient.of(EIOFluids.CLOUD_SEED.fluid().get(), 1000),
             EIOTags.Items.LIGHTNING_ROD, EIOTags.Items.WIND_CHARGES, 600, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.DEW_OF_THE_VOID.source().get(), 1000),
-            SizedFluidIngredient.of(EIOFluids.NUTRIENT_DISTILLATION.source().get(), 4000),
+        build(new FluidStackTemplate(EIOFluids.DEW_OF_THE_VOID.fluid().get(), 1000),
+            SizedFluidIngredient.of(EIOFluids.NUTRIENT_DISTILLATION.fluid().get(), 4000),
             EIOTags.Items.DUSTS_GRAINS_OF_PIZEALLITY, EIOTags.Items.DUSTS_GRAINS_OF_THE_END, 400, recipeOutput);
-        build(new FluidStackTemplate(EIOFluids.VAPOR_OF_LEVITY.source().get(), 1000),
-            SizedFluidIngredient.of(EIOFluids.DEW_OF_THE_VOID.source().get(), 1000),
+        build(new FluidStackTemplate(EIOFluids.VAPOR_OF_LEVITY.fluid().get(), 1000),
+            SizedFluidIngredient.of(EIOFluids.DEW_OF_THE_VOID.fluid().get(), 1000),
             EIOTags.Items.DUSTS_GRAINS_OF_PIZEALLITY, EIOTags.Items.DUSTS_GRAINS_OF_PRESCIENCE, 400, recipeOutput);
     }
 

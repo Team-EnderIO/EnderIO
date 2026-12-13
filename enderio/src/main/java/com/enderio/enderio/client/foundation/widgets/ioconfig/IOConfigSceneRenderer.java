@@ -1,7 +1,7 @@
 package com.enderio.enderio.client.foundation.widgets.ioconfig;
 
 import com.enderio.enderio.EnderIO;
-import com.enderio.enderio.client.EIOPipelineModifiers;
+import com.enderio.enderio.init.EIOPipelineModifiers;
 import com.enderio.enderio.client.foundation.model.ModelRenderUtil;
 import com.mojang.blaze3d.platform.Lighting;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -19,10 +19,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.pipeline.PipelineModifier;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 

@@ -1,6 +1,5 @@
 package com.enderio.enderio.content.conduits.facades;
 
-import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.api.EnderIOCapabilities;
 import com.enderio.enderio.content.conduits.ConduitLang;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
@@ -25,9 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
@@ -97,18 +94,12 @@ public class ConduitFacadeItem extends BlockItem {
         }
     }
 
-    //TODO Move?
-    @SubscribeEvent
-    public static void itemOverrides(RegisterConditionalItemModelPropertyEvent event) {
-        event.register(EnderIO.id("facade"), Painted.CODEC);
-    }
-
     public record Painted() implements ConditionalItemModelProperty {
-        public static final MapCodec<Painted> CODEC = MapCodec.unit(new Painted());
+        public static final MapCodec<Painted> MAP_CODEC = MapCodec.unit(new Painted());
 
         @Override
         public MapCodec<? extends ConditionalItemModelProperty> type() {
-            return CODEC;
+            return MAP_CODEC;
         }
 
         @Override

@@ -13,15 +13,15 @@ import java.util.concurrent.CompletableFuture;
 public class EIOFluidTagsProvider extends FluidTagsProvider {
 
     public EIOFluidTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-        super(output, provider, EnderIOAPI.MOD_ID);
+        super(output.withModId(EnderIOAPI.MOD_ID), provider);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(Tags.Fluids.EXPERIENCE).add(EIOFluids.XP_JUICE.source().key());
-        tag(EIOTags.Fluids.SOLAR_PANEL_LIGHT).add(EIOFluids.LIQUID_SUNSHINE.source().key());
-        tag(EIOTags.Fluids.SOLAR_PANEL_DARK).add(EIOFluids.LIQUID_DARKNESS.source().key());
-        tag(EIOTags.Fluids.COLD_FIRE_IGNITER_FUEL).add(EIOFluids.VAPOR_OF_LEVITY.source().key());
-        tag(EIOTags.Fluids.STAFF_OF_LEVITY_FUEL).add(EIOFluids.VAPOR_OF_LEVITY.source().key());
+        tag(Tags.Fluids.EXPERIENCE).add(EIOFluids.XP_JUICE.fluid().key());
+        tag(EIOTags.Fluids.SOLAR_PANEL_LIGHT).add(EIOFluids.LIQUID_SUNSHINE.fluid().key());
+        tag(EIOTags.Fluids.SOLAR_PANEL_DARK).add(EIOFluids.LIQUID_DARKNESS.fluid().key());
+        tag(EIOTags.Fluids.COLD_FIRE_IGNITER_FUEL).add(EIOFluids.VAPOR_OF_LEVITY.fluid().key());
+        tag(EIOTags.Fluids.STAFF_OF_LEVITY_FUEL).add(EIOFluids.VAPOR_OF_LEVITY.fluid().key());
     }
 }

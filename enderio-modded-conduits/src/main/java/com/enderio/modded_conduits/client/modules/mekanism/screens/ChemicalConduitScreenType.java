@@ -98,7 +98,7 @@ public class ChemicalConduitScreenType extends IOConduitScreenType<ChemicalCondu
             value -> dataAccess.updateConnectionConfig(config -> config.withExtractRedstoneChannel(value)));
 
         // Only show the redstone widget when redstone control is sensitive to signals.
-        screen.addPreRenderAction(() -> redstoneChannelWidget.visible = dataAccess.getConnectionConfig().extractRedstoneControl().isRedstoneSensitive());
+        screen.addPreRenderAction(() -> redstoneChannelWidget.setVisible(dataAccess.getConnectionConfig().extractRedstoneControl().isRedstoneSensitive()));
 
         screen.addRedstoneControlPicker(startX, startY + 40, EIOCommonLang.REDSTONE_MODE, () -> dataAccess.getConnectionConfig().extractRedstoneControl(),
             value -> dataAccess.updateConnectionConfig(config -> config.withExtractRedstoneControl(value)));

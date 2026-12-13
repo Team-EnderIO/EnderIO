@@ -9,8 +9,11 @@ import com.enderio.enderio.content.filters.FiltersLang;
 import com.enderio.enderio.content.filters.fluid.EnderFluidFilterMenu;
 import com.enderio.enderio.content.filters.fluid.FluidFilterSlot;
 import com.enderio.enderio.content.filters.item.general.EnderItemFilterMenu;
+import com.enderio.enderio.foundation.menu.GhostMachineSlot;
+import com.enderio.enderio.foundation.menu.PreviewMachineSlot;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -20,6 +23,9 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.apache.commons.lang3.NotImplementedException;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class EnderFluidFilterScreen extends EnderContainerScreen<EnderFluidFilterMenu> {
 
@@ -94,40 +100,43 @@ public class EnderFluidFilterScreen extends EnderContainerScreen<EnderFluidFilte
     }
 
     @Override
-    protected void extractSlots(GuiGraphicsExtractor graphics) {
-        super.extractSlots(graphics);
-    }
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+        for (Slot slot : this.menu.slots) {
+            if (slot instanceof FluidFilterSlot fluidFilterSlot) {
+                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                    @Override
+                    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                        var fluidStack = fluidFilterSlot.getResource();
+                        if (fluidStack.isEmpty()) {
+                            return;
+                        }
 
-    @Override
-    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-        super.extractSlot(graphics, slot, mouseX, mouseY);
+                        FluidModel fluidModel = minecraft.getModelManager().getFluidStateModelSet().get(fluidStack.getFluid().defaultFluidState());
+                        TextureAtlasSprite sprite = fluidModel.stillMaterial().sprite();
 
-        if (!(slot instanceof FluidFilterSlot fluidFilterSlot)) {
-            return;
+                        int color = 0xFFFFFFFF;
+                        if (fluidModel.fluidTintSource() != null) {
+                            color = fluidModel.fluidTintSource().colorAsStack(fluidStack);
+                        }
+
+                        int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
+                        int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
+                        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, slot.x, slot.y, sprite.getU0() * atlasWidth,
+                            sprite.getV0() * atlasHeight, 16, 16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+                    }
+                });
+            } else {
+                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
+            }
         }
 
-        var fluidStack = fluidFilterSlot.getResource();
-        if (fluidStack.isEmpty()) {
-            return;
-        }
-
-        FluidModel fluidModel = minecraft.getModelManager().getFluidStateModelSet().get(fluidStack.getFluid().defaultFluidState());
-        TextureAtlasSprite sprite = fluidModel.stillMaterial().sprite();
-
-        int color = 0xFFFFFFFF;
-        if (fluidModel.fluidTintSource() != null) {
-            color = fluidModel.fluidTintSource().colorAsStack(fluidStack);
-        }
-
-        int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
-        int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, slot.x, slot.y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, 16,
-            16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+        setSlotWidgets(widgets);
     }
 
     @Override
     protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
-        if (this.menu.getCarried().isEmpty() && this.getHoveredSlot().slot() instanceof FluidFilterSlot fluidFilterSlot) {
+        if (this.menu.getCarried().isEmpty() && this.getRawHoveredSlot() instanceof FluidFilterSlot fluidFilterSlot) {
             FluidStack value = fluidFilterSlot.getResource();
             if (!value.isEmpty()) {
                 graphics.setTooltipForNextFrame(this.font, value.getHoverName(), x, y);

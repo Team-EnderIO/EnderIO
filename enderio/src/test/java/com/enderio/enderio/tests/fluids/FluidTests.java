@@ -1,6 +1,7 @@
 package com.enderio.enderio.tests.fluids;
 
 import com.enderio.enderio.init.EIOFluids;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -14,12 +15,12 @@ public class FluidTests {
     @Test
     public void ensureFluidBucketsHaveEmptyBucketRemainder(MinecraftServer server) {
         for (var fluid : EIOFluids.FLUIDS.fluidsRegister().getEntries()) {
-            Item bucket = fluid.get().getBucket();
-            if (bucket == Items.AIR) {
+            var bucket = BuiltInRegistries.ITEM.get(fluid.get().getBucket());
+            if (bucket.isEmpty() || bucket.get().value() == Items.AIR) {
                 continue;
             }
 
-            var craftingRemainder = bucket.getDefaultInstance().getCraftingRemainder();
+            var craftingRemainder = bucket.get().value().getDefaultInstance().getCraftingRemainder();
             Assertions.assertNotNull(craftingRemainder);
             Assertions.assertEquals(Items.BUCKET, craftingRemainder.item().value());
         }

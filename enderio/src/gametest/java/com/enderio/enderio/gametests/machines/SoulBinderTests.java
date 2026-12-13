@@ -40,7 +40,7 @@ public class SoulBinderTests {
                 var soulVial = SoulVialItem.forSoul(Soul.of(EntityTypes.VILLAGER));
                 helper.insertIntoContainer(0, 0, 0, soulVial);
                 helper.insertIntoContainer(0, 0, 0, Items.COBBLESTONE, 1);
-                helper.fillContainer(0, 0, 0, EIOFluids.XP_JUICE.source().get(), 10000);
+                helper.fillContainer(0, 0, 0, EIOFluids.XP_JUICE.fluid().get(), 10000);
             })
             // Wait for the recipe to process (test recipe has energy cost of 100)
             .thenExecuteAfter(20, () -> {
@@ -56,7 +56,7 @@ public class SoulBinderTests {
                 var input = new SoulBindingRecipe.Input(
                     SoulVialItem.forSoul(Soul.of(EntityTypes.VILLAGER)),
                     new ItemStack(Items.COBBLESTONE, 1),
-                    new FluidStack(EIOFluids.XP_JUICE.source(), 10000)
+                    new FluidStack(EIOFluids.XP_JUICE.fluid(), 10000)
                 );
 
                 var recipe = helper.getLevel().recipeAccess().getRecipeFor(EIORecipeTypes.SOUL_BINDING.get(), input, helper.getLevel()).orElseThrow();

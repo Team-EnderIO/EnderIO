@@ -153,9 +153,9 @@ public class WirelessChargerBlockEntity extends PoweredMachineBlockEntity implem
     }
 
     @Override
-    public void onNeighbourBlockChanged(Block neighborBlock, BlockPos neighborPos) {
-        super.onNeighbourBlockChanged(neighborBlock, neighborPos);
-        if (level != null && !level.isClientSide() && getBlockPos().above().equals(neighborPos)) {
+    public void neighbourBlockChanged(Block neighborBlock) {
+        super.neighbourBlockChanged(neighborBlock);
+        if (level != null && !level.isClientSide()) {
             calculateMaxRange();
             if (getRangeExtension() > 0 || actionRange.range() > maxRange) {
                 // Antenna placed or removed from the top so update range
