@@ -121,7 +121,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -131,24 +133,17 @@ import net.neoforged.neoforge.client.event.AddClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterBlockModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterBlockStateModels;
 import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
-import net.neoforged.neoforge.client.event.RegisterConditionalItemModelPropertyEvent;
 import net.neoforged.neoforge.client.event.RegisterFeatureRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
-import net.neoforged.neoforge.client.event.RegisterItemModelsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
 import net.neoforged.neoforge.client.model.standalone.StandaloneModelKey;
-import net.neoforged.neoforge.fluids.FluidType;
 import org.joml.Matrix4f;
 
 import java.util.HashMap;
@@ -167,9 +162,10 @@ public class EnderIOClient {
     private static final Identifier TRAVEL_ANCHOR_BACKDROP_MODEL_LOCATION = Identifier.fromNamespaceAndPath(EnderIOAPI.MOD_ID, "block/travel_anchor_backdrop");
     public static final StandaloneModelKey<BlockModel> TRAVEL_ANCHOR_BACKDROP = new StandaloneModelKey<>(() -> "travel_anchor_backdrop");
 
-    public EnderIOClient(ModContainer modContainer) {
+    public EnderIOClient(IEventBus modEventBus, ModContainer modContainerr) {
         // TODO: Re-enable after config rework.
 //        modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+        EIOPipelineModifiers.register(modEventBus);
     }
 
     @SubscribeEvent
@@ -312,7 +308,7 @@ public class EnderIOClient {
 
         for (var glassBlocks : EIOBlocks.GLASS_BLOCKS.values()) {
             for (var entry : glassBlocks.COLORS.entrySet()) {
-                event.register(List.of(BlockTintSources.constant(entry.getKey().getMapColor().col | 0xff000000)), entry.getValue().get());
+                event.register(List.of(BlockTintSources.constant(MapColor.DYE_TO_DEFAULT_COLOR.pick(entry.getKey()).col | 0xff000000)), entry.getValue().get());
             }
         }
     }
@@ -418,14 +414,6 @@ public class EnderIOClient {
     }
 
     @SubscribeEvent
-    public static void registerGeometryLoaders(ModelEvent.RegisterLoaders event) {
-//        event.register(EnderIO.rl("painted_block"), new PaintedBlockGeometry.Loader());
-//        event.register(EnderIO.rl("io_overlay"), new IOOverlayBakedModel.Loader());
-//        event.register(EnderIO.rl("conduit_item"), new ConduitItemModelLoader());
-//        event.register(EnderIO.rl("facades_item"), new FacadeItemGeometry.Loader());
-    }
-
-    @SubscribeEvent
     public static void registerGeometryLoaders(RegisterBlockStateModels event) {
         event.registerModel(EnderIO.id("conduit"), ConduitBlockStateModel.Unbaked.CODEC);
         event.registerModel(EnderIO.id("io_overlay"), IOOverlayBlockStateModel.Unbaked.MAP_CODEC);
@@ -473,15 +461,15 @@ public class EnderIOClient {
     }
 
     @SubscribeEvent
-    public static void registerOverlays(RegisterGuiLayersEvent event) {
-        event.registerAbove(VanillaGuiLayers.CROSSHAIR, EnderIO.id("anchor_hud"), TravelAnchorHud.INSTANCE);
+    public static void registerOverlays(RegisterHudLayersEvent event) {
+        event.registerAbove(VanillaHudLayers.CROSSHAIR, EnderIO.id("anchor_hud"), TravelAnchorHud.INSTANCE);
     }
 
     @SubscribeEvent
     public static void registerFluidModels(RegisterFluidModelsEvent event) {
-        Map<FluidType, FluidModel.Unbaked> fluidTypeToModel = new HashMap<>();
+        Map<Fluid, FluidModel.Unbaked> fluidTypeToModel = new HashMap<>();
 
-        for (Holder<FluidType> fluidType : EIOFluids.FLUIDS.fluidTypesRegister().getEntries()) {
+        for (Holder<Fluid> fluidType : EIOFluids.FLUIDS.fluidsRegister().getEntries()) {
             String name = Objects.requireNonNull(fluidType.key()).identifier().getPath();
 
             fluidTypeToModel.put(fluidType.value(), new FluidModel.Unbaked(
@@ -494,8 +482,8 @@ public class EnderIOClient {
         }
 
         for (Holder<Fluid> fluid : EIOFluids.FLUIDS.fluidsRegister().getEntries()) {
-            FluidModel.Unbaked model = fluidTypeToModel.get(fluid.value().getFluidType());
-            event.register(model, fluid.value());
+            FluidModel.Unbaked model = fluidTypeToModel.get(fluid.value());
+            event.register(fluid.value(), model);
         }
     }
 

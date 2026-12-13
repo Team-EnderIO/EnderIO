@@ -17,11 +17,11 @@ public class WeatherChangeRecipeProvider extends SubRecipeProvider {
 
     @Override
     public void buildRecipes(RecipeOutput recipeOutput) {
-        build(EnderIO.id("clear"), EIOFluids.LIQUID_SUNSHINE.source().get(), 1000, WeatherChangeRecipe.WeatherMode.CLEAR,
+        build(EnderIO.id("clear"), EIOFluids.LIQUID_SUNSHINE.fluid().get(), 1000, WeatherChangeRecipe.WeatherMode.CLEAR,
                 recipeOutput);
-        build(EnderIO.id("rain"), EIOFluids.CLOUD_SEED.source().get(), 1000, WeatherChangeRecipe.WeatherMode.RAIN,
+        build(EnderIO.id("rain"), EIOFluids.CLOUD_SEED.fluid().get(), 1000, WeatherChangeRecipe.WeatherMode.RAIN,
                 recipeOutput);
-        build(EnderIO.id("lightning"), EIOFluids.CLOUD_SEED_CONCENTRATED.source().get(), 1000,
+        build(EnderIO.id("lightning"), EIOFluids.CLOUD_SEED_CONCENTRATED.fluid().get(), 1000,
                 WeatherChangeRecipe.WeatherMode.LIGHTNING, recipeOutput);
 
     }

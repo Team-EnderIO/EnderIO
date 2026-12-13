@@ -1,7 +1,7 @@
 package com.enderio.core.client.item;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 
 public class ItemBarRenderer {
 
@@ -10,7 +10,7 @@ public class ItemBarRenderer {
         int x = xOffset + 2;
         int y = yOffset + 12;
 
-        graphics.fill(RenderPipelines.GUI, x, y, x + i, y + 1, color);
+        graphics.fill(GuiPipeline.DEFAULT, x, y, x + i, y + 1, color);
     }
 
 }

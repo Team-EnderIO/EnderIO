@@ -10,7 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -69,18 +69,18 @@ public class ConduitBundleExtension implements IClientBlockExtensions {
         if (level.getBlockEntity(pos) instanceof ConduitBundleBlockEntity conduitBundle) {
             // Get default conduit sound
             var player = Minecraft.getInstance().player;
-            SoundType soundType = state.getSoundType(level, pos, player);
+            BlockSoundSet soundType = state.getSounds(level, pos, player);
 
             // Get facade sound.
             if (conduitBundle.hasFacade()) {
                 var facadeBlock = conduitBundle.getFacadeBlock();
                 if (ClientFacadeVisibility.areFacadesVisible()) {
-                    soundType = facadeBlock.getSoundType(facadeBlock.defaultBlockState(), level, pos, player);
+                    soundType = facadeBlock.defaultBlockState().getSounds(level, pos, player);
                 }
             }
 
-            level.playSound(player, pos, soundType.getBreakSound(), SoundSource.BLOCKS,
-                (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+            level.playSound(player, pos, soundType.breakSound().get(), SoundSource.BLOCKS,
+                (soundType.volume() + 1.0F) / 2.0F, soundType.pitch() * 0.8F);
             return true;
         }
 

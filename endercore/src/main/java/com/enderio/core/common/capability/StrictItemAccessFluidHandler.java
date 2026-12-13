@@ -22,7 +22,7 @@ public class StrictItemAccessFluidHandler extends ItemAccessFluidHandler {
     }
 
     public StrictItemAccessFluidHandler(ItemAccess itemAccess, DataComponentType<SimpleFluidContent> component, int capacity, TagKey<Fluid> validFluidTag) {
-        this(itemAccess, component, capacity, fluid -> fluid.is(validFluidTag));
+        this(itemAccess, component, capacity, fluid -> fluid.defaultFluidState().is(validFluidTag));
     }
 
     public StrictItemAccessFluidHandler(ItemAccess itemAccess, DataComponentType<SimpleFluidContent> component, int capacity, Predicate<Fluid> isFluidValid) {

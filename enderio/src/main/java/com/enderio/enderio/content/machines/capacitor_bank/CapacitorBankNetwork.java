@@ -160,7 +160,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
     public int receiveEnergy(BlockPos pos, @Nullable Direction side, int amount, TransactionContext transaction) {
         long energyBefore = getTotalEnergyStored();
         long energyAfter = Math.min(energyBefore + amount, getTotalMaxEnergyStored());
-        int result = Math.toIntExact(Mth.clamp(energyAfter - energyBefore, 0, Integer.MAX_VALUE));
+        int result = Math.toIntExact(Math.clamp(energyAfter - energyBefore, 0, Integer.MAX_VALUE));
 
         this.energyJournal.createSnapshot();
         this.totalEnergyStored = energyAfter;
@@ -281,8 +281,8 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
 
     @Override
     protected void onNodeRemoved(CapacitorBankNode node) {
-        totalMaxEnergyStored = Mth.clamp(totalMaxEnergyStored - node.getMaxEnergyStored(), 0, Long.MAX_VALUE);
-        totalEnergyStored = Mth.clamp(totalEnergyStored,0, getTotalMaxEnergyStored());
+        totalMaxEnergyStored = Math.clamp(totalMaxEnergyStored - node.getMaxEnergyStored(), 0, Long.MAX_VALUE);
+        totalEnergyStored = Math.clamp(totalEnergyStored,0, getTotalMaxEnergyStored());
         positions.remove(node.getPos());
     }
 
@@ -292,7 +292,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
             return;
         }
 
-        totalMaxEnergyStored = Mth.clamp(totalMaxEnergyStored + node.getMaxEnergyStored(),0, Long.MAX_VALUE);
+        totalMaxEnergyStored = Math.clamp(totalMaxEnergyStored + node.getMaxEnergyStored(),0, Long.MAX_VALUE);
         if (positions == null) { //This is called in init when it's not ready yet, so just wait
             return;
         }
@@ -303,7 +303,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
     //Node has a BE now, update the network
     public void init(CapacitorBankNode node) {
         //Change the total capacity to the difference of the stored and the current one.
-        totalMaxEnergyStored = Mth.clamp(totalMaxEnergyStored - node.getCapacity() + node.getMaxEnergyStored(),0, Long.MAX_VALUE);
+        totalMaxEnergyStored = Math.clamp(totalMaxEnergyStored - node.getCapacity() + node.getMaxEnergyStored(),0, Long.MAX_VALUE);
         positions.add(node.getPos());
     }
 
@@ -325,7 +325,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
         this.totalMaxEnergyStored += other.getTotalMaxEnergyStored();
         this.totalEnergyStored += other.totalEnergyStored;
         other.totalEnergyStored = 0;
-        this.totalEnergyStored = Mth.clamp(totalEnergyStored,0, getTotalMaxEnergyStored());
+        this.totalEnergyStored = Math.clamp(totalEnergyStored,0, getTotalMaxEnergyStored());
         this.positions.clear();
         this.positions.addAll(nodes().stream().map(CapacitorBankNode::getPos).toList());
         other.setRedstoneControl(this.redstoneControl);

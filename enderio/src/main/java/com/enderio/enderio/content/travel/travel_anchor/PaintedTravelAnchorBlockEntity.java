@@ -6,6 +6,7 @@ import com.enderio.enderio.content.paint.block.entity.SinglePaintedBlockEntity;
 import com.enderio.enderio.foundation.EIONBTKeys;
 import com.enderio.enderio.init.EIOBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
@@ -75,7 +76,7 @@ public class PaintedTravelAnchorBlockEntity extends TravelAnchorBlockEntity impl
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider lookupProvider) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider lookupProvider) {
         CompoundTag nbt = super.getUpdateTag(lookupProvider);
         writePaint(nbt);
         return nbt;

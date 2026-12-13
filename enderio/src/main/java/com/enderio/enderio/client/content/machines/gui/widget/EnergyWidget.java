@@ -7,8 +7,8 @@ import com.enderio.enderio.foundation.energy.EnergyStorageInfo;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 import java.text.NumberFormat;
@@ -27,7 +27,7 @@ public class EnergyWidget extends EIOWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         // Don't bother if we have no energy capacity, protects from divide by zero's when there's no capacitor.
         EnergyStorageInfo storage = storageSupplier.get();
         if (storage.capacity() <= 0) {
@@ -43,13 +43,13 @@ public class EnergyWidget extends EIOWidget {
         for (int i = 0; i < Math.ceil(renderableHeight / 16f); i++) {
             int drawingHeight = Math.min(16, renderableHeight - 16*i);
             int notDrawingHeight = 16 - drawingHeight;
-            graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS, x, y + notDrawingHeight, 0, 128 + notDrawingHeight, width, drawingHeight, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, WIDGETS, x, y + notDrawingHeight, 0, 128 + notDrawingHeight, width, drawingHeight, 256, 256);
             graphics.pose().translate(0,-16);
         }
 
         graphics.pose().popMatrix();
 
-        renderToolTip(graphics, mouseX, mouseY);
+        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     @Override

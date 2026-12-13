@@ -15,6 +15,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -90,8 +91,8 @@ public class VatMenu extends MachineMenu<VatBlockEntity> {
     }
 
     private void addSlots() {
-        addSlot(new MachineSlot(getMachineInventory(), VatBlockEntity.REAGENTS.slot(0), 56, 12));
-        addSlot(new MachineSlot(getMachineInventory(), VatBlockEntity.REAGENTS.slot(1), 105, 12));
+        addSlot(new MachineSlot(getMachineInventory(), VatBlockEntity.REAGENTS.slot(0), 56, 12, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), VatBlockEntity.REAGENTS.slot(1), 105, 12, Slot.Section.INPUT));
 
         addPlayerInventorySlots(8, 84);
     }

@@ -14,9 +14,9 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.client.gui.GuiLayer;
+import net.neoforged.neoforge.client.gui.HudLayer;
 
-public class TravelAnchorHud implements GuiLayer {
+public class TravelAnchorHud implements HudLayer {
     public static final TravelAnchorHud INSTANCE = new TravelAnchorHud();
 
     private TravelAnchorHud() {
@@ -27,7 +27,7 @@ public class TravelAnchorHud implements GuiLayer {
     static final int ITEM_SIZE = 16;
 
     @Override
-    public void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    public void render(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         Player player = minecraft.player;
 

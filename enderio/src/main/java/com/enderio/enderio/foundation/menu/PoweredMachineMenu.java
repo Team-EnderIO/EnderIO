@@ -8,6 +8,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import org.jspecify.annotations.Nullable;
 
@@ -50,6 +51,6 @@ public class PoweredMachineMenu<T extends PoweredMachineBlockEntity> extends Mac
             throw new IllegalStateException("Unable to get capacitor slot index, inventory has no capacitor slot.");
         }
 
-        addSlot(new MachineSlot(inventory, machine.getCapacitorSlotIndex(), x, y)).setBackground(EMPTY_CAPACITOR_SLOT);
+        addSlot(new MachineSlot(inventory, machine.getCapacitorSlotIndex(), x, y, Slot.Section.CONTAINER)).setBackground(EMPTY_CAPACITOR_SLOT);
     }
 }

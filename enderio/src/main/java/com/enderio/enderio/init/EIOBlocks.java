@@ -75,10 +75,10 @@ import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.PressurePlateBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WeightedPressurePlateBlock;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -119,7 +119,7 @@ public class EIOBlocks {
 
     private static DeferredBlock<Block> registerMetalBlock(String name) {
         return registerWithItem(name, Block::new,
-            BlockBehaviour.Properties.of().sound(SoundType.METAL).mapColor(MapColor.METAL).strength(5, 6).requiresCorrectToolForDrops());
+            BlockBehaviour.Properties.of().sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).strength(5, 6).requiresCorrectToolForDrops());
     }
 
     // endregion
@@ -143,30 +143,30 @@ public class EIOBlocks {
     //    public static final RegiliteBlock<Block> SCULK_CHASSIS = registerChassisBlock("sculk_chassis");
 
     private static DeferredBlock<Block> registerChassisBlock(String name) {
-        return registerWithItem(name, Block::new, BlockBehaviour.Properties.of().noOcclusion().sound(SoundType.METAL).mapColor(MapColor.METAL).strength(5, 6));
+        return registerWithItem(name, Block::new, BlockBehaviour.Properties.of().noOcclusion().sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).strength(5, 6));
     }
 
     // endregion
 
     // region Dark Steel Building Blocks
 
-    public static final DeferredBlock<LadderBlock> DARK_STEEL_LADDER = registerWithItem("dark_steel_ladder", LadderBlock::new, BlockBehaviour.Properties.of().strength(0.4f).requiresCorrectToolForDrops().sound(SoundType.METAL).mapColor(MapColor.METAL).noOcclusion());
+    public static final DeferredBlock<LadderBlock> DARK_STEEL_LADDER = registerWithItem("dark_steel_ladder", LadderBlock::new, BlockBehaviour.Properties.of().strength(0.4f).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).noOcclusion());
 
     public static final DeferredBlock<IronBarsBlock> DARK_STEEL_BARS = registerWithItem("dark_steel_bars", IronBarsBlock::new,
-            BlockBehaviour.Properties.of().strength(5.0f, 1000.0f).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion());
+            BlockBehaviour.Properties.of().strength(5.0f, 1000.0f).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion());
 
     public static final DeferredBlock<DoorBlock> DARK_STEEL_DOOR = registerWithItem("dark_steel_door", props -> new DoorBlock(BlockSetType.IRON, props),
-            BlockBehaviour.Properties.of().strength(5.0f, 2000.0f).sound(SoundType.METAL).mapColor(MapColor.METAL).noOcclusion());
+            BlockBehaviour.Properties.of().strength(5.0f, 2000.0f).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).noOcclusion());
 
     public static final DeferredBlock<TrapDoorBlock> DARK_STEEL_TRAPDOOR = registerWithItem("dark_steel_trapdoor", props -> new TrapDoorBlock(BlockSetType.IRON, props),
-            BlockBehaviour.Properties.of().strength(5.0f, 2000.0f).sound(SoundType.METAL).mapColor(MapColor.METAL).noOcclusion());
+            BlockBehaviour.Properties.of().strength(5.0f, 2000.0f).sound(BlockSoundSets.METAL).mapColor(MapColor.METAL).noOcclusion());
 
     public static final DeferredBlock<IronBarsBlock> END_STEEL_BARS = registerWithItem("end_steel_bars", IronBarsBlock::new,
-            BlockBehaviour.Properties.of().strength(5.0f, 1000.0f).requiresCorrectToolForDrops().sound(SoundType.METAL).noOcclusion());
+            BlockBehaviour.Properties.of().strength(5.0f, 1000.0f).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL).noOcclusion());
 
     public static final DeferredBlock<ReinforcedObsidianBlock> REINFORCED_OBSIDIAN = registerWithItem("reinforced_obsidian_block", ReinforcedObsidianBlock::new,
             BlockBehaviour.Properties.of()
-                .sound(SoundType.STONE)
+                .sound(BlockSoundSets.STONE)
                 .strength(50, 2000)
                 .requiresCorrectToolForDrops()
                 .mapColor(MapColor.COLOR_BLACK)
@@ -303,7 +303,7 @@ public class EIOBlocks {
         BlockBehaviour.Properties.of()
             .requiresCorrectToolForDrops()
             .strength(5.0F, 6.0F)
-            .sound(SoundType.CHAIN)
+            .sound(BlockSoundSets.CHAIN)
             .noOcclusion()
             .mapColor(MapColor.NONE));
 

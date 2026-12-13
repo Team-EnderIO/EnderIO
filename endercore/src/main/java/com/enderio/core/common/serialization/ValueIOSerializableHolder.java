@@ -84,11 +84,11 @@ public class ValueIOSerializableHolder<T extends ValueIOSerializable> implements
     <T> DataResult<CompoundTag> toCompound(DynamicOps<T> ops) {
         ProblemReporter.Collector reporter = new ProblemReporter.Collector();
         TagValueOutput output = ops instanceof RegistryOps<T> registryOps ?
-            TagValueOutput.createWithContext(reporter, CommonHooks.extractLookupProvider(registryOps)) :
+            TagValueOutput.createWithoutContext(reporter) : //TODO 26.4 CommonHooks.extractLookupProvider replacement?
             TagValueOutput.createWithoutContext(reporter);
         Objects.requireNonNull(unpacked).serialize(output);
         CompoundTag buildResult = output.buildResult();
-        if (reporter.isEmpty()) {
+        if (!reporter.hasErrors()) {
             // TODO: Consider potential effects
             serialized = buildResult;//update the serialized value only on success (?)
             return DataResult.success(buildResult);

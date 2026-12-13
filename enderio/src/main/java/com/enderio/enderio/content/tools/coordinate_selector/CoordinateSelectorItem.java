@@ -3,6 +3,7 @@ package com.enderio.enderio.content.tools.coordinate_selector;
 import com.enderio.enderio.api.attachment.CoordinateSelection;
 import com.enderio.enderio.content.tools.ToolsLang;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -83,7 +84,12 @@ public class CoordinateSelectorItem extends Item {
             public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
                 return new CoordinateMenu(containerId, selection, null);
             }
-        }, buf -> CoordinateMenu.writeAdditionalData(buf, selection, ""));
+
+            @Override
+            public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                CoordinateMenu.writeAdditionalData(buffer, selection, "");
+            }
+        });
     }
 
     private static boolean checkPaper(Player player) {

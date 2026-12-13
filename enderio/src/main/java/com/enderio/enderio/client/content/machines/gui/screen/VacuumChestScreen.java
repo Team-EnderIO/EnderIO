@@ -10,7 +10,7 @@ import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.vacuum.chest.VacuumChestMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -49,16 +49,16 @@ public class VacuumChestScreen extends MachineScreen<VacuumChestMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, VACUUM_CHEST_BG, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, VACUUM_CHEST_BG, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(font, FiltersLang.GUI_FILTER, 8, 74, CommonColors.DARK_GRAY, false);
         graphics.text(font, MachinesLang.RANGE, imageWidth - 8 - font.width(MachinesLang.RANGE), 74, CommonColors.DARK_GRAY, false);
         graphics.text(font, menu.getRange() + "", imageWidth - 8 - 8 - 10, 90, CommonColors.DARK_GRAY, false);
-        super.extractLabels(graphics, mouseX, mouseY);
+        super.extractLabels(graphics);
     }
 }

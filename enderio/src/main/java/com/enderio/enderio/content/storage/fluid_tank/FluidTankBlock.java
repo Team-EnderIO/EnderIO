@@ -45,7 +45,7 @@ public class FluidTankBlock extends MachineBlock<FluidTankBlockEntity> {
     @Override
     public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
         if (level.getBlockEntity(pos) instanceof FluidTankBlockEntity tank) {
-            return tank.getStoredFluid().getFluid().getFluidType().getLightLevel();
+            return tank.getStoredFluid().getFluid().getLightEmission();
         }
 
         return super.getLightEmission(state, level, pos);

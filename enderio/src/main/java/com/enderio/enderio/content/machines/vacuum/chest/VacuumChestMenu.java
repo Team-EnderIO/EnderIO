@@ -7,6 +7,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class VacuumChestMenu extends VacuumMenu<VacuumChestBlockEntity> {
 
@@ -22,11 +23,11 @@ public class VacuumChestMenu extends VacuumMenu<VacuumChestBlockEntity> {
     }
 
     private void addSlots() {
-        this.addSlot(new MachineSlot(getMachineInventory(), VacuumMachineBlockEntity.FILTER, 8, 86));
+        this.addSlot(new MachineSlot(getMachineInventory(), VacuumMachineBlockEntity.FILTER, 8, 86, Slot.Section.CONTAINER));
 
         for (int j = 0; j < 3; ++j) {
             for (int k = 0; k < 9; ++k) {
-                this.addSlot(new MachineSlot(getMachineInventory(), k + j * 9, 8 + k * 18, 18 + j * 18));
+                this.addSlot(new MachineSlot(getMachineInventory(), k + j * 9, 8 + k * 18, 18 + j * 18, Slot.Section.CONTAINER));
             }
         }
 

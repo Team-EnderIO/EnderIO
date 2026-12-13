@@ -12,6 +12,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
@@ -19,7 +20,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 // 26.2-port: MultiBufferSource removed in 26.2
 // import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -218,7 +219,7 @@ public class IOConfigOverlay extends BaseOverlay {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (!visible) {
             return;
         }
@@ -231,8 +232,8 @@ public class IOConfigOverlay extends BaseOverlay {
         int centerY = getY() + (height / 2);
 
         // Calculate mouse offset from center of overlay
-        float adjustedMouseX = (mouseX - centerX);
-        float adjustedMouseY = (mouseY - centerY);
+        float adjustedMouseX = (graphics.mouseX() - centerX);
+        float adjustedMouseY = (graphics.mouseY() - centerY);
 
         // Ray-cast hit on block shape
         var ray = createRay(adjustedMouseX, adjustedMouseY);
@@ -272,7 +273,7 @@ public class IOConfigOverlay extends BaseOverlay {
         extractSelectedModeLabel(graphics);
 
         // after scissor to prevent clipping the tooltip
-        extractShowNeighborButton(graphics, mouseX, mouseY);
+        extractShowNeighborButton(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     private void extractSelectedModeLabel(GuiGraphicsExtractor graphics) {
@@ -286,7 +287,7 @@ public class IOConfigOverlay extends BaseOverlay {
             var ioMode = ioConfigurable.getIOMode(selectedFace.side);
             IOModeMap map = IOModeMap.getMapFromMode(ioMode);
             Rect2i iconBounds = map.getRect();
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, IO_CONFIG_OVERLAY, 48, 16, iconBounds.getX(), iconBounds.getY(), getX() + 4,
+            graphics.blitSprite(GuiPipeline.TEXTURED, IO_CONFIG_OVERLAY, 48, 16, iconBounds.getX(), iconBounds.getY(), getX() + 4,
                 getY() + height - 4 - MINECRAFT.font.lineHeight - iconBounds.getHeight(), iconBounds.getWidth(),
                 iconBounds.getHeight());
             graphics.pose().pushMatrix();
@@ -297,10 +298,10 @@ public class IOConfigOverlay extends BaseOverlay {
     }
 
     private void extractShowNeighborButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, NEIGHBOURS_BTN, neighBtnRect.getX(), neighBtnRect.getY(), 16, 16);
+        graphics.blitSprite(GuiPipeline.TEXTURED, NEIGHBOURS_BTN, neighBtnRect.getX(), neighBtnRect.getY(), 16, 16);
         if (neighBtnRect.contains(mouseX, mouseY)) {
             graphics.tooltip(MINECRAFT.font, List.of(ClientTooltipComponent.create(EIOCommonLang.TOGGLE_NEIGHBOUR.copy().withStyle(ChatFormatting.WHITE).getVisualOrderText())),
-                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, false);
+                    mouseX, mouseY, DefaultTooltipPositioner.INSTANCE, null, 0);
         }
     }
 

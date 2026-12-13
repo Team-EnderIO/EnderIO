@@ -5,8 +5,8 @@ import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.foundation.fluid.FluidStorageInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
@@ -27,7 +27,7 @@ public class FluidStackWidget extends EIOWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         FluidStorageInfo fluidTank = fluidStorageSupplier.get();
         if (!fluidTank.contents().isEmpty()) {
@@ -55,7 +55,7 @@ public class FluidStackWidget extends EIOWidget {
             for (int i = 0; i < Math.ceil(renderableHeight / 16f); i++) {
                 int drawingHeight = Math.min(16, renderableHeight - 16 * i);
                 int notDrawingHeight = 16 - drawingHeight;
-                graphics.blit(RenderPipelines.GUI_TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y + notDrawingHeight, sprite.getU0() * atlasWidth,
+                graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y + notDrawingHeight, sprite.getU0() * atlasWidth,
                     sprite.getV0() * atlasHeight + notDrawingHeight, width, drawingHeight, atlasWidth, atlasHeight, color);
                 graphics.pose().translate(0, -16);
             }
@@ -63,7 +63,7 @@ public class FluidStackWidget extends EIOWidget {
             graphics.pose().popMatrix();
         }
 
-        renderToolTip(graphics, mouseX, mouseY);
+        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     @Override

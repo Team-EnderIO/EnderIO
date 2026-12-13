@@ -16,13 +16,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
@@ -45,7 +43,7 @@ public class XPObeliskBlockEntity extends MachineBlockEntity {
     public static final FluidStorageLayout FLUID_STORAGE_LAYOUT =
         FluidStorageLayout.builder()
             .add(TANK_SLOT, SlotTemplates.storage(Integer.MAX_VALUE), slot -> slot
-                .filter((_, resource) -> resource.getFluid().is(Tags.Fluids.EXPERIENCE)))
+                .filter((_, resource) -> resource.getFluid().defaultFluidState().is(Tags.Fluids.EXPERIENCE)))
             .build();
 
     private final FluidStorage fluidStorage;
@@ -150,13 +148,13 @@ public class XPObeliskBlockEntity extends MachineBlockEntity {
         // next extract is wonky.
         int xpToAdd = drained / ExperienceUtil.EXP_TO_FLUID;
         while (xpToAdd > 0) {
-            int xp = Mth.clamp((int) Math.floor(
+            int xp = Math.clamp((int) Math.floor(
                     (1 - player.experienceProgress) * ExperienceUtil.getXpNeededForNextLevel(player.experienceLevel)),
                     0, xpToAdd);
 
             // If we can't add the rest of this level's progress, move on.
             if (xp <= 0) {
-                xp = Mth.clamp(ExperienceUtil.getXpNeededForNextLevel(player.experienceLevel + 1), 0, xpToAdd);
+                xp = Math.clamp(ExperienceUtil.getXpNeededForNextLevel(player.experienceLevel + 1), 0, xpToAdd);
             }
 
             if (xp <= 0) {
@@ -183,10 +181,10 @@ public class XPObeliskBlockEntity extends MachineBlockEntity {
         cappedVolume = cappedVolume - cappedVolume % ExperienceUtil.EXP_TO_FLUID;
 
         // Determine the fluid to fill with
-        Fluid fillFluid = EIOFluids.XP_JUICE.source().get();
+        Fluid fillFluid = EIOFluids.XP_JUICE.fluid().get();
         FluidStack currentFluid = getStoredFluid();
 
-        if (!currentFluid.isEmpty() && !currentFluid.getFluid().isSame(fillFluid)) {
+        if (!currentFluid.isEmpty() && !currentFluid.getFluid().defaultFluidState().is(fillFluid)) {
             fillFluid = currentFluid.getFluid();
         }
 
@@ -203,14 +201,14 @@ public class XPObeliskBlockEntity extends MachineBlockEntity {
         // next extract is wonky.
         int xpToRemove = filled / ExperienceUtil.EXP_TO_FLUID;
         while (xpToRemove > 0) {
-            int xp = Mth.clamp(
+            int xp = Math.clamp(
                     (int) Math.floor(
                             player.experienceProgress * ExperienceUtil.getXpNeededForNextLevel(player.experienceLevel)),
                     0, xpToRemove);
 
             // If we can't remove the rest of this level's progress, move on.
             if (xp <= 0) {
-                xp = Mth.clamp(ExperienceUtil.getXpNeededForNextLevel(player.experienceLevel - 1), 0, xpToRemove);
+                xp = Math.clamp(ExperienceUtil.getXpNeededForNextLevel(player.experienceLevel - 1), 0, xpToRemove);
             }
 
             if (xp <= 0) {

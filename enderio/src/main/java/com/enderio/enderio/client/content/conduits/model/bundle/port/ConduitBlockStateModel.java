@@ -29,6 +29,7 @@ import net.minecraft.core.Vec3i;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.state.BlockState;
@@ -317,12 +318,12 @@ public class ConduitBlockStateModel implements DynamicBlockStateModel {
             } else if (insert != null && quad.materialInfo().tintIndex() == 1) {
                 var mutableQuad = new MutableQuad();
                 mutableQuad.setFrom(quad);
-                mutableQuad.setColor(insert.getTextureDiffuseColor());
+                mutableQuad.setColor(CommonColors.TEXTURE_TINT_COLORS.pick(insert));
                 newQuads.add(mutableQuad.toBakedQuad());
             } else if (extract != null && quad.materialInfo().tintIndex() == 0) {
                 var mutableQuad = new MutableQuad();
                 mutableQuad.setFrom(quad);
-                mutableQuad.setColor(extract.getTextureDiffuseColor());
+                mutableQuad.setColor(CommonColors.TEXTURE_TINT_COLORS.pick(extract));
                 newQuads.add(mutableQuad.toBakedQuad());
             } else {
                 newQuads.add(quad);

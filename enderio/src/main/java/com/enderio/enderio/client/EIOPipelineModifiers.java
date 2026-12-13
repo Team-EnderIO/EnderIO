@@ -3,27 +3,27 @@ package com.enderio.enderio.client;
 import com.enderio.enderio.EnderIO;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.resources.ResourceKey;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.pipeline.PipelineModifier;
-import net.neoforged.neoforge.client.pipeline.RegisterPipelineModifiersEvent;
 
-@EventBusSubscriber(value = Dist.CLIENT)
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.pipeline.PipelineModifier;
+import net.neoforged.neoforge.client.registries.NeoForgeClientRegistries;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
 public class EIOPipelineModifiers {
+
+    private static final DeferredRegister<PipelineModifier> PIPELINE_MODIFIERS = DeferredRegister.create(NeoForgeClientRegistries.Keys.RENDER_PIPELINE_MODIFIER, EnderIO.MOD_ID);
+
     /**
      * Force ENTITY_CUTOUT, ENTITY_CUTOUT_CULLED and ENTITY_SOLID to blend.
      */
-    public static final ResourceKey<PipelineModifier> FORCE_TRANSLUCENT = ResourceKey.create(PipelineModifier.MODIFIERS_KEY, EnderIO.id("force_translucent"));
-
-    @SubscribeEvent
-    public static void onRegisterModifiers(RegisterPipelineModifiersEvent event)
-    {
-        event.register(FORCE_TRANSLUCENT, (pipeline, name) ->
-        {
-            if (pipeline == RenderPipelines.ENTITY_CUTOUT || pipeline == RenderPipelines.ENTITY_CUTOUT_CULL || pipeline == RenderPipelines.ENTITY_SOLID)
+    public static final DeferredHolder<PipelineModifier, PipelineModifier> FORCE_TRANSLUCENT = PIPELINE_MODIFIERS.register("force_translucent",
+        () -> (pipeline, name) -> {
+            if (pipeline == RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.CUTOUT, null)) ||
+                pipeline == RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.CUTOUT_CULL, null)) ||
+                pipeline == RenderPipelines.entity(new RenderPipelines.EntityParameters(EntityRenderPipelineVariant.SOLID, null)))
             {
                 return pipeline.toBuilder()
                     .withLocation(name)
@@ -32,5 +32,11 @@ public class EIOPipelineModifiers {
             }
             return pipeline;
         });
+
+
+    public static void register(IEventBus bus) {
+        PIPELINE_MODIFIERS.register(bus);
     }
+
+
 }

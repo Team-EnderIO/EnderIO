@@ -83,14 +83,14 @@ public class RedstoneDoubleChannelFilterMenu extends AbstractContainerMenu {
 
         // Hotbar
         for (int x = 0; x < 9; x++) {
-            Slot ref = new Slot(inventory, x, xPos + x * 18, yPos + 58);
+            Slot ref = new Slot(inventory, x, xPos + x * 18, yPos + 58, Slot.Section.HOTBAR);
             this.addSlot(ref);
         }
 
         // Inventory
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 9; x++) {
-                Slot ref = new Slot(inventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18);
+                Slot ref = new Slot(inventory, x + y * 9 + 9, xPos + x * 18, yPos + y * 18, Slot.Section.INVENTORY);
                 this.addSlot(ref);
             }
         }

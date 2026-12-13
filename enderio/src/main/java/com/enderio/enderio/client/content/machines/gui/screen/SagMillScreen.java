@@ -13,11 +13,11 @@ import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.sag_mill.SagMillMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
@@ -47,13 +47,13 @@ public class SagMillScreen extends MachineScreen<SagMillMenu> {
         super.init();
         centerAlignTitleLabelX();
 
-        addRenderableOnly(NewProgressWidget.topDown(leftPos + 80, topPos + 47, 16, 24, PROGRESS_SPRITE, menu::getCraftingProgress, true));
+        addRenderableWidget(NewProgressWidget.topDown(leftPos + 80, topPos + 47, 16, 24, PROGRESS_SPRITE, menu::getCraftingProgress, true));
 
-        addRenderableOnly(new ActivityWidget(leftPos + 153, topPos + 89, menu::getMachineStates, true));
+        addRenderableWidget(new ActivityWidget(leftPos + 153, topPos + 89, menu::getMachineStates, true));
 
-        addRenderableOnly(new NewCapacitorEnergyWidget(leftPos + 7, topPos + 27, menu::getEnergyStorage, menu::isCapacitorInstalled));
+        addRenderableWidget(new NewCapacitorEnergyWidget(leftPos + 7, topPos + 27, menu::getEnergyStorage, menu::isCapacitorInstalled));
 
-        addRenderableOnly(new GrindingBallWidget(142 + leftPos, 39 + topPos));
+        addRenderableWidget(new GrindingBallWidget(142 + leftPos, 39 + topPos));
 
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 6 - 16, topPos + 6 + 55, menu::getRedstoneControl, menu::setRedstoneControl,
             EIOCommonLang.REDSTONE_MODE));
@@ -63,9 +63,9 @@ public class SagMillScreen extends MachineScreen<SagMillMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     private class GrindingBallWidget extends AbstractWidget {
@@ -92,15 +92,15 @@ public class SagMillScreen extends MachineScreen<SagMillMenu> {
         private float tooltipDuraCache;
 
         @Override
-        public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
             float durability = menu.getGrindingBallDamage();
             var data = menu.getGrindingBallData();
 
             int yOffset = (int) Math.ceil(this.height * (1.0f - durability));
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, BALL_DURABILITY_SPRITE, WIDTH, HEIGHT, 0, yOffset, getX(), getY() + yOffset, WIDTH, HEIGHT - yOffset);
+            graphics.blitSprite(GuiPipeline.TEXTURED, BALL_DURABILITY_SPRITE, WIDTH, HEIGHT, 0, yOffset, getX(), getY() + yOffset, WIDTH, HEIGHT - yOffset);
 
-            if (this.isHoveredOrFocused() && (tooltipDataCache != data || tooltipDuraCache != durability)) {
+            if ((this.isHovered() || this.isFocused()) && (tooltipDataCache != data || tooltipDuraCache != durability)) {
                 tooltipDataCache = data;
                 tooltipDuraCache = durability;
 

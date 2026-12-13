@@ -4,15 +4,13 @@ import com.enderio.core.client.gui.widgets.EIOWidget;
 import com.enderio.enderio.foundation.fluid.FluidStorageInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.Arrays;
@@ -28,7 +26,7 @@ public class FluidStackStaticWidget extends EIOWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         FluidStorageInfo fluidTank = fluidStorageSupplier.get();
         if (!fluidTank.contents().isEmpty()) {
@@ -44,10 +42,10 @@ public class FluidStackStaticWidget extends EIOWidget {
 
             int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
             int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, width,
+            graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, width,
                 height, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
 
-            renderToolTip(graphics, mouseX, mouseY);
+            renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
         }
 
     }

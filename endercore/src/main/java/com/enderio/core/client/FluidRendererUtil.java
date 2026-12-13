@@ -19,7 +19,7 @@ public class FluidRendererUtil {
         if (fluidStack.isEmpty()) return;
 
         Fluid fluid = fluidStack.getFluid();
-        int light = fluid.getFluidType().getLightLevel(fluidStack);
+        int light = fluid.getLightEmission();
         if (light > 0) {
             packedLight = LightCoordsUtil.pack(light, light);
         }

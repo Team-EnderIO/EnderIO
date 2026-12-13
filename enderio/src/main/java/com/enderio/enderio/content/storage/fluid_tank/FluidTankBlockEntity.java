@@ -36,8 +36,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.ResourceHandlerUtil;
@@ -59,7 +59,7 @@ public abstract class FluidTankBlockEntity extends MachineBlockEntity {
         side) -> be.fluidStorage != null ? SidedResourceHandler.of(new ExternalResourceStorageView<>(be.fluidStorage), side, be) : null;
 
     public static class Standard extends FluidTankBlockEntity {
-        public static final int CAPACITY = 16 * FluidType.BUCKET_VOLUME;
+        public static final int CAPACITY = 16 * FluidInstance.BUCKET_VOLUME;
 
         public Standard(BlockPos worldPosition, BlockState blockState) {
             super(EIOBlockEntities.FLUID_TANK.get(), worldPosition, blockState);
@@ -72,7 +72,7 @@ public abstract class FluidTankBlockEntity extends MachineBlockEntity {
     }
 
     public static class Enhanced extends FluidTankBlockEntity {
-        public static final int CAPACITY = 32 * FluidType.BUCKET_VOLUME;
+        public static final int CAPACITY = 32 * FluidInstance.BUCKET_VOLUME;
 
         public Enhanced(BlockPos worldPosition, BlockState blockState) {
             super(EIOBlockEntities.PRESSURIZED_FLUID_TANK.get(), worldPosition, blockState);

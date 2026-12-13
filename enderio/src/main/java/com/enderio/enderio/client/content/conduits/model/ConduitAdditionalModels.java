@@ -25,7 +25,7 @@ public class ConduitAdditionalModels {
     public static final Identifier CONDUIT_IO_REDSTONE = EnderIO.id("block/io/redstone");
 
     @SubscribeEvent
-    public static void registerModels(ModelEvent.RegisterLoaders event) {
+    public static void registerModels(ModelEvent.RegisterStandalone event) { //TODO 26.4 is this correct?
 
         ConduitModelModifiers.init();
         //ConduitModelModifiers.getAllModelDependencies().forEach(event::register); //TODO this needs to be different

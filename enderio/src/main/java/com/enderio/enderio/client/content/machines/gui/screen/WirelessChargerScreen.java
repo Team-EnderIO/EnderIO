@@ -11,7 +11,7 @@ import com.enderio.enderio.content.machines.obelisks.aversion.AversionObeliskMen
 import com.enderio.enderio.content.machines.wireless_charger.WirelessChargerMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -31,7 +31,7 @@ public class WirelessChargerScreen extends MachineScreen<WirelessChargerMenu> {
     protected void init() {
         super.init();
 
-        addRenderableOnly(new CapacitorEnergyWidget(16 + leftPos, 14 + topPos, 9, 42, menu::getEnergyStorage,
+        addRenderableWidget(new CapacitorEnergyWidget(16 + leftPos, 14 + topPos, 9, 42, menu::getEnergyStorage,
                 menu::isCapacitorInstalled));
 
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 6 - 16, topPos + 6,
@@ -56,13 +56,13 @@ public class WirelessChargerScreen extends MachineScreen<WirelessChargerMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         int rangeOffset = 50;
         graphics.text(font, getMenu().getBlockEntity().getRange() + "", imageWidth - 8 - 16 - font.width(getMenu().getBlockEntity().getRange() + "") - 10,
             rangeOffset + 5, CommonColors.DARK_GRAY, false);
@@ -73,6 +73,6 @@ public class WirelessChargerScreen extends MachineScreen<WirelessChargerMenu> {
         String maxRange = getMenu().getMaxRange() + "";
         graphics.text(font, maxRange, imageWidth / 2 - font.width(maxRange) / 2, 20 + font.lineHeight + 3, CommonColors.DARK_GRAY,
                 false);
-        super.extractLabels(graphics, mouseX, mouseY);
+        super.extractLabels(graphics);
     }
 }

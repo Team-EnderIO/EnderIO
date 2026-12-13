@@ -215,7 +215,7 @@ public class SoulBinderBlockEntity extends PoweredMachineBlockEntity {
     private SoulBindingRecipe.Input createFakeRecipeInput() {
         return new SoulBindingRecipe.Input(getInventory().getStack(INPUT_SOUL),
                 getInventory().getStack(INPUT_OTHER),
-                new FluidStack(EIOFluids.XP_JUICE.source(), Integer.MAX_VALUE));
+                new FluidStack(EIOFluids.XP_JUICE.fluid(), Integer.MAX_VALUE));
     }
 
     // endregion

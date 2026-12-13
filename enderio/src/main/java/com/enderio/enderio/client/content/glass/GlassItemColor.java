@@ -7,6 +7,7 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.ARGB;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.material.MapColor;
 import org.jspecify.annotations.Nullable;
 
 public class GlassItemColor implements ItemTintSource {
@@ -17,7 +18,7 @@ public class GlassItemColor implements ItemTintSource {
         for (var glassBlocks : EIOBlocks.GLASS_BLOCKS.values()) {
             for (var entry : glassBlocks.COLORS.entrySet()) {
                 if (stack.is(entry.getValue().asItem())) {
-                    return ARGB.opaque(entry.getKey().getMapColor().col);
+                    return ARGB.opaque(MapColor.DYE_TO_DEFAULT_COLOR.pick(entry.getKey()).col);
                 }
             }
         }

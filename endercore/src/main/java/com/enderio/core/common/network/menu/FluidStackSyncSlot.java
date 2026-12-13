@@ -71,7 +71,7 @@ public abstract class FluidStackSyncSlot implements SyncSlot {
             return ChangeType.NONE;
         }
 
-        var changeType = currentValue.getFluid().isSame(lastValue.getFluid()) ? ChangeType.PARTIAL : ChangeType.FULL;
+        var changeType = currentValue.getFluid().defaultFluidState().is(lastValue.getFluid()) ? ChangeType.PARTIAL : ChangeType.FULL;
         lastValue = currentValue.copy();
         return changeType;
     }

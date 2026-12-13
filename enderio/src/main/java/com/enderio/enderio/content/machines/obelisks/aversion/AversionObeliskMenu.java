@@ -6,6 +6,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class AversionObeliskMenu extends ObeliskMenu<AversionObeliskBlockEntity> {
 
@@ -22,7 +23,7 @@ public class AversionObeliskMenu extends ObeliskMenu<AversionObeliskBlockEntity>
 
     private void addSlots() {
         addCapacitorSlot(12, 60);
-        addSlot(new MachineSlot(getMachineInventory(), AversionObeliskBlockEntity.FILTER, 81, 31));
+        addSlot(new MachineSlot(getMachineInventory(), AversionObeliskBlockEntity.FILTER, 81, 31, Slot.Section.CONTAINER));
 
         addPlayerInventorySlots(8, 84);
     }

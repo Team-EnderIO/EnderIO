@@ -3,15 +3,12 @@ package com.enderio.enderio.client.content.machines.gui.widget;
 import com.enderio.core.client.gui.widgets.EIOWidget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 
 import java.util.function.Supplier;
@@ -32,7 +29,7 @@ public class FermentationWidget extends EIOWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (shouldShow.get() && !first.get().isEmpty()) {
             renderFluid(graphics, second.get(), progress.get());
             renderFluid(graphics, first.get(), 1 - progress.get());
@@ -60,7 +57,7 @@ public class FermentationWidget extends EIOWidget {
 
         int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
         int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, width,
+        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, width,
             height, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
     }
 }

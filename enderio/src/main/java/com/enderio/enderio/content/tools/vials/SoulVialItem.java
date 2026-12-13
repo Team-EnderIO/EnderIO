@@ -9,10 +9,12 @@ import com.enderio.enderio.content.tools.ToolsLang;
 import com.enderio.enderio.foundation.util.EntityCaptureUtils;
 import com.enderio.enderio.init.EIODataComponents;
 import com.enderio.enderio.init.EIOItems;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.OptionalDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -296,20 +298,24 @@ public class SoulVialItem extends Item implements AdvancedTooltipProvider {
         }
     }
 
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            DispenserBlock.registerBehavior(EIOItems.SOUL_VIAL.get(), new SoulVialDispenseBehavior());
-        });
-    }
+    // TODO 26.4 datagen dispenser
+//    @SubscribeEvent
+//    public static void onCommonSetup(FMLCommonSetupEvent event) {
+//        event.enqueueWork(() -> {
+//            DispenserBlock.registerBehavior(EIOItems.SOUL_VIAL.get(), new SoulVialDispenseBehavior());
+//        });
+//    }
 
     // endregion
 
     // region Dispenser
 
-    private static class SoulVialDispenseBehavior extends OptionalDispenseItemBehavior {
+    private static class SoulVialDispenseBehavior implements DispenseBehavior {
+        private static final SoulVialDispenseBehavior INSTANCE = new SoulVialDispenseBehavior();
+        private static final MapCodec<SoulVialDispenseBehavior> CODEC = MapCodec.unit(INSTANCE);
+
         @Override
-        protected ItemStack execute(BlockSource source, ItemStack stack) {
+        public DispenseResult execute(BlockSource source, ItemStack stack) {
             if (SoulBoundUtils.isBound(stack)) {
                 return release(source, stack);
             } else {
@@ -317,21 +323,21 @@ public class SoulVialItem extends Item implements AdvancedTooltipProvider {
             }
         }
 
-        private ItemStack release(BlockSource source, ItemStack stack) {
-            Direction dispenserDirection = source.state().getValue(DispenserBlock.FACING);
-            AtomicReference<ItemStack> resultStack = new AtomicReference<>();
-            releaseEntity(source.level(), stack, dispenserDirection, source.pos(),
-                () -> resultStack.set(this.consumeWithRemainder(source, stack, EIOItems.SOUL_VIAL.get().getDefaultInstance())));
-
-            if (resultStack.get() != null) {
-                return resultStack.get();
-            } else {
-                this.setSuccess(false);
-                return stack;
-            }
+        @Override
+        public MapCodec<? extends DispenseBehavior> codec() {
+            return CODEC;
         }
 
-        private ItemStack capture(BlockSource source, ItemStack stack) {
+        private DispenseResult release(BlockSource source, ItemStack stack) {
+            Direction dispenserDirection = source.state().getValue(DispenserBlock.FACING);
+            AtomicReference<DispenseResult> resultStack = new AtomicReference<>();
+            releaseEntity(source.level(), stack, dispenserDirection, source.pos(),
+                () -> resultStack.set(DispenseBehavior.consumeWithRemainder(source, stack, EIOItems.SOUL_VIAL.get().getDefaultInstance())));
+
+            return resultStack.get();
+        }
+
+        private DispenseResult capture(BlockSource source, ItemStack stack) {
             BlockPos blockpos = source.pos().relative(source.state().getValue(DispenserBlock.FACING));
             for (LivingEntity livingentity : source.level()
                 .getEntitiesOfClass(LivingEntity.class, new AABB(blockpos),
@@ -340,12 +346,11 @@ public class SoulVialItem extends Item implements AdvancedTooltipProvider {
                 // Copy, consumeWithRemainder will shrink the stack.
                 Optional<ItemStack> filledVial = catchEntity(stack.copy(), livingentity, component -> {});
                 if (filledVial.isPresent()) {
-                    return this.consumeWithRemainder(source, stack, filledVial.get());
+                    return DispenseBehavior.consumeWithRemainder(source, stack, filledVial.get());
                 }
             }
 
-            this.setSuccess(false);
-            return stack;
+            return DispenseResult.failure();
         }
     }
 

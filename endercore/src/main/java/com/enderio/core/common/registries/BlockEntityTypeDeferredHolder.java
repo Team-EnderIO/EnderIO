@@ -1,6 +1,7 @@
 package com.enderio.core.common.registries;
 
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -20,7 +21,7 @@ public class BlockEntityTypeDeferredHolder<T extends BlockEntity> extends Deferr
     }
 
     protected BlockEntityTypeDeferredHolder(ResourceKey<BlockEntityType<?>> key) {
-        super(key);
+        super(Registries.BLOCK_ENTITY_TYPE ,key);
     }
 
     public void registerCapabilityProviders(RegisterCapabilitiesEvent event) {

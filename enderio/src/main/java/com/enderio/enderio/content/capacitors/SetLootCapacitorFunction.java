@@ -9,6 +9,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
+import net.minecraft.world.level.storage.loot.ValidationContext;
 import net.minecraft.world.level.storage.loot.functions.LootItemConditionalFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
@@ -60,6 +61,11 @@ public class SetLootCapacitorFunction extends LootItemConditionalFunction {
 
         stack.set(EIODataComponents.CAPACITOR_DATA, new CapacitorData(base, modifiers));
         return stack;
+    }
+
+    @Override
+    protected void validateCustom(ValidationContext validationContext) {
+        //TODO 26.4
     }
 
     public static Builder<?> setLootCapacitor(Holder<ContextFloatProvider> range) {

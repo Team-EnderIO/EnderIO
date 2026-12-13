@@ -5,10 +5,10 @@ import com.enderio.enderio.compat.ModCompatHelper;
 import com.enderio.enderio.content.machines.MachinesLang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.apache.commons.lang3.NotImplementedException;
@@ -66,7 +66,7 @@ public class NewProgressWidget extends AbstractWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         float progress = progressSupplier.get();
 
         int u = 0;
@@ -99,7 +99,7 @@ public class NewProgressWidget extends AbstractWidget {
         default -> throw new NotImplementedException();
         }
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, width, height, u, v, x, y, uWidth, vHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, width, height, u, v, x, y, uWidth, vHeight);
 
         // Update the contents of the tooltip whenever its hovered, don't waste any time
         // doing it when not hovered.
@@ -107,9 +107,8 @@ public class NewProgressWidget extends AbstractWidget {
         if (this.isHovered() && showTooltip && !ModCompatHelper.hasRecipeViewer()) {
             Minecraft minecraft = Minecraft.getInstance();
 
-            graphics.setTooltipForNextFrame(minecraft.font,
-                    TooltipUtil.withArgs(MachinesLang.TOOLTIP_PROGRESS, (int) (progressSupplier.get() * 100)), mouseX,
-                    mouseY);
+            graphics.setTooltipForNextFrame(minecraft.font, TooltipUtil.withArgs(MachinesLang.TOOLTIP_PROGRESS, (int) (progressSupplier.get() * 100)),
+                graphics.mouseX(), graphics.mouseY());
         }
     }
 }

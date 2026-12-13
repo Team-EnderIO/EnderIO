@@ -9,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.material.Fluid;
@@ -16,10 +17,12 @@ import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.event.EventHooks;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
-public abstract class FireWaterFluid extends BaseFlowingFluid {
+import java.util.function.Supplier;
 
-    protected FireWaterFluid(Properties properties) {
-        super(properties);
+public class FireWaterFluid extends BaseFlowingFluid {
+
+    public FireWaterFluid(Properties properties, Supplier<LiquidBlock> block) {
+        super(properties, block);
     }
 
     @Override
@@ -97,39 +100,48 @@ public abstract class FireWaterFluid extends BaseFlowingFluid {
         }
     }
 
-    public static class Flowing extends FireWaterFluid {
-        public Flowing(Properties properties) {
-            super(properties);
-            this.registerDefaultState(this.getStateDefinition().any().setValue(LEVEL, 7));
-        }
-
-        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        public boolean isSource(FluidState state) {
-            return false;
-        }
-    }
-
-    public static class Source extends FireWaterFluid {
-        public Source(Properties properties) {
-            super(properties);
-        }
-
-        @Override
-        public boolean isSource(FluidState fluidState) {
-            return true;
-        }
-
-        @Override
-        public int getAmount(FluidState fluidState) {
+    @Override
+    public int getAmount(FluidState fluidState) {
+        if (this.isSource(fluidState)) {
             return 8;
         }
+        return fluidState.getValue(LEVEL);
     }
+
+    //TODO 26.4
+//    public static class Flowing extends FireWaterFluid {
+//        public Flowing(Properties properties) {
+//            super(properties);
+//            this.registerDefaultState(this.getStateDefinition().any().setValue(LEVEL, 7));
+//        }
+//
+//        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
+//            super.createFluidStateDefinition(builder);
+//            builder.add(LEVEL);
+//        }
+//
+//        public int getAmount(FluidState state) {
+//            return state.getValue(LEVEL);
+//        }
+//
+//        public boolean isSource(FluidState state) {
+//            return false;
+//        }
+//    }
+//
+//    public static class Source extends FireWaterFluid {
+//        public Source(Properties properties) {
+//            super(properties);
+//        }
+//
+//        @Override
+//        public boolean isSource(FluidState fluidState) {
+//            return true;
+//        }
+//
+//        @Override
+//        public int getAmount(FluidState fluidState) {
+//            return 8;
+//        }
+//    }
 }

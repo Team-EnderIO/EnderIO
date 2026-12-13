@@ -9,6 +9,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class WeatherObeliskMenu extends MachineMenu<WeatherObeliskBlockEntity> {
 
@@ -38,7 +39,7 @@ public class WeatherObeliskMenu extends MachineMenu<WeatherObeliskBlockEntity> {
     }
 
     private void addSlots() {
-        addSlot(new MachineSlot(getMachineInventory(), WeatherObeliskBlockEntity.ROCKET, 80, 11));
+        addSlot(new MachineSlot(getMachineInventory(), WeatherObeliskBlockEntity.ROCKET, 80, 11, Slot.Section.INPUT));
         addPlayerInventorySlots(8, 84);
     }
 

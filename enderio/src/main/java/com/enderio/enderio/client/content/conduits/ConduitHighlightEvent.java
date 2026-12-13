@@ -55,7 +55,7 @@ public class ConduitHighlightEvent {
                     poseStack.translate(offset.x, offset.y, offset.z);
 
                     if (highContrast) {
-                        collector.submitShapeOutline(poseStack, shape, RenderTypes.secondaryBlockOutline(), 0xFF000000, 7F, translucent);
+                        collector.submitShapeOutline(poseStack, shape, RenderTypes.lines(), 0xFF000000, 7F, translucent);
                     }
 
                     int lineColor = highContrast ? CommonColors.HIGH_CONTRAST_DIAMOND : DEFAULT_LINE_COLOR;

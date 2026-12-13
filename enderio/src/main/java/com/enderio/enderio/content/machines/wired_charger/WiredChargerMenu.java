@@ -31,14 +31,14 @@ public class WiredChargerMenu extends PoweredMachineMenu<WiredChargerBlockEntity
 
     private void addSlots() {
         addCapacitorSlot(33, 60);
-        addSlot(new MachineSlot(getMachineInventory(), WiredChargerBlockEntity.ITEM_TO_CHARGE, 75, 28));
-        addSlot(new MachineSlot(getMachineInventory(), WiredChargerBlockEntity.ITEM_CHARGED, 126, 28));
+        addSlot(new MachineSlot(getMachineInventory(), WiredChargerBlockEntity.ITEM_TO_CHARGE, 75, 28, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), WiredChargerBlockEntity.ITEM_CHARGED, 126, 28, Slot.Section.RESULT));
 
         addPlayerInventorySlots(29, 84);
         addArmorSlots(6, 12);
 
         // Add offhand slot
-        addSlot(new Slot(getPlayerInventory(), 40, 6, 84).setBackground(InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD));
+        addSlot(new Slot(getPlayerInventory(), 40, 6, 84, Slot.Section.EQUIPMENT).setBackground(InventoryMenu.EMPTY_ARMOR_SLOT_SHIELD));
     }
 
     public float getChargeProgress() {

@@ -46,7 +46,7 @@ public class ColdFireBlock extends FireBlock {
             return;
         }
 
-        if (age == 15 && random.nextInt(4) == 0 && !this.canCatchFire(level, pos.below(), Direction.UP)) {
+        if (age == 15 && random.nextInt(4) == 0 && !this.canBurn(level, pos.below(), Direction.UP)) {
             level.removeBlock(pos, false);
         }
     }
@@ -57,7 +57,7 @@ public class ColdFireBlock extends FireBlock {
 
     private boolean isValidFireLocation(BlockGetter level, BlockPos pos) {
         for(Direction direction : Direction.values()) {
-            if (this.canCatchFire(level, pos.relative(direction), direction.getOpposite())) {
+            if (this.canBurn(level, pos.relative(direction), direction.getOpposite())) {
                 return true;
             }
         }

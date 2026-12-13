@@ -5,7 +5,7 @@ import com.enderio.enderio.api.conduits.connection.config.IOConnectionConfig;
 import com.enderio.enderio.content.conduits.ConduitLang;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -85,7 +85,7 @@ public abstract class IOConduitScreenType<U extends IOConnectionConfig> extends 
 
         // TODO: This should be a sprite.
         // TODO: 1.21.4: Hardcoded 256x256
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, startX + (WIDTH / 2), startY, 255, 0, 1, 97, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, startX + (WIDTH / 2), startY, 255, 0, 1, 97, 256, 256);
 
         graphics.text(font, leftTitle, startX + leftTitleX, startY + leftTitleY, CommonColors.DARK_GRAY, false);
         graphics.text(font, rightTitle, startX + rightTitleX, startY + rightTitleY, CommonColors.DARK_GRAY, false);

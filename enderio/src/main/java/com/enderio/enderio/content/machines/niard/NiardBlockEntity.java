@@ -40,8 +40,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
@@ -68,7 +68,7 @@ public class NiardBlockEntity extends PoweredMachineBlockEntity implements Range
     private NiardRangeIterator iterator;
 
     public static final SingleResourceSlotKey<FluidResource> TANK = new SingleResourceSlotKey<>();
-    public static final int CAPACITY = 4 * FluidType.BUCKET_VOLUME;
+    public static final int CAPACITY = 4 * FluidInstance.BUCKET_VOLUME;
 
     public static final FluidStorageLayout FLUID_STORAGE_LAYOUT =
         FluidStorageLayout.builder()
@@ -137,7 +137,7 @@ public class NiardBlockEntity extends PoweredMachineBlockEntity implements Range
         do {
             BlockPos pos = iterator.current();
             if ((isSameLiquid(pos) ? isFlowingBlock(pos) : canPlace(pos))) {
-                if (fluidStorage.getAmountAsInt(TANK) >= FluidType.BUCKET_VOLUME) {
+                if (fluidStorage.getAmountAsInt(TANK) >= FluidInstance.BUCKET_VOLUME) {
                     placeFluid(pos);
                     consumeResources();
                 }
@@ -159,7 +159,7 @@ public class NiardBlockEntity extends PoweredMachineBlockEntity implements Range
         try (Transaction transaction = Transaction.openRoot()) {
             int tankIndex = fluidStorage.layout().indexOf(TANK);
             FluidStack currentFluid = fluidStorage.getStack(TANK);
-            fluidStorage.extract(tankIndex, FluidResource.of(currentFluid), FluidType.BUCKET_VOLUME, transaction);
+            fluidStorage.extract(tankIndex, FluidResource.of(currentFluid), FluidInstance.BUCKET_VOLUME, transaction);
             getEnergyStorage().consume(ENERGY_PER_BUCKET, transaction);
             transaction.commit();
         }
@@ -236,9 +236,9 @@ public class NiardBlockEntity extends PoweredMachineBlockEntity implements Range
         Fluid fluidAtPos = level.getBlockState(pos).getFluidState().getType();
         Fluid fluidInTank = fluidStorage.getStack(TANK).getFluid();
 
-        return (fluidInTank == Fluids.WATER && (fluidAtPos == Fluids.WATER || fluidAtPos == Fluids.FLOWING_WATER))
-            || (fluidInTank == Fluids.LAVA && (fluidAtPos == Fluids.LAVA  || fluidAtPos == Fluids.FLOWING_LAVA))
-            || fluidInTank.isSame(fluidAtPos);
+        return (fluidInTank == Fluids.WATER && fluidAtPos == Fluids.WATER)
+            || (fluidInTank == Fluids.LAVA && fluidAtPos == Fluids.LAVA)
+            || fluidInTank.defaultFluidState().is(fluidAtPos);
     }
 
     private boolean isFlowingBlock(@Nonnull BlockPos pos) {

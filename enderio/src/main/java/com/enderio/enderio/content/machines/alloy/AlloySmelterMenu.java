@@ -8,6 +8,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class AlloySmelterMenu extends PoweredMachineMenu<AlloySmelterBlockEntity> {
     public static final int INPUTS_INDEX = 1;
@@ -41,10 +42,10 @@ public class AlloySmelterMenu extends PoweredMachineMenu<AlloySmelterBlockEntity
         // Capacitor slot
         addCapacitorSlot(8, 89);
 
-        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.INPUTS.slot(0), 55, 38));
-        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.INPUTS.slot(1), 80, 28));
-        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.INPUTS.slot(2), 104, 38));
-        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.OUTPUT, 80, 79));
+        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.INPUTS.slot(0), 55, 38, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.INPUTS.slot(1), 80, 28, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.INPUTS.slot(2), 104, 38, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), AlloySmelterBlockEntity.OUTPUT, 80, 79, Slot.Section.RESULT));
 
         addPlayerInventorySlots(8, 126);
     }

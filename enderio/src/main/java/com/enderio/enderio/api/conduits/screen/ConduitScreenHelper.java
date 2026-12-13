@@ -48,7 +48,7 @@ public interface ConduitScreenHelper {
 
     <W extends GuiEventListener & Renderable & NarratableEntry> W addRenderableWidget(W widget);
 
-    <W extends Renderable> W addRenderableOnly(W renderable);
+    <W extends AbstractWidget & Renderable> W addRenderableWidget(W renderable);
 
     <W extends GuiEventListener & NarratableEntry> W addWidget(W listener);
 

@@ -16,23 +16,23 @@ public class FluidBarDecorator implements IItemDecorator {
     public static final int BAR_COLOR = 0xB168E4;
 
     @Override
-    public boolean render(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int xOffset, int yOffset) {
+    public void extractMainDecorations(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
         var fluidHandler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
 
         if (fluidHandler == null) {
-            return false;
+            return;
         }
 
         int amount = fluidHandler.getAmountAsInt(0);
 
         if (amount <= 0) {
-            return false;
+            return;
         }
 
         var fluidResource = fluidHandler.getResource(0);
 
         float fillRatio = 1.0F
-                - (float) amount / (float) fluidHandler.getCapacityAsInt(0, fluidResource);
+            - (float) amount / (float) fluidHandler.getCapacityAsInt(0, fluidResource);
 
         // Get fluid model
         FluidState fluidState = fluidResource.getFluid().defaultFluidState();
@@ -44,7 +44,6 @@ public class FluidBarDecorator implements IItemDecorator {
             color = fluidModel.fluidTintSource().color(fluidState);
         }
 
-        ItemBarRenderer.extractBar(graphics, fillRatio, xOffset, yOffset, color);
-        return false;
+        ItemBarRenderer.extractBar(graphics, fillRatio, x, y, color);
     }
 }

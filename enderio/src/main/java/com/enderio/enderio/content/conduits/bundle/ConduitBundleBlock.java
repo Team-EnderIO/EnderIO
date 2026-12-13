@@ -21,33 +21,31 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockAndLightGetter;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -68,8 +66,6 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import org.jspecify.annotations.Nullable;
 
@@ -236,7 +232,7 @@ public class ConduitBundleBlock extends Block implements EntityBlock, SimpleWate
 
     @Override
     public FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
     }
 
     // endregion
@@ -428,9 +424,9 @@ public class ConduitBundleBlock extends Block implements EntityBlock, SimpleWate
         }
 
         BlockState blockState = level.getBlockState(pos);
-        SoundType soundtype = blockState.getSoundType(level, pos, player);
-        level.playSound(player, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
-                (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+        BlockSoundSet soundtype = blockState.getSounds(level, pos, player);
+        level.playSound(player, pos, soundtype.placeSound().get(), SoundSource.BLOCKS,
+                (soundtype.volume() + 1.0F) / 2.0F, soundtype.pitch() * 0.8F);
         level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, blockState));
 
         return InteractionResult.SUCCESS;
@@ -461,9 +457,9 @@ public class ConduitBundleBlock extends Block implements EntityBlock, SimpleWate
 
         // Block place effects
         BlockState blockState = level.getBlockState(pos);
-        SoundType soundtype = blockState.getSoundType(level, pos, player);
-        level.playSound(player, pos, soundtype.getPlaceSound(), SoundSource.BLOCKS,
-                (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
+        BlockSoundSet soundtype = blockState.getSounds(level, pos, player);
+        level.playSound(player, pos, soundtype.placeSound().get(), SoundSource.BLOCKS,
+                (soundtype.volume() + 1.0F) / 2.0F, soundtype.pitch() * 0.8F);
         level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, blockState));
 
         return InteractionResult.SUCCESS;
@@ -632,11 +628,11 @@ public class ConduitBundleBlock extends Block implements EntityBlock, SimpleWate
         double d0 = entity.getX() + (entity.getRandom().nextDouble() - (double)0.5F) * (double)entity.getDimensions(entity.getPose()).width();
         double d1 = entity.getZ() + (entity.getRandom().nextDouble() - (double)0.5F) * (double)entity.getDimensions(entity.getPose()).width();
         if (blockpos1.getX() != blockpos.getX()) {
-            d0 = Mth.clamp(d0, blockpos.getX(), (double)blockpos.getX() + (double)1.0F);
+            d0 = Math.clamp(d0, blockpos.getX(), (double)blockpos.getX() + (double)1.0F);
         }
 
         if (blockpos1.getZ() != blockpos.getZ()) {
-            d1 = Mth.clamp(d1, blockpos.getZ(), (double)blockpos.getZ() + (double)1.0F);
+            d1 = Math.clamp(d1, blockpos.getZ(), (double)blockpos.getZ() + (double)1.0F);
         }
 
         if (conduitBundle.hasFacade()) {
@@ -686,15 +682,14 @@ public class ConduitBundleBlock extends Block implements EntityBlock, SimpleWate
     }
 
     @Override
-    public SoundType getSoundType(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
+    public Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state, LevelReader level, BlockPos pos, @Nullable Entity entity) {
         Optional<Block> facade = getFacadeBlock(level, pos);
         if (facade.isPresent()) {
             if (!(entity instanceof Player) || FacadeUtil.areFacadesVisible((Player) entity)) {
-                return facade.get().getSoundType(facade.get().defaultBlockState(), level, pos, entity);
+                return facade.get().getSounds(facade.get().defaultBlockState(), level, pos, entity);
             }
         }
-
-        return super.getSoundType(state, level, pos, entity);
+        return super.getSounds(state, level, pos, entity);
     }
 
     @Override

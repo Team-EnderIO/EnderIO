@@ -11,6 +11,7 @@ import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class PoweredSpawnerMenu extends PoweredMachineMenu<PoweredSpawnerBlockEntity> {
@@ -78,7 +79,7 @@ public class PoweredSpawnerMenu extends PoweredMachineMenu<PoweredSpawnerBlockEn
 
     private class SpawnerSlot extends MachineSlot {
         public SpawnerSlot(ItemStorage itemHandler, ResourceSlotId<ItemResource> access, int xPosition, int yPosition) {
-            super(itemHandler, access, xPosition, yPosition);
+            super(itemHandler, access, xPosition, yPosition, Section.CONTAINER);
         }
 
         @Override

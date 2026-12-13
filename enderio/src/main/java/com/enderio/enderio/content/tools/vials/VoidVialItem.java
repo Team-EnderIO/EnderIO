@@ -55,7 +55,7 @@ public class VoidVialItem extends Item implements ICustomCreativeTabEntries {
 
         if (fluidHandler != null) {
             try (Transaction transaction = Transaction.openRoot()) {
-                fluidHandler.insert(FluidResource.of(EIOFluids.XP_JUICE.source()), Integer.MAX_VALUE, transaction);
+                fluidHandler.insert(FluidResource.of(EIOFluids.XP_JUICE.fluid()), Integer.MAX_VALUE, transaction);
                 transaction.commit();
             }
         }
@@ -186,7 +186,7 @@ public class VoidVialItem extends Item implements ICustomCreativeTabEntries {
 
             int maxFill;
             try (Transaction simulateTransaction = Transaction.open(transaction)) {
-                maxFill = cap.insert(FluidResource.of(EIOFluids.XP_JUICE.source()), orbFluidVolume, simulateTransaction);
+                maxFill = cap.insert(FluidResource.of(EIOFluids.XP_JUICE.fluid()), orbFluidVolume, simulateTransaction);
             }
 
             // Ensure we're aligning to the EXP_TO_FLUID boundary
@@ -195,7 +195,7 @@ public class VoidVialItem extends Item implements ICustomCreativeTabEntries {
                 return;
             }
 
-            int filled = cap.insert(FluidResource.of(EIOFluids.XP_JUICE.source()), amountToFill, transaction);
+            int filled = cap.insert(FluidResource.of(EIOFluids.XP_JUICE.fluid()), amountToFill, transaction);
             if (filled != amountToFill) {
                 return;
             }

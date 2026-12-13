@@ -5,8 +5,8 @@ import com.enderio.enderio.foundation.fluid.FluidStorageInfo;
 import com.enderio.enderio.foundation.util.ExperienceUtil;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -29,7 +29,7 @@ public class ExperienceCraftingWidget extends EIOWidget {
     }
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         int k = 1;
         if (maxXP.get() > 0) {
             k = (int) (((fluidStorageSupplier.get().contents().getAmount()
@@ -39,8 +39,8 @@ public class ExperienceCraftingWidget extends EIOWidget {
             }
         }
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, this.x, this.y, this.width, this.height);
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, this.x, this.y, k, 5);
+        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, this.x, this.y, this.width, this.height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, this.x, this.y, k, 5);
 
         var font = Minecraft.getInstance().font;
         String s = "" + maxXP.get();
@@ -50,13 +50,13 @@ public class ExperienceCraftingWidget extends EIOWidget {
         graphics.text(font, s, (int) (this.x + this.width / 2f), (this.y - this.height - 3 - 1), CommonColors.BLACK, false);
         graphics.text(font, s, (int) (this.x + this.width / 2f),  this.y - this.height - 3, 0xFF80FF20, false);
 
-        if (isHovered(mouseX, mouseY)) {
+        if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();
             graphics
                     .setTooltipForNextFrame(
                             minecraft.font, Component.literal(fluidStorageSupplier.get().contents().getAmount()
                                     + " mb / " + ExperienceUtil.getFluidFromLevel(maxXP.get()) + " mb"),
-                            mouseX, mouseY);
+                        graphics.mouseX(), graphics.mouseY());
         }
     }
 

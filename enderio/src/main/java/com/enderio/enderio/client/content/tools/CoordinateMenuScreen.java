@@ -6,10 +6,10 @@ import com.enderio.enderio.content.tools.coordinate_selector.CoordinateMenu;
 import com.enderio.enderio.foundation.network.packets.ServerboundUpdateCoordinateSelectionNameMenuPacket;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -47,16 +47,16 @@ public class CoordinateMenuScreen extends EnderContainerScreen<CoordinateMenu> {
         setInitialFocus(nameInput);
         nameInput.setEditable(true);
 
-        this.addRenderableWidget(new Button.Builder(CommonComponents.GUI_OK, mouseButton -> Minecraft.getInstance().player.closeContainer())
+        this.addRenderableWidget(Button.builder(CommonComponents.GUI_OK, mouseButton -> Minecraft.getInstance().player.closeContainer())
             .bounds(getLeftPos() + imageWidth - 30, getTopPos() + imageHeight - 30, 20, 20)
             .build());
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
 
         int midX = this.width / 2;
         int y = topPos + 48;

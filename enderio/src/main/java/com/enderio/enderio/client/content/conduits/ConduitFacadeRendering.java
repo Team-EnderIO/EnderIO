@@ -3,6 +3,7 @@ package com.enderio.enderio.client.content.conduits;
 import com.enderio.enderio.client.content.conduits.model.facades.ClientFacadeVisibility;
 import com.enderio.enderio.content.conduits.bundle.ConduitBundleBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.SectionBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -110,8 +111,6 @@ public class ConduitFacadeRendering {
             //       }
             //   }
 
-            VertexConsumerWrapper wrapper = opaque ? null : new AlphaWrapper(context);
-
             for (Map.Entry<BlockPos, BlockState> entry : facades.entrySet()) {
                 var state = entry.getValue();
                 var pos = entry.getKey();
@@ -122,8 +121,15 @@ public class ConduitFacadeRendering {
                         .get(entry.getValue());
 
                 BlockQuadOutput output = (x, y, z, bakedQuad, quadInstance) -> {
-                    VertexConsumer buffer = wrapper != null ? wrapper : context.getOrCreateChunkBuffer(bakedQuad.materialInfo().layer());
-                    buffer.putBlockBakedQuad(x, y, z, bakedQuad, quadInstance);
+                    SectionBufferBuilder builder;
+                    if (opaque) {
+                        builder = context.getOrCreateChunkBuffer(ChunkSectionLayer.TRANSLUCENT);
+                        quadInstance.setColor(ARGB.color(85, quadInstance.getColor()));
+                    } else {
+                        builder = context.getOrCreateChunkBuffer(bakedQuad.materialInfo().layer());
+                    }
+
+                    builder.addQuad(x, y, z, bakedQuad, quadInstance);
                 };
 
                 context.getBlockRenderer().tesselateBlock(output,
@@ -135,24 +141,6 @@ public class ConduitFacadeRendering {
                     state,
                     model,
                     state.getSeed(pos));
-            }
-        }
-
-        private static class AlphaWrapper extends VertexConsumerWrapper {
-            public AlphaWrapper(AddSectionGeometryEvent.SectionRenderingContext context) {
-                super(context.getOrCreateChunkBuffer(ChunkSectionLayer.TRANSLUCENT));
-            }
-
-            @Override
-            public VertexConsumer setColor(int r, int g, int b, int a) {
-                super.setColor(r, g, b, 85);
-                return this;
-            }
-
-            @Override
-            public VertexConsumer setColor(int packedColor) {
-                super.setColor(ARGB.color(85, packedColor));
-                return this;
             }
         }
     }

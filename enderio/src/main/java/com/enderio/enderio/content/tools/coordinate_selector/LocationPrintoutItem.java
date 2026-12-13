@@ -3,6 +3,7 @@ package com.enderio.enderio.content.tools.coordinate_selector;
 import com.enderio.enderio.api.attachment.CoordinateSelection;
 import com.enderio.enderio.init.EIODataComponents;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
@@ -75,7 +76,12 @@ public class LocationPrintoutItem extends Item {
             public AbstractContainerMenu createMenu(int containerId, Inventory inventory, Player player) {
                 return new CoordinateMenu(containerId, selection, name);
             }
-        }, buf -> CoordinateMenu.writeAdditionalData(buf, selection, name));
+
+            @Override
+            public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                CoordinateMenu.writeAdditionalData(buffer, selection, name);
+            }
+        });
     }
 
     public static Optional<CoordinateSelection> getSelection(ItemStack stack) {

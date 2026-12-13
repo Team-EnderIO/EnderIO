@@ -24,14 +24,14 @@ public class SoulNameDecorator implements IItemDecorator {
     private static final long SCROLL_INTERVAL_MS = 200;
 
     @Override
-    public boolean render(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
+    public void extractMainDecorations(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
         var soul = stack.get(EIODataComponents.SOUL);
         if (soul == null || soul.entityType() == null) {
-            return false;
+            return;
         }
 
         if (!InputConstants.isKeyDown(InputConstants.KEY_LSHIFT) && !InputConstants.isKeyDown(InputConstants.KEY_RSHIFT)) {
-            return false;
+            return;
         }
 
         // Display the spawn egg if we're using the modern overlay.
@@ -44,18 +44,18 @@ public class SoulNameDecorator implements IItemDecorator {
                 graphics.fakeItem(new ItemStack(spawnEggOpt.get()), 0, 0);
                 graphics.pose().popMatrix();
 
-                return false;
+                return;
             }
 
             // If people *really* dislike the scrolling text, allow them to disable it as a fallback option.
             if (!BaseConfig.CLIENT.SOUL_NAME_OVERLAY_FALLBACK.get()) {
-                return false;
+                return;
             }
         }
 
         String name = soul.entityType().getDescription().getString();
         if (name.isEmpty()) {
-            return false;
+            return;
         }
 
         // Shape and order the full name before selecting a window, preserving RTL runs and joined letters.
@@ -77,6 +77,5 @@ public class SoulNameDecorator implements IItemDecorator {
 
         var text = FormattedCharSequence.composite(window);
         graphics.text(font, text, x + 8 - font.width(text) / 2, y + 5, MOB_NAME_COLOR, true);
-        return false;
     }
 }

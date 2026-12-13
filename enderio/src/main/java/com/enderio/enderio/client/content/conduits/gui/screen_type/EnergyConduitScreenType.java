@@ -65,9 +65,7 @@ public class EnergyConduitScreenType extends IOConduitScreenType<EnergyConduitCo
                 value -> dataAccess.updateConnectionConfig(config -> config.withExtractRedstoneChannel(value)));
 
         // Only show the redstone widget when redstone control is sensitive to signals.
-        screen.addPreRenderAction(() -> redstoneChannelWidget.visible = dataAccess.getConnectionConfig()
-                .extractRedstoneControl()
-                .isRedstoneSensitive());
+        screen.addPreRenderAction(() -> redstoneChannelWidget.setVisible(dataAccess.getConnectionConfig().extractRedstoneControl().isRedstoneSensitive()));
 
         screen.addRedstoneControlPicker(startX, startY + 20, EIOCommonLang.REDSTONE_MODE,
                 () -> dataAccess.getConnectionConfig().extractRedstoneControl(),

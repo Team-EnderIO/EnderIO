@@ -8,21 +8,18 @@ import com.enderio.enderio.client.foundation.widgets.FluidStackWidget;
 import com.enderio.enderio.client.foundation.widgets.ProgressWidget;
 import com.enderio.enderio.client.foundation.widgets.RedstoneControlPickerWidget;
 import com.enderio.enderio.content.machines.MachinesLang;
-import com.enderio.enderio.content.machines.vat.FermentingRecipe;
 import com.enderio.enderio.content.machines.vat.VatMenu;
 import com.enderio.enderio.foundation.fluid.FluidStorageInfo;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
 import net.minecraft.util.CommonColors;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.fluids.FluidStack;
 
@@ -46,13 +43,13 @@ public class VatScreen extends MachineScreen<VatMenu> {
     @Override
     protected void init() {
         super.init();
-        addRenderableOnly(new FluidStackWidget(30 + leftPos, 12 + topPos, 15, 47, this::getFakedInputTankContents));
-        addRenderableOnly(new FluidStackWidget(132 + leftPos, 12 + topPos, 15, 47, menu::getOutputTank));
+        addRenderableWidget(new FluidStackWidget(30 + leftPos, 12 + topPos, 15, 47, this::getFakedInputTankContents));
+        addRenderableWidget(new FluidStackWidget(132 + leftPos, 12 + topPos, 15, 47, menu::getOutputTank));
 
-        addRenderableOnly(new FermentationWidget(this::isCrafting, this::inputFluidStack, this::resultFluidStack,
+        addRenderableWidget(new FermentationWidget(this::isCrafting, this::inputFluidStack, this::resultFluidStack,
                 menu::getCraftingProgress, 76 + leftPos, 34 + topPos, 26, 28));
 
-        addRenderableOnly(new ProgressWidget.BottomUp(VAT_BG, menu::getCraftingProgress, 82 + leftPos, 64 + topPos, 14,
+        addRenderableWidget(new ProgressWidget.BottomUp(VAT_BG, menu::getCraftingProgress, 82 + leftPos, 64 + topPos, 14,
                 14, 176, 0));
 
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 6 - 16, topPos + 6,
@@ -72,17 +69,17 @@ public class VatScreen extends MachineScreen<VatMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, VAT_COVER, 76 + leftPos, 34 + topPos, 26, 28);
+        graphics.blitSprite(GuiPipeline.TEXTURED, VAT_COVER, 76 + leftPos, 34 + topPos, 26, 28);
         drawModifierStrings(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, VAT_BG, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, VAT_BG, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     private boolean isCrafting() {

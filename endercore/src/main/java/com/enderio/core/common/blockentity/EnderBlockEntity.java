@@ -3,6 +3,7 @@ package com.enderio.core.common.blockentity;
 import com.mojang.logging.LogUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -119,8 +120,9 @@ public class EnderBlockEntity extends BlockEntity {
     /**
      * This is the initial packet sent to a client loading the block (or when it is placed).
      */
+
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         try (ProblemReporter.ScopedCollector problemReporter = new ProblemReporter.ScopedCollector(this.problemPath(), LOGGER)) {
             var tag = TagValueOutput.createWithContext(problemReporter, registries);
             saveAdditionalSynced(tag);

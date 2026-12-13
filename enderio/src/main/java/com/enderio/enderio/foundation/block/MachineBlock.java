@@ -78,7 +78,7 @@ public class MachineBlock<T extends MachineBlockEntity> extends EIOEntityBlock<T
 //            var menuProvider = this.getMenuProvider(state, level, pos);
             if (level.getBlockEntity(pos) instanceof MenuProvider menuProvider) {
                 if (player instanceof ServerPlayer serverPlayer) {
-                    serverPlayer.openMenu(menuProvider, pos);
+                    serverPlayer.openMenu(menuProvider);
                 }
 
                 return InteractionResult.SUCCESS;

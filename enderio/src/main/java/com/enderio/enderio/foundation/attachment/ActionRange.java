@@ -9,7 +9,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.Mth;
 import net.neoforged.fml.LogicalSide;
 
 public record ActionRange(int range, boolean isVisible) {
@@ -40,7 +39,7 @@ public record ActionRange(int range, boolean isVisible) {
     }
 
     public ActionRange clamp(int min, int max) {
-        return new ActionRange(Mth.clamp(range(), min, max), isVisible);
+        return new ActionRange(Math.clamp(range(), min, max), isVisible);
     }
 
     @UseOnly(LogicalSide.CLIENT)

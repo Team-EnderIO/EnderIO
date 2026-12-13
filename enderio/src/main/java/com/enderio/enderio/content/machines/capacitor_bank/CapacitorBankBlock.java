@@ -74,7 +74,7 @@ public class CapacitorBankBlock extends EIOEntityBlock<CapacitorBankBlockEntity>
 
         if (level.getBlockEntity(pos) instanceof MenuProvider menuProvider) {
             if (player instanceof ServerPlayer serverPlayer) {
-                serverPlayer.openMenu(menuProvider, pos);
+                serverPlayer.openMenu(menuProvider);
             }
 
             return InteractionResult.SUCCESS;

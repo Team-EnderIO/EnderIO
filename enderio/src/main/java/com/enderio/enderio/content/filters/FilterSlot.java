@@ -15,8 +15,8 @@ public abstract class FilterSlot<T> extends Slot {
     private final Supplier<T> getter;
     private final Consumer<T> setter;
 
-    public FilterSlot(Supplier<T> getter, Consumer<T> setter, int slot, int x, int y) {
-        super(EMPTY_INVENTORY, slot, x, y);
+    public FilterSlot(Supplier<T> getter, Consumer<T> setter, int slot, int x, int y, Section section) {
+        super(EMPTY_INVENTORY, slot, x, y, section);
         this.getter = getter;
         this.setter = setter;
     }

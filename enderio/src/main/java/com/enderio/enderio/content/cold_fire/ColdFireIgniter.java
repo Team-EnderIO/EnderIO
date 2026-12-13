@@ -131,8 +131,8 @@ public class ColdFireIgniter extends Item implements ICustomCreativeTabEntries {
 
         var fluidHandler = is.getCapability(Capabilities.Fluid.ITEM, ItemAccess.forStack(is));
         if (fluidHandler != null) {
-            int capacity = fluidHandler.getCapacityAsInt(0, FluidResource.of(EIOFluids.VAPOR_OF_LEVITY.source()));
-            is.set(EIODataComponents.ITEM_FLUID_CONTENT, SimpleFluidContent.copyOf(new FluidStack(EIOFluids.VAPOR_OF_LEVITY.source(), capacity)));
+            int capacity = fluidHandler.getCapacityAsInt(0, FluidResource.of(EIOFluids.VAPOR_OF_LEVITY.fluid()));
+            is.set(EIODataComponents.ITEM_FLUID_CONTENT, SimpleFluidContent.copyOf(new FluidStack(EIOFluids.VAPOR_OF_LEVITY.fluid(), capacity)));
             output.accept(is);
         }
     }

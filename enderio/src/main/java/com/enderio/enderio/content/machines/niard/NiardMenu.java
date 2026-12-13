@@ -1,5 +1,6 @@
 package com.enderio.enderio.content.machines.niard;
 
+import com.enderio.enderio.content.tools.coordinate_selector.CoordinateMenu;
 import com.enderio.enderio.foundation.fluid.FluidStorageInfo;
 import com.enderio.enderio.foundation.fluid.FluidStorageSyncSlot;
 import com.enderio.enderio.foundation.menu.MachineSlot;
@@ -9,6 +10,7 @@ import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 
 public class NiardMenu extends PoweredMachineMenu<NiardBlockEntity> {
 
@@ -33,8 +35,8 @@ public class NiardMenu extends PoweredMachineMenu<NiardBlockEntity> {
     }
 
     private void addSlots() {
-        addSlot(new MachineSlot(getMachineInventory(), NiardBlockEntity.FLUID_FILL_INPUT, 44, 21));
-        addSlot(new MachineSlot(getMachineInventory(), NiardBlockEntity.FLUID_FILL_OUTPUT, 44, 52));
+        addSlot(new MachineSlot(getMachineInventory(), NiardBlockEntity.FLUID_FILL_INPUT, 44, 21, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), NiardBlockEntity.FLUID_FILL_OUTPUT, 44, 52, Slot.Section.RESULT));
         addCapacitorSlot(12, 60);
         addPlayerInventorySlots(8, 84);
     }

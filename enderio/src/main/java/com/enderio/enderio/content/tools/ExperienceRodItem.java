@@ -102,7 +102,7 @@ public class ExperienceRodItem extends Item {
                 try (Transaction transaction = Transaction.openRoot()) {
                     long fluidVolume = ExperienceUtil.getPlayerTotalXp(player) * ExperienceUtil.EXP_TO_FLUID;
                     int cappedVolume = (int) Math.min(Integer.MAX_VALUE, fluidVolume);
-                    int takenVolume = fluidHandler.insert(FluidResource.of(EIOFluids.XP_JUICE.source()), cappedVolume, transaction);
+                    int takenVolume = fluidHandler.insert(FluidResource.of(EIOFluids.XP_JUICE.fluid()), cappedVolume, transaction);
                     if (takenVolume > 0) {
                         transaction.commit();
                         player.giveExperiencePoints(-takenVolume / ExperienceUtil.EXP_TO_FLUID);

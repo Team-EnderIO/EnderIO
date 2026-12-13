@@ -17,7 +17,7 @@ public class ArmorSlot extends Slot {
             EMPTY_ARMOR_SLOT_LEGGINGS, EMPTY_ARMOR_SLOT_CHESTPLATE, EMPTY_ARMOR_SLOT_HELMET };
 
     public ArmorSlot(Container container, int slot, int x, int y, EquipmentSlot equipmentSlot) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Section.EQUIPMENT);
 
         setBackground(ARMOR_SLOT_TEXTURES[equipmentSlot.getIndex()]);
     }

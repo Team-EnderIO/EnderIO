@@ -12,7 +12,7 @@ import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.alloy.AlloySmelterMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,14 +43,14 @@ public class AlloySmelterScreen extends MachineScreen<AlloySmelterMenu> {
         super.init();
         centerAlignTitleLabelX();
 
-        addRenderableOnly(NewProgressWidget.bottomUp(leftPos + 56, topPos + 56, 14, 14, PROGRESS_SPRITE,
+        addRenderableWidget(NewProgressWidget.bottomUp(leftPos + 56, topPos + 56, 14, 14, PROGRESS_SPRITE,
                 menu::getCraftingProgress, true));
-        addRenderableOnly(NewProgressWidget.bottomUp(leftPos + 104, topPos + 56, 14, 14, PROGRESS_SPRITE,
+        addRenderableWidget(NewProgressWidget.bottomUp(leftPos + 104, topPos + 56, 14, 14, PROGRESS_SPRITE,
                 menu::getCraftingProgress, true));
 
-        addRenderableOnly(new ActivityWidget(leftPos + 153, topPos + 89, menu::getMachineStates, true));
+        addRenderableWidget(new ActivityWidget(leftPos + 153, topPos + 89, menu::getMachineStates, true));
 
-        addRenderableOnly(new NewCapacitorEnergyWidget(leftPos + 7, topPos + 27, menu::getEnergyStorage,
+        addRenderableWidget(new NewCapacitorEnergyWidget(leftPos + 7, topPos + 27, menu::getEnergyStorage,
                 menu::isCapacitorInstalled));
 
         addRenderableWidget(new AlloySmelterModeWidget(leftPos + imageWidth - 6 - 16, topPos + 6 + 55, menu::getMode,
@@ -64,13 +64,13 @@ public class AlloySmelterScreen extends MachineScreen<AlloySmelterMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         switch (menu.getMode()) {
-        case ALL -> graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE_AUTO, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
-        case ALLOYS -> graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE_ALLOY, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
-        case FURNACE -> graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE_FURNACE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        case ALL -> graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE_AUTO, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        case ALLOYS -> graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE_ALLOY, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        case FURNACE -> graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE_FURNACE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
         default -> throw new NotImplementedException();
         }
     }

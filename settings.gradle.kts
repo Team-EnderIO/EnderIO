@@ -1,7 +1,7 @@
 pluginManagement {
     plugins {
-        id("net.neoforged.moddev") version "2.0.147"
-        id("net.neoforged.moddev.repositories") version "2.0.147"
+        id("net.neoforged.moddev") version "2.0.150"
+        id("net.neoforged.moddev.repositories") version "2.0.150"
     }
 
     repositories {

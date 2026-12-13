@@ -15,13 +15,13 @@ public class MachineSlot extends ResourceHandlerSlot implements SlotWithOverlay 
     @Nullable
     private Identifier foregroundSprite;
 
-    public MachineSlot(ItemStorage itemStorage, int index, int xPosition, int yPosition) {
-        super(itemStorage, itemStorage::set, index, xPosition, yPosition);
+    public MachineSlot(ItemStorage itemStorage, int index, int xPosition, int yPosition, Section section) {
+        super(itemStorage, itemStorage::set, index, xPosition, yPosition, section);
         this.index = index;
     }
 
-    public MachineSlot(ItemStorage itemStorage, ResourceSlotId<ItemResource> slotId, int xPosition, int yPosition) {
-        this(itemStorage, slotId.index(itemStorage), xPosition, yPosition);
+    public MachineSlot(ItemStorage itemStorage, ResourceSlotId<ItemResource> slotId, int xPosition, int yPosition, Section section) {
+        this(itemStorage, slotId.index(itemStorage), xPosition, yPosition, section);
     }
 
     @Override

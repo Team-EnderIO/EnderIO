@@ -1,6 +1,7 @@
 package com.enderio.enderio.content.filters.fluid;
 
 import com.enderio.enderio.content.filters.FilterSlot;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.fluids.FluidStack;
@@ -13,7 +14,7 @@ import java.util.function.Supplier;
 public class FluidFilterSlot extends FilterSlot<FluidStack> {
 
     public FluidFilterSlot(Supplier<FluidStack> getter, Consumer<FluidStack> setter, int slot, int x, int y) {
-        super(getter, setter, slot, x, y);
+        super(getter, setter, slot, x, y, Section.CONTAINER);
     }
 
     @Override

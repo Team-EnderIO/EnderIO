@@ -22,7 +22,7 @@ public class GhostMachineSlot extends Slot {
     private final int index;
 
     public GhostMachineSlot(ItemStorage itemStorage, int index, int xPosition, int yPosition) {
-        super(emptyInventory, 0, xPosition, yPosition);
+        super(emptyInventory, 0, xPosition, yPosition, Section.CONTAINER);
         this.itemStorage = itemStorage;
         this.index = index;
     }

@@ -4,13 +4,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.joml.Vector2i;
@@ -181,7 +181,7 @@ public abstract class BaseEnumPickerWidget<T extends Enum<T>> extends EnderButto
     @Override
     public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
         T value = getValue();
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getValueIcon(value), getX(), getY(), getWidth(), getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, getValueIcon(value), getX(), getY(), getWidth(), getHeight());
 
         // TODO: Temp solution for the value changing externally (data sync)
         if (previousValue != value) {
@@ -228,7 +228,7 @@ public abstract class BaseEnumPickerWidget<T extends Enum<T>> extends EnderButto
         }
 
         @Override
-        public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        public void extractBackground(GuiGraphicsExtractor graphics) {
             int left = parentWidget.expandTopLeft.x();
             int top = parentWidget.expandTopLeft.y();
             int right = parentWidget.expandBottomRight.x();
@@ -297,12 +297,17 @@ public abstract class BaseEnumPickerWidget<T extends Enum<T>> extends EnderButto
         }
 
         @Override
+        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+
+        }
+
+        @Override
         public void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
         }
 
         @Override
         public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, getValueIcon(value), getX(), getY(), iconWidth, iconHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, getValueIcon(value), getX(), getY(), iconWidth, iconHeight);
         }
     }
 }

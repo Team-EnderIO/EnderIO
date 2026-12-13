@@ -313,7 +313,7 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
             Block block = state.getBlock();
 
             if (level instanceof ServerLevel serverLevel) {
-                List<ItemStack> drops = Block.getDrops(state, serverLevel, pos, serverLevel.getBlockEntity(pos));
+                List<ItemStack> drops = Block.getDrops(state, serverLevel, pos, serverLevel.getBlockEntity(pos), player, context.getItemInHand());
                 Inventory inventory = player.getInventory();
                 for (ItemStack item : drops) {
                     inventory.placeItemBackInInventory(item, Prediction.SERVER_ONLY);

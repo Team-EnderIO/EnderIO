@@ -8,12 +8,10 @@ import com.enderio.enderio.content.filters.AbstractFilterMenu;
 import com.enderio.enderio.content.filters.FiltersLang;
 import com.enderio.enderio.content.filters.item.general.EnderItemFilterMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
-import net.minecraft.world.inventory.Slot;
 import org.apache.commons.lang3.NotImplementedException;
 
 public class EnderItemFilterScreen extends EnderContainerScreen<EnderItemFilterMenu> {
@@ -92,20 +90,8 @@ public class EnderItemFilterScreen extends EnderContainerScreen<EnderItemFilterM
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
-    }
-
-    @Override
-    protected void slotClicked(Slot slot, int slotId, int buttonNum, ContainerInput containerInput) {
-//        if (getMenu().getFilter() instanceof ItemFilterCapability itemFilterCapability) {
-//            if (slot != null && slot.index < itemFilterCapability.getEntries().size()) {
-//                if (!itemFilterCapability.getEntries().get(slot.index).isEmpty()) {
-//                    itemFilterCapability.setEntry(slotId, ItemStack.EMPTY);
-//                }
-//            }
-        super.slotClicked(slot, slotId, buttonNum, containerInput);
-//        }
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
     }
 }

@@ -9,8 +9,8 @@ public class EnderSlot extends Slot implements SlotWithOverlay {
     @Nullable
     private Identifier foregroundSprite;
 
-    public EnderSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public EnderSlot(Container container, int slot, int x, int y, Slot.Section section) {
+        super(container, slot, x, y, section);
     }
 
     @Nullable

@@ -49,7 +49,7 @@ public class EnchanterBlock extends Block implements EntityBlock {
 
         var blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof MenuProvider menuProvider && player instanceof ServerPlayer serverPlayer) {
-            serverPlayer.openMenu(menuProvider, pos);
+            serverPlayer.openMenu(menuProvider);
         }
 
         return InteractionResult.CONSUME;

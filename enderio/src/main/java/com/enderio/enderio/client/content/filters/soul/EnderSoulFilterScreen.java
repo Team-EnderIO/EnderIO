@@ -10,13 +10,15 @@ import com.enderio.enderio.content.filters.FiltersLang;
 import com.enderio.enderio.content.filters.soul.EnderSoulFilterMenu;
 import com.enderio.enderio.content.filters.soul.SoulFilterSlot;
 import com.enderio.enderio.content.tools.vials.SoulVialItem;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import org.apache.commons.lang3.NotImplementedException;
@@ -91,9 +93,9 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
@@ -115,7 +117,7 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
 
     @Override
     protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
-        if (this.menu.getCarried().isEmpty() && this.hoveredSlot instanceof SoulFilterSlot soulFilterSlot) {
+        if (this.menu.getCarried().isEmpty() && this.getRawHoveredSlot() instanceof SoulFilterSlot soulFilterSlot) {
             var soul = soulFilterSlot.getResource();
             if (!soul.hasEntity()) {
                 return true;
@@ -123,7 +125,7 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
 
             ItemStack renderStack = getRenderStack(soul);
             // TODO: Maybe add extra tooltip to show there is entity NBT?
-            graphics.setTooltipForNextFrame(font, getTooltipFromContainerItem(renderStack), renderStack.getTooltipImage(), renderStack, x, y);
+            graphics.setTooltipForNextFrame(font, getTooltipFromItem(Minecraft.getInstance(), renderStack), renderStack.getTooltipImage(), renderStack, x, y);
             return true;
         }
 
@@ -134,17 +136,5 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
         return SpawnEggItem.byId(soul.entityType())
             .map(itemHolder -> itemHolder.value().getDefaultInstance())
             .orElse(SoulVialItem.forSoul(soul));
-    }
-
-    @Override
-    protected void slotClicked(Slot slot, int slotId, int buttonNum, ContainerInput containerInput) {
-//        if (getMenu().getFilter() instanceof ItemFilterCapability itemFilterCapability) {
-//            if (slot != null && slot.index < itemFilterCapability.getEntries().size()) {
-//                if (!itemFilterCapability.getEntries().get(slot.index).isEmpty()) {
-//                    itemFilterCapability.setEntry(slotId, ItemStack.EMPTY);
-//                }
-//            }
-        super.slotClicked(slot, slotId, buttonNum, containerInput);
-//        }
     }
 }

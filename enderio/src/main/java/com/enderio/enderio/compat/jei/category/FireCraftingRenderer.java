@@ -2,9 +2,12 @@ package com.enderio.enderio.compat.jei.category;
 
 import com.enderio.enderio.init.EIOFluids;
 import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.SectionBufferBuilder;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
@@ -58,17 +61,25 @@ public class FireCraftingRenderer extends PictureInPictureRenderer<FireCraftingR
             modelResolver.update(blockRenderState, fireState, BlockDisplayContext.create());
             blockRenderState.submit(poseStack, submitNodeCollector, LightCoordsUtil.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0);
         } else {
-            var fluidState = EIOFluids.FIRE_WATER.source().get().defaultFluidState();
+            var fluidState = EIOFluids.FIRE_WATER.fluid().get().defaultFluidState();
             var fluidModelSet = minecraft.getModelManager().getFluidStateModelSet();
             var renderState = new MovingBlockRenderState();
             var renderType = fluidModelSet.get(fluidState).layer().translucent() ? TRANSLUCENT_BLOCK_SHEET : CUTOUT_BLOCK_SHEET;
             renderState.blockState = fluidState.createLegacyBlock();
 
+            FluidRenderer.Output fluidOutput = (layerx, x, y, z, quad, color, brightness, lightCoords) -> {
+                // TODO 26.4 is this correct?
+                ByteBufferBuilder buffer = new ByteBufferBuilder(layerx.bufferSize());
+                SectionBufferBuilder builderx = new SectionBufferBuilder(buffer, PrimitiveTopology.QUADS, layerx);
+                builderx.addFluidQuad(x, y, z, quad, color, brightness, lightCoords);
+            };
+
             submitNodeCollector.submitCustomGeometry(poseStack, renderType, ((pose, buffer) -> {
                 var fluidRenderer = new FluidRenderer(fluidModelSet);
                 fluidRenderer.tesselate(renderState,
                     BlockPos.ZERO,
-                    _ -> new LiquidVertexConsumer(buffer, pose), fluidState.createLegacyBlock(),
+                    fluidOutput,
+                    fluidState.createLegacyBlock(),
                     fluidState);
             }));
 
@@ -101,6 +112,7 @@ public class FireCraftingRenderer extends PictureInPictureRenderer<FireCraftingR
         }
     }
 
+    // TODO 26.4 is this needed?
     // custom wrapp
     private static class LiquidVertexConsumer extends VertexConsumerWrapper {
         private final PoseStack.Pose pose;

@@ -13,7 +13,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -172,7 +171,7 @@ public class PlayerMovementHandler {
                 this.z = this.player.getZ();
                 float f = (float) this.player.getDeltaMovement().lengthSqr();
                 if (f >= 1.0E-7D) {
-                    this.volume = Mth.clamp(f / 4.0F, 0.0F, 1.0F);
+                    this.volume = Math.clamp(f / 4.0F, 0.0F, 1.0F);
                 } else {
                     this.volume = 0.0F;
                 }

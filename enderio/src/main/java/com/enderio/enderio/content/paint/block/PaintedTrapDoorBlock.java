@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public class PaintedTrapDoorBlock extends TrapDoorBlock implements EntityBlock, PaintedBlock {
 
     public PaintedTrapDoorBlock(Properties properties) {
-        super(BlockSetType.OAK, properties);
+        super(BlockSetType.DEFAULT_WOOD, properties);
     }
 
     @Nullable

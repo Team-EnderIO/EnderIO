@@ -12,7 +12,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.BlockUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.item.ItemStack;
@@ -40,7 +39,7 @@ public enum EnderiosConsumeEffect implements ConsumeEffect {
             // Copied from TeleportRandomlyConsumeEffect.
             for (int attempt = 0; attempt < 16; attempt++) {
                 double xx = livingEntity.getX() + (livingEntity.getRandom().nextDouble() - 0.5) * range;
-                double yy = Mth.clamp(
+                double yy = Math.clamp(
                     livingEntity.getY() + (livingEntity.getRandom().nextDouble() - 0.5) * range,
                     level.getMinY(),
                     level.getMinY() + ((ServerLevel)level).getLogicalHeight() - 1

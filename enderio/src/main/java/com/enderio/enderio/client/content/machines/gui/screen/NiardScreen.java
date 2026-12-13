@@ -12,16 +12,13 @@ import com.enderio.enderio.content.machines.niard.NiardMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.block.FluidModel;
-import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.neoforged.neoforge.fluids.FluidStack;
 import org.joml.Matrix3x2fStack;
 
@@ -35,12 +32,12 @@ public class NiardScreen extends MachineScreen<NiardMenu> {
     protected void init() {
         super.init();
 
-        addRenderableOnly(new CapacitorEnergyWidget(16 + leftPos, 14 + topPos, 9, 42, menu::getEnergyStorage, menu::isCapacitorInstalled));
+        addRenderableWidget(new CapacitorEnergyWidget(16 + leftPos, 14 + topPos, 9, 42, menu::getEnergyStorage, menu::isCapacitorInstalled));
 
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 6 - 16, topPos + 6, menu::getRedstoneControl, menu::setRedstoneControl,
             EIOCommonLang.REDSTONE_MODE));
 
-        addRenderableOnly(new FluidStackWidget(80 + leftPos, 21 + topPos, 16, 47, menu::getFluidTank));
+        addRenderableWidget(new FluidStackWidget(80 + leftPos, 21 + topPos, 16, 47, menu::getFluidTank));
 
         addRenderableWidget(EIOCommonWidgets.createRange(leftPos + imageWidth - 6 - 16, topPos + 2 * 16 + 2, MachinesLang.HIDE_RANGE, MachinesLang.SHOW_RANGE,
             menu::isRangeVisible, (ignore) -> handleButtonPress(NiardMenu.VISIBILITY_BUTTON_ID)));
@@ -58,11 +55,11 @@ public class NiardScreen extends MachineScreen<NiardMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         // TODO: 1.21.4: Hardcoded 256x256
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
 
         FluidStack fluidStack = menu.getFluidTank().contents();
 
@@ -100,12 +97,12 @@ public class NiardScreen extends MachineScreen<NiardMenu> {
         float scaleY = (float) height / (float) spriteHeight;
         poseStack.scale(scaleX, scaleY);
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TextureAtlas.LOCATION_BLOCKS, 0, 0, uOffset, vOffset, spriteWidth, spriteHeight, atlasWidth, atlasHeight,
+        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, 0, 0, uOffset, vOffset, spriteWidth, spriteHeight, atlasWidth, atlasHeight,
             color);
 
         poseStack.popMatrix();
 
         // TODO: 1.21.4: Hardcoded 256x256
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG_TEXTURE, x, y, 200, 0, width, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, BG_TEXTURE, x, y, 200, 0, width, height, 256, 256);
     }
 }

@@ -8,6 +8,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class SagMillMenu extends PoweredMachineMenu<SagMillBlockEntity> {
     public static final int INPUTS_INDEX = 1;
@@ -39,14 +40,14 @@ public class SagMillMenu extends PoweredMachineMenu<SagMillBlockEntity> {
     private void addSlots() {
         addCapacitorSlot(8, 89);
 
-        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.INPUT, 80, 28));
+        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.INPUT, 80, 28, Slot.Section.INPUT));
 
-        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(0), 49, 75));
-        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(1), 70, 75));
-        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(2), 91, 75));
-        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(3), 112, 75));
+        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(0), 49, 75, Slot.Section.RESULT));
+        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(1), 70, 75, Slot.Section.RESULT));
+        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(2), 91, 75, Slot.Section.RESULT));
+        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.OUTPUT.slot(3), 112, 75, Slot.Section.RESULT));
 
-        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.GRINDING_BALL, 122, 39));
+        addSlot(new MachineSlot(getMachineInventory(), SagMillBlockEntity.GRINDING_BALL, 122, 39, Slot.Section.INPUT));
 
         addPlayerInventorySlots(8, 126);
     }

@@ -112,18 +112,18 @@ public record WeatherChangeRecipe(FluidStackTemplate fluid, WeatherMode mode, Pl
         CLEAR("clear",
                 new Fireworks(2,
                         List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
-                                IntList.of(DyeColor.YELLOW.getFireworkColor(), DyeColor.WHITE.getFireworkColor()),
-                                IntList.of(DyeColor.WHITE.getFireworkColor()), false, true)))),
+                                IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.YELLOW), FireworkExplosion.defaultFireworkTint(DyeColor.WHITE)),
+                                IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.WHITE)), false, true)))),
         RAIN("rain",
                 new Fireworks(2,
                         List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
-                                IntList.of(DyeColor.BLUE.getFireworkColor(), DyeColor.LIGHT_BLUE.getFireworkColor()),
-                                IntList.of(DyeColor.LIGHT_BLUE.getFireworkColor()), false, true)))),
+                                IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.BLUE), FireworkExplosion.defaultFireworkTint(DyeColor.LIGHT_BLUE)),
+                                IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.LIGHT_BLUE)), false, true)))),
         LIGHTNING("lightning",
                 new Fireworks(2,
                         List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
-                                IntList.of(DyeColor.BLUE.getFireworkColor(), DyeColor.YELLOW.getFireworkColor()),
-                                IntList.of(DyeColor.YELLOW.getFireworkColor()), false, true))));
+                                IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.BLUE), FireworkExplosion.defaultFireworkTint(DyeColor.YELLOW)),
+                                IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.YELLOW)), false, true))));
 
         public static final Codec<WeatherMode> CODEC = StringRepresentable.fromEnum(WeatherMode::values);
         public static final IntFunction<WeatherMode> BY_ID = ByIdMap.continuous(Enum::ordinal, values(),
@@ -134,15 +134,15 @@ public record WeatherChangeRecipe(FluidStackTemplate fluid, WeatherMode mode, Pl
         private final Fireworks fireworks;
         public static final Fireworks SURPRISE = new Fireworks(2,
                 List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
-                        IntList.of(DyeColor.RED.getFireworkColor(), DyeColor.ORANGE.getFireworkColor(),
-                                DyeColor.YELLOW.getFireworkColor(), DyeColor.GREEN.getFireworkColor(),
-                                DyeColor.BLUE.getFireworkColor(), DyeColor.PURPLE.getFireworkColor()),
+                        IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.RED), FireworkExplosion.defaultFireworkTint(DyeColor.ORANGE),
+                            FireworkExplosion.defaultFireworkTint(DyeColor.YELLOW), FireworkExplosion.defaultFireworkTint(DyeColor.GREEN),
+                            FireworkExplosion.defaultFireworkTint(DyeColor.BLUE), FireworkExplosion.defaultFireworkTint(DyeColor.PURPLE)),
                         IntList.of(), true, true)));
 
         public static final Fireworks SURPRISE_2 = new Fireworks(2,
                 List.of(new FireworkExplosion(
-                        FireworkExplosion.Shape.LARGE_BALL, IntList.of(DyeColor.LIGHT_BLUE.getFireworkColor(),
-                                DyeColor.PINK.getFireworkColor(), DyeColor.WHITE.getFireworkColor()),
+                        FireworkExplosion.Shape.LARGE_BALL, IntList.of(FireworkExplosion.defaultFireworkTint(DyeColor.LIGHT_BLUE),
+                    FireworkExplosion.defaultFireworkTint(DyeColor.PINK), FireworkExplosion.defaultFireworkTint(DyeColor.WHITE)),
                         IntList.of(), true, true)));
 
         WeatherMode(String type, Fireworks fireworks) {

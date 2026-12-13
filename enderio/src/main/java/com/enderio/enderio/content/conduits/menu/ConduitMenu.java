@@ -27,6 +27,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
@@ -44,12 +45,7 @@ public class ConduitMenu extends BaseEnderMenu {
 
     public static void openConduitMenu(ServerPlayer serverPlayer, ConduitBundleBlockEntity conduitBundle,
             Direction side, Holder<Conduit<?, ?>> conduit) {
-        serverPlayer.openMenu(new MenuProvider(conduitBundle, side, conduit), buf -> {
-            buf.writeBlockPos(conduitBundle.getBlockPos());
-            buf.writeEnum(side);
-            Conduit.STREAM_CODEC.encode(buf, conduit);
-            ClientConnectionAccessor.writeStartingSyncData(conduitBundle, conduit, side, buf);
-        });
+        serverPlayer.openMenu(new MenuProvider(conduitBundle, side, conduit));
     }
 
     public static final int BUTTON_CHANGE_CONDUIT_START_ID = 0;
@@ -113,7 +109,7 @@ public class ConduitMenu extends BaseEnderMenu {
         if (conduitInventory != null) {
             for (int i = 0; i < conduitInventory.size(); i++) {
                 var pos = conduit.value().getInventorySlotPosition(i);
-                addSlot(new ResourceHandlerSlot(conduitInventory, conduitInventory::set, i, pos.x(), pos.y()));
+                addSlot(new ResourceHandlerSlot(conduitInventory, conduitInventory::set, i, pos.x(), pos.y(), Slot.Section.CONTAINER));
             }
         }
 
@@ -362,6 +358,14 @@ public class ConduitMenu extends BaseEnderMenu {
         public boolean shouldTriggerClientSideContainerClosingOnOpen() {
             // Prevents the mouse from jumping when changing between conduits.
             return false;
+        }
+
+        @Override
+        public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+            buffer.writeBlockPos(conduitBundle.getBlockPos());
+            buffer.writeEnum(side);
+            Conduit.STREAM_CODEC.encode(buffer, conduit);
+            ClientConnectionAccessor.writeStartingSyncData(conduitBundle, conduit, side, buffer);
         }
     }
 }

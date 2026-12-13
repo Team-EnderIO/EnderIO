@@ -75,7 +75,7 @@ public class XPVacuumBlockEntity extends VacuumMachineBlockEntity<ExperienceOrb>
 
         try (Transaction transaction = Transaction.openRoot()) {
             int tankIndex = fluidStorage.layout().indexOf(TANK);
-            int filled = fluidStorage.insert(tankIndex, FluidResource.of(EIOFluids.XP_JUICE.source()), amountToFill, transaction);
+            int filled = fluidStorage.insert(tankIndex, FluidResource.of(EIOFluids.XP_JUICE.fluid()), amountToFill, transaction);
 
             if (filled == amountToFill) {
                 transaction.commit();

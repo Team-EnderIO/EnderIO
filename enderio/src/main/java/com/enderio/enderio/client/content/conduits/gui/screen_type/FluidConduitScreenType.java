@@ -12,7 +12,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
@@ -98,7 +98,7 @@ public class FluidConduitScreenType extends IOConduitScreenType<FluidConduitConn
             value -> dataAccess.updateConnectionConfig(config -> config.withExtractRedstoneChannel(value)));
 
         // Only show the redstone widget when redstone control is sensitive to signals.
-        screen.addPreRenderAction(() -> redstoneChannelWidget.visible = dataAccess.getConnectionConfig().extractRedstoneControl().isRedstoneSensitive());
+        screen.addPreRenderAction(() -> redstoneChannelWidget.setVisible(dataAccess.getConnectionConfig().extractRedstoneControl().isRedstoneSensitive()));
 
         screen.addRedstoneControlPicker(startX, startY + 40, EIOCommonLang.REDSTONE_MODE, () -> dataAccess.getConnectionConfig().extractRedstoneControl(),
             value -> dataAccess.updateConnectionConfig(config -> config.withExtractRedstoneControl(value)));

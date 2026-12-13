@@ -8,6 +8,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class CrafterMenu extends PoweredMachineMenu<CrafterBlockEntity> {
 
@@ -34,12 +35,12 @@ public class CrafterMenu extends PoweredMachineMenu<CrafterBlockEntity> {
         for (int i = 0; i < 3; i++) {
             for (int j = 0; j < 3; j++) {
                 this.addSlot(new MachineSlot(getMachineInventory(), CrafterBlockEntity.INPUT.slot((3 * i) + j),
-                        113 + (j * 18), 16 + (i * 18)));
+                        113 + (j * 18), 16 + (i * 18), Slot.Section.INPUT));
             }
         }
 
         // Main output slot [10]
-        this.addSlot(new MachineSlot(getMachineInventory(), CrafterBlockEntity.OUTPUT, 172, 34));
+        this.addSlot(new MachineSlot(getMachineInventory(), CrafterBlockEntity.OUTPUT, 172, 34,  Slot.Section.RESULT));
 
         // Recipe Display slots [11-19]
         for (int i = 0; i < 3; i++) {

@@ -41,8 +41,8 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.fml.LogicalSide;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -68,7 +68,7 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
     private static final ActionRange DEFAULT_RANGE = new ActionRange(5, false);
 
     // TODO: Config for both.
-    public static final int CAPACITY = 3 * FluidType.BUCKET_VOLUME;
+    public static final int CAPACITY = 3 * FluidInstance.BUCKET_VOLUME;
     public static final int ENERGY_PER_BUCKET = 1_500;
 
     public static final SingleResourceSlotKey<FluidResource> TANK_SLOT = new SingleResourceSlotKey<>();
@@ -88,7 +88,7 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
 
         var fluidStorageLayout = FluidStorageLayout.builder()
             .add(TANK_SLOT, SlotTemplates.output(CAPACITY), slot -> slot
-                .filter((_, resource) -> type.isSame(resource.getFluid())))
+                .filter((_, resource) -> type.defaultFluidState().is(resource.getFluid())))
             .build();;
 
         fluidStorage = new FluidStorage(fluidStorageLayout) {
@@ -164,9 +164,9 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
 
         // Check if we can insert the fluid
         try (Transaction transaction = Transaction.openRoot()) {
-            long inserted = fluidStorage.insert(TANK_SLOT, FluidResource.of(type), FluidType.BUCKET_VOLUME, transaction);
+            long inserted = fluidStorage.insert(TANK_SLOT, FluidResource.of(type), FluidInstance.BUCKET_VOLUME, transaction);
             // Don't commit, just simulate
-            return inserted == FluidType.BUCKET_VOLUME;
+            return inserted == FluidInstance.BUCKET_VOLUME;
         }
     }
 
@@ -213,9 +213,9 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
             // Check if we can insert the fluid
             if (consumed >= ENERGY_PER_BUCKET) {
                 try (Transaction transaction = Transaction.openRoot()) {
-                    long inserted = fluidStorage.insert(TANK_SLOT, FluidResource.of(fluidState.getType()), FluidType.BUCKET_VOLUME, transaction);
+                    long inserted = fluidStorage.insert(TANK_SLOT, FluidResource.of(fluidState.getType()), FluidInstance.BUCKET_VOLUME, transaction);
 
-                    if (inserted == FluidType.BUCKET_VOLUME) {
+                    if (inserted == FluidInstance.BUCKET_VOLUME) {
                         if (consumed >= ENERGY_PER_BUCKET) {
                             level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
                             transaction.commit();

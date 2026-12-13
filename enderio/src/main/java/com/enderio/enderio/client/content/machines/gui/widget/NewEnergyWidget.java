@@ -7,8 +7,9 @@ import com.enderio.enderio.foundation.energy.EnergyStorageInfo;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.resources.Identifier;
 
 import java.text.NumberFormat;
@@ -27,7 +28,7 @@ public class NewEnergyWidget extends EIOWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         // Don't bother if we have no energy capacity, protects from divide by zero's when there's no capacitor.
         EnergyStorageInfo storage = storageSupplier.get();
         if (storage.capacity() <= 0) {
@@ -39,9 +40,9 @@ public class NewEnergyWidget extends EIOWidget {
         int renderableHeight = (int)(filledVolume * height);
         int hiddenHeight = height - renderableHeight;
 
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ENERGY_BAR_FILL_SPRITE, width, height, 0, hiddenHeight, x, y + hiddenHeight, width, renderableHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ENERGY_BAR_FILL_SPRITE, width, height, 0, hiddenHeight, x, y + hiddenHeight, width, renderableHeight);
 
-        renderToolTip(graphics, mouseX, mouseY);
+        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
     @Override

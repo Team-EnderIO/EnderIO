@@ -5,10 +5,10 @@ import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 
 import javax.annotation.Nullable;
@@ -32,7 +32,7 @@ public class IOConfigButton extends EnderButton {
 
     @Override
     public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
-        graphics.blitSprite(RenderPipelines.GUI_TEXTURED, IO_CONFIG, getX(), getY(), width, height);
+        graphics.blitSprite(GuiPipeline.TEXTURED, IO_CONFIG, getX(), getY(), width, height);
     }
 
     @Override

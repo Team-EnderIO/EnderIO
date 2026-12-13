@@ -19,8 +19,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.pipeline.PipelineModifier;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -49,7 +51,7 @@ public class IOConfigSceneRenderer extends PictureInPictureRenderer<IOConfigScen
 
         // Render neighbors transparently, if any to show
         if (!renderState.neighborBlocks().isEmpty()) {
-            RenderSystem.pushPipelineModifier(EIOPipelineModifiers.FORCE_TRANSLUCENT);
+            RenderSystem.pushPipelineModifier(EIOPipelineModifiers.FORCE_TRANSLUCENT.key());
 
             // TODO: Ew... maybe doing this fully manually would be a better idea
             var transparentSubmitNodeCollector = new IOConfigGhostSubmitNodeCollector((SubmitNodeCollection)submitNodeCollector.order(0));

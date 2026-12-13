@@ -76,11 +76,11 @@ public class LevitationStaffItem extends PoweredToggledItem {
 
         var fluidHandler = ItemAccess.forStack(stack).getCapability(Capabilities.Fluid.ITEM);
         if (fluidHandler != null) {
-            int capacity = fluidHandler.getCapacityAsInt(0, FluidResource.of(EIOFluids.VAPOR_OF_LEVITY.source()));
+            int capacity = fluidHandler.getCapacityAsInt(0, FluidResource.of(EIOFluids.VAPOR_OF_LEVITY.fluid()));
 
             // Just set the component itself.
             stack.set(EIODataComponents.ITEM_FLUID_CONTENT, SimpleFluidContent.copyOf(
-                new FluidStack(EIOFluids.VAPOR_OF_LEVITY.source(), capacity)));
+                new FluidStack(EIOFluids.VAPOR_OF_LEVITY.fluid(), capacity)));
         }
     }
 

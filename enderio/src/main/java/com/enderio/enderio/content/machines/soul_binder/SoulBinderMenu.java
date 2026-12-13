@@ -9,6 +9,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class SoulBinderMenu extends PoweredMachineMenu<SoulBinderBlockEntity> {
     public static final int INPUTS_INDEX = 1;
@@ -39,10 +40,10 @@ public class SoulBinderMenu extends PoweredMachineMenu<SoulBinderBlockEntity> {
     private void addSlots() {
         addCapacitorSlot(8, 68);
 
-        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_SOUL, 38, 34));
-        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_OTHER, 59, 34));
-        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(0), 112, 34));
-        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(1), 134, 34));
+        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_SOUL, 38, 34, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.INPUT_OTHER, 59, 34, Slot.Section.SECOND_INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(0), 112, 34, Slot.Section.RESULT));
+        addSlot(new MachineSlot(getMachineInventory(), SoulBinderBlockEntity.OUTPUT.slot(1), 134, 34, Slot.Section.RESULT));
 
         addPlayerInventorySlots(8, 105);
     }

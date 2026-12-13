@@ -43,8 +43,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.ICapabilityProvider;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.fluids.FluidInstance;
 import net.neoforged.neoforge.fluids.FluidStack;
-import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.fluids.SimpleFluidContent;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
@@ -75,7 +75,7 @@ public class SoulEngineBlockEntity extends PoweredMachineBlockEntity implements 
     private Soul boundSoul = Soul.EMPTY;
 
     private final SoulJournal soulJournal = new SoulJournal();
-    public static final int FLUID_CAPACITY = 2 * FluidType.BUCKET_VOLUME;
+    public static final int FLUID_CAPACITY = 2 * FluidInstance.BUCKET_VOLUME;
 
     public static final SingleResourceSlotKey<FluidResource> TANK = new SingleResourceSlotKey<>();
 

@@ -7,6 +7,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class PaintingMachineMenu extends PoweredMachineMenu<PaintingMachineBlockEntity> {
 
@@ -30,9 +31,9 @@ public class PaintingMachineMenu extends PoweredMachineMenu<PaintingMachineBlock
     private void addSlots() {
         addCapacitorSlot(12, 60);
 
-        addSlot(new MachineSlot(getMachineInventory(), PaintingMachineBlockEntity.INPUT, 67, 34));
-        addSlot(new MachineSlot(getMachineInventory(), PaintingMachineBlockEntity.PAINT, 38, 34));
-        addSlot(new MachineSlot(getMachineInventory(), PaintingMachineBlockEntity.OUTPUT, 120, 34));
+        addSlot(new MachineSlot(getMachineInventory(), PaintingMachineBlockEntity.INPUT, 67, 34, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), PaintingMachineBlockEntity.PAINT, 38, 34, Slot.Section.SECOND_INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), PaintingMachineBlockEntity.OUTPUT, 120, 34, Slot.Section.RESULT));
 
         addPlayerInventorySlots(8, 84);
     }

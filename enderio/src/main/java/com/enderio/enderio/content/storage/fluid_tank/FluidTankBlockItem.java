@@ -44,7 +44,7 @@ public class FluidTankBlockItem extends BlockItem implements AdvancedTooltipProv
             } else {
                 tooltips.add(TooltipUtil.styledWithArgs(EIOCommonLang.FLUID_TANK_TOOLTIP,
                     fluidHandler.getAmountAsInt(0), capacity,
-                    fluidHandler.getResource(0).getFluid().getFluidType().getDescription().getString()));
+                    fluidHandler.getResource(0).getFluid().getDescription().getString()));
             }
         }
     }

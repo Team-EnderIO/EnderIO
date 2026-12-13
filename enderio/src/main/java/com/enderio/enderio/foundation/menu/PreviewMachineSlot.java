@@ -3,6 +3,7 @@ package com.enderio.enderio.foundation.menu;
 import com.enderio.core.common.storage.ItemStorage;
 import com.enderio.core.common.storage.slot.SingleResourceSlotKey;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 
@@ -12,7 +13,7 @@ import net.neoforged.neoforge.transfer.item.ItemResource;
 
 public class PreviewMachineSlot extends MachineSlot {
     public PreviewMachineSlot(ItemStorage itemStorage, int index, int xPosition, int yPosition) {
-        super(itemStorage, index, xPosition, yPosition);
+        super(itemStorage, index, xPosition, yPosition, Section.RESULT);
 
         // TODO: May have to abandon the safety here? perhaps 'preview' shouldn't be in the inventory at all though!!!
         // Check config, we need to get this right or bad stuff will happen.

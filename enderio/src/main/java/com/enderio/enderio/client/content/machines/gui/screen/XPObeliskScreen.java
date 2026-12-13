@@ -8,10 +8,10 @@ import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.obelisks.xp.XPObeliskMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,7 +44,7 @@ public class XPObeliskScreen extends MachineScreen<XPObeliskMenu> {
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 8 - 14, topPos + 6,
                 menu::getRedstoneControl, menu::setRedstoneControl, EIOCommonLang.REDSTONE_MODE));
 
-        addRenderableOnly(new ExperienceWidget(leftPos + (imageWidth / 2) - 55, topPos + 55, 110, 5, menu::getFluid));
+        addRenderableWidget(new ExperienceWidget(leftPos + (imageWidth / 2) - 55, topPos + 55, 110, 5, menu::getFluid));
 
         int size = 16;
         int padding = 16;
@@ -70,9 +70,9 @@ public class XPObeliskScreen extends MachineScreen<XPObeliskMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, BG, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, BG, leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     private ImageButton makeButton(int x, int y, int size, int id, Identifier SPRITE, Component tooltip) {
@@ -84,7 +84,7 @@ public class XPObeliskScreen extends MachineScreen<XPObeliskMenu> {
     }
 
     private void ioConfigCallback(boolean ioconfigVisible) {
-        xpButtons.forEach(button -> button.visible = !ioconfigVisible);
+        xpButtons.forEach(button -> button.setVisible(!ioconfigVisible));
     }
 
 }

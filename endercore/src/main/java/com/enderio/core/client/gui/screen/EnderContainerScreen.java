@@ -6,6 +6,7 @@ import com.google.common.collect.Multimap;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
@@ -15,7 +16,6 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
@@ -54,42 +54,42 @@ public abstract class EnderContainerScreen<T extends AbstractContainerMenu> exte
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
 
         for (var layer : overlayRenderables.keySet()) {
             for (var overlay : overlayRenderables.get(layer)) {
                 if (!(overlay instanceof AbstractWidget widget) || widget.isActive()) {
-                    overlay.extractRenderState(graphics, mouseX, mouseY, a);
+                    overlay.extractRenderState(graphics);
                 }
             }
         }
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         if (shouldRenderLabels) {
-            super.extractLabels(graphics, xm, ym);
+            super.extractLabels(graphics);
         }
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        // Do not render tooltips if the mouse is over an overlay.
-        for (var layer : overlayWidgets.keySet()) {
-            for (var overlay : overlayWidgets.get(layer)) {
-                if (!(overlay instanceof AbstractWidget widget) || widget.isActive()) {
-                    if (overlay.isMouseOver(mouseX, mouseY)) {
-                        return;
-                    }
-                }
-            }
-        }
-
-        if (!renderCustomTooltip(graphics, mouseX, mouseY)) {
-            super.extractTooltip(graphics, mouseX, mouseY);
-        }
-    }
+    //@Override TODO 26.4
+//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+//        // Do not render tooltips if the mouse is over an overlay.
+//        for (var layer : overlayWidgets.keySet()) {
+//            for (var overlay : overlayWidgets.get(layer)) {
+//                if (!(overlay instanceof AbstractWidget widget) || widget.isActive()) {
+//                    if (overlay.isMouseOver(mouseX, mouseY)) {
+//                        return;
+//                    }
+//                }
+//            }
+//        }
+//
+//        if (!renderCustomTooltip(graphics, mouseX, mouseY)) {
+//            super.extractTooltip(graphics, mouseX, mouseY);
+//        }
+//    }
 
     // Return true to cancel normal tooltips
     //TODO this is no longer the case
@@ -97,17 +97,17 @@ public abstract class EnderContainerScreen<T extends AbstractContainerMenu> exte
         return false;
     }
 
-    @Override
-    protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemstack, Slot slot,
-            @Nullable String countString) {
-        super.renderSlotContents(graphics, itemstack, slot, countString);
-
-        if (slot instanceof SlotWithOverlay slotWithOverlay) {
-            if (slotWithOverlay.getForegroundSprite() != null) {
-                graphics.blitSprite(RenderPipelines.GUI_TEXTURED, slotWithOverlay.getForegroundSprite(), slot.x, slot.y, 16, 16);
-            }
-        }
-    }
+//    @Override TODO 26.4 move to slot class?
+//    protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemstack, Slot slot,
+//            @Nullable String countString) {
+//        super.renderSlotContents(graphics, itemstack, slot, countString);
+//
+//        if (slot instanceof SlotWithOverlay slotWithOverlay) {
+//            if (slotWithOverlay.getForegroundSprite() != null) {
+//                graphics.blitSprite(GuiPipeline.TEXTURED, slotWithOverlay.getForegroundSprite(), slot.x, slot.y, 16, 16);
+//            }
+//        }
+//    }
 
     public <U extends StateRestoringWidget> U addRestorableState(String key, U widget) {
         stateRestoringWidgets.put(key, widget);

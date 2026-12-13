@@ -6,10 +6,9 @@ import com.enderio.enderio.foundation.energy.EnergyStorageInfo;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import org.joml.Matrix3x2fStack;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,18 +26,18 @@ public class NewCapacitorEnergyWidget extends NewEnergyWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (!cap.get()) {
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, ENERGY_BAR_ERROR_SPRITE, x, y, width, height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ENERGY_BAR_ERROR_SPRITE, x, y, width, height);
 
-            if (isHoveredOrFocused()) {
-                renderCapacitorTooltip(graphics, mouseX, mouseY);
+            if (isHovered() || isFocused()) {
+                renderCapacitorTooltip(graphics, graphics.mouseX(), graphics.mouseY());
             }
 
             return;
         }
 
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractWidgetRenderState(graphics);
     }
 
     public void renderCapacitorTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {

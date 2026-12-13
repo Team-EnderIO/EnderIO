@@ -51,14 +51,14 @@ public abstract class BaseEnderMenu extends AbstractContainerMenu {
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 9; x++) {
                 addSlot(createPlayerInventorySlot(getPlayerInventory(), x + y * 9 + 9, xStart + x * 18,
-                        yStart + y * 18));
+                        yStart + y * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     protected void addPlayerHotbarSlots(int x, int y) {
         for (int i = 0; i < 9; i++) {
-            addSlot(createPlayerInventorySlot(getPlayerInventory(), i, x + i * 18, y));
+            addSlot(createPlayerInventorySlot(getPlayerInventory(), i, x + i * 18, y, Slot.Section.HOTBAR));
         }
     }
 
@@ -68,8 +68,8 @@ public abstract class BaseEnderMenu extends AbstractContainerMenu {
         }
     }
 
-    protected Slot createPlayerInventorySlot(Inventory inventory, int slot, int x, int y) {
-        return new Slot(inventory, slot, x, y);
+    protected Slot createPlayerInventorySlot(Inventory inventory, int slot, int x, int y, Slot.Section section) {
+        return new Slot(inventory, slot, x, y, section);
     }
 
     protected ArmorSlot createPlayerArmorSlot(Inventory inventory, int slot, int x, int y, EquipmentSlot slotType) {

@@ -7,6 +7,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class SlicerMenu extends PoweredMachineMenu<SlicerBlockEntity> {
     public static final int INPUTS_INDEX = 3;
@@ -34,14 +35,14 @@ public class SlicerMenu extends PoweredMachineMenu<SlicerBlockEntity> {
         addCapacitorSlot(8, 89);
 
         // Tool inputs TODO: Shadow slots to show compatible tools?
-        addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.AXE, 48, 28));
-        addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.SHEARS, 66, 28));
+        addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.AXE, 48, 28, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.SHEARS, 66, 28, Slot.Section.INPUT));
 
         for (int i = 0; i < 6; i++) {
             addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.INPUTS.slot(i), 38 + 18 * (i % 3),
-                    i < 3 ? 52 : 70));
+                    i < 3 ? 52 : 70, Slot.Section.INPUT));
         }
-        addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.OUTPUT, 128, 61));
+        addSlot(new MachineSlot(getMachineInventory(), SlicerBlockEntity.OUTPUT, 128, 61, Slot.Section.RESULT));
 
         addPlayerInventorySlots(8, 126);
     }

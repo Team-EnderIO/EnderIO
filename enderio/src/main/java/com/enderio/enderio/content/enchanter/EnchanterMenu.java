@@ -30,9 +30,9 @@ public class EnchanterMenu extends BaseBlockEntityMenu<EnchanterBlockEntity> {
     }
 
     private void addSlots() {
-        addSlot(new MachineSlot(getMachineInventory(), EnchanterBlockEntity.BOOK, 16, 35));
-        addSlot(new MachineSlot(getMachineInventory(), EnchanterBlockEntity.CATALYST, 65, 35));
-        addSlot(new MachineSlot(getMachineInventory(), EnchanterBlockEntity.LAPIS, 85, 35));
+        addSlot(new MachineSlot(getMachineInventory(), EnchanterBlockEntity.BOOK, 16, 35, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), EnchanterBlockEntity.CATALYST, 65, 35, Slot.Section.INPUT));
+        addSlot(new MachineSlot(getMachineInventory(), EnchanterBlockEntity.LAPIS, 85, 35, Slot.Section.INPUT));
         addSlot(new EnchanterOutputMachineSlot(getBlockEntity(), EnchanterBlockEntity.OUTPUT, 144, 35));
 
         addPlayerInventorySlots(8, 84);
@@ -85,7 +85,7 @@ public class EnchanterMenu extends BaseBlockEntityMenu<EnchanterBlockEntity> {
 
         public EnchanterOutputMachineSlot(@Nullable EnchanterBlockEntity blockEntity, SingleResourceSlotKey<ItemResource> access,
                 int xPosition, int yPosition) {
-            super(blockEntity.getInventory(), access, xPosition, yPosition);
+            super(blockEntity.getInventory(), access, xPosition, yPosition, Section.RESULT);
             this.blockEntity = blockEntity;
         }
 

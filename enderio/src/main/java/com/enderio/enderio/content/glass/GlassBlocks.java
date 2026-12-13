@@ -3,12 +3,12 @@ package com.enderio.enderio.content.glass;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import org.jspecify.annotations.Nullable;
@@ -66,7 +66,7 @@ public class GlassBlocks {
                     .overrideDescription(getDescriptionId(glassIdentifier, null))
                     .noOcclusion()
                     .strength(0.3F)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
                     .noOcclusion()
                     .isValidSpawn(GlassBlocks::never)
                     .isRedstoneConductor(GlassBlocks::never)
@@ -87,12 +87,12 @@ public class GlassBlocks {
                     .overrideDescription(getDescriptionId(glassIdentifier, color))
                     .noOcclusion()
                     .strength(0.3F)
-                    .sound(SoundType.GLASS)
+                    .sound(BlockSoundSets.GLASS)
                     .noOcclusion()
                     .isValidSpawn(GlassBlocks::never)
                     .isRedstoneConductor(GlassBlocks::never)
                     .isSuffocating(GlassBlocks::never)
-                    .mapColor(color));
+                    .mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(color)));
 
         itemRegistry.registerItem(name, p -> new FusedQuartzBlockItem(block.get(), p), p -> p.overrideDescription(getDescriptionId(glassIdentifier, color)));
         return block;

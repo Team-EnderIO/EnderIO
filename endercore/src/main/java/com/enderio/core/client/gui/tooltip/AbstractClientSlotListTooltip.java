@@ -2,8 +2,8 @@ package com.enderio.core.client.gui.tooltip;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 
@@ -87,7 +87,7 @@ public abstract class AbstractClientSlotListTooltip implements ClientTooltipComp
             return;
         }
 
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_BACKGROUND_SPRITE, x, y, 24, 24);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, SLOT_BACKGROUND_SPRITE, x, y, 24, 24);
         extractSlotContents(x + 4, y + 4, itemIndex, guiGraphics, font);
     }
 }

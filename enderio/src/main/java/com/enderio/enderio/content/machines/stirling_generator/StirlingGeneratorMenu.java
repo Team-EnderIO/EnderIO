@@ -7,6 +7,7 @@ import com.enderio.enderio.init.EIOBlockEntities;
 import com.enderio.enderio.init.EIOMenus;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class StirlingGeneratorMenu extends PoweredMachineMenu<StirlingGeneratorBlockEntity> {
 
@@ -30,7 +31,7 @@ public class StirlingGeneratorMenu extends PoweredMachineMenu<StirlingGeneratorB
     private void addSlots() {
         addCapacitorSlot(8, 68);
 
-        addSlot(new MachineSlot(getMachineInventory(), StirlingGeneratorBlockEntity.FUEL, 80, 34));
+        addSlot(new MachineSlot(getMachineInventory(), StirlingGeneratorBlockEntity.FUEL, 80, 34, Slot.Section.FUEL));
 
         addPlayerInventorySlots(8, 105);
     }

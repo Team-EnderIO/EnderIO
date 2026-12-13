@@ -12,7 +12,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;

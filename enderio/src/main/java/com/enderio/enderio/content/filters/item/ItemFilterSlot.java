@@ -1,6 +1,7 @@
 package com.enderio.enderio.content.filters.item;
 
 import com.enderio.enderio.content.filters.FilterSlot;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.Optional;
@@ -10,7 +11,7 @@ import java.util.function.Supplier;
 public class ItemFilterSlot extends FilterSlot<ItemStack> {
 
     public ItemFilterSlot(Supplier<ItemStack> getter, Consumer<ItemStack> setter, int slot, int x, int y) {
-        super(getter, setter, slot, x, y);
+        super(getter, setter, slot, x, y, Section.CONTAINER);
     }
 
     @Override

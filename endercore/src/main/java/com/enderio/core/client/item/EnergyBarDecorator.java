@@ -12,11 +12,11 @@ public class EnergyBarDecorator implements IItemDecorator {
     public static final int BAR_COLOR = 0xFF5CDBD5;
 
     @Override
-    public boolean render(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int xOffset, int yOffset) {
+    public void extractMainDecorations(GuiGraphicsExtractor graphics, Font font, ItemStack stack, int x, int y) {
         // Hide bar if no energy to hold
         int maxEnergyStored = ItemStackEnergy.getMaxEnergyStored(stack);
         if (maxEnergyStored <= 0) {
-            return false;
+            return;
         }
 
         int energyStored = ItemStackEnergy.getEnergyStored(stack);
@@ -25,7 +25,6 @@ public class EnergyBarDecorator implements IItemDecorator {
         float fillRatio = energyStored / (float) maxEnergyStored;
 
         // Render the bar overlay
-        ItemBarRenderer.extractBar(graphics, fillRatio, xOffset, yOffset, BAR_COLOR);
-        return false;
+        ItemBarRenderer.extractBar(graphics, fillRatio, x, y, BAR_COLOR);
     }
 }

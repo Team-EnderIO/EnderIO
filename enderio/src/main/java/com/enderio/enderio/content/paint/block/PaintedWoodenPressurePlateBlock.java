@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 public class PaintedWoodenPressurePlateBlock extends PressurePlateBlock implements EntityBlock, PaintedBlock {
 
     public PaintedWoodenPressurePlateBlock(Properties properties) {
-        super(BlockSetType.OAK, properties);
+        super(BlockSetType.DEFAULT_WOOD, properties);
     }
 
     @Nullable

@@ -10,7 +10,7 @@ import com.enderio.modded_conduits.common.modules.mekanism.chemical_filter.Chemi
 import com.enderio.modded_conduits.common.modules.mekanism.chemical_filter.EnderChemicalFilterMenu;
 import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
@@ -76,7 +76,7 @@ public class EnderChemicalFilterScreen extends EnderContainerScreen<EnderChemica
     @Override
     public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     @Override
@@ -98,7 +98,7 @@ public class EnderChemicalFilterScreen extends EnderContainerScreen<EnderChemica
 
         int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
         int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TextureAtlas.LOCATION_BLOCKS, slot.x, slot.y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, 16,
+        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, slot.x, slot.y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, 16,
             16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
     }
 

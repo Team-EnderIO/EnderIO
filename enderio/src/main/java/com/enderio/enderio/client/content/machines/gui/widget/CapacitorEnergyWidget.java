@@ -6,7 +6,7 @@ import com.enderio.enderio.init.EIOItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix3x2fStack;
@@ -25,16 +25,16 @@ public class CapacitorEnergyWidget extends EnergyWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (!cap.get()) {
             renderCapacitor(graphics);
 
-            if (isHoveredOrFocused()) {
-                renderCapacitorTooltip(graphics, mouseX, mouseY);
+            if (isHovered() || isFocused()) {
+                renderCapacitorTooltip(graphics, graphics.mouseX(), graphics.mouseY());
             }
             return;
         }
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractWidgetRenderState(graphics);
     }
 
     public void renderCapacitorTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -65,6 +65,6 @@ public class CapacitorEnergyWidget extends EnergyWidget {
         graphics.fakeItem(CAPACITOR, x - 4, y + height/2 - 8 + heightModifier);
 
         //noinspection IntegerDivisionInFloatingPointContext
-        graphics.blit(RenderPipelines.GUI_TEXTURED, WIDGETS, x, y + height/2 + 6, 160 + tick / 10 * 9, 128, width, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, WIDGETS, x, y + height/2 + 6, 160 + tick / 10 * 9, 128, width, height, 256, 256);
     }
 }

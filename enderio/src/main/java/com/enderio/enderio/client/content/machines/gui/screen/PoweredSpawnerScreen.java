@@ -13,7 +13,7 @@ import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.powered_spawner.PoweredSpawnerMenu;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.CommonColors;
@@ -51,7 +51,7 @@ public class PoweredSpawnerScreen extends MachineScreen<PoweredSpawnerMenu> {
         super.init();
         centerAlignTitleLabelX();
 
-        addRenderableOnly(new NewCapacitorEnergyWidget(7 + leftPos, 6 + topPos, menu::getEnergyStorage,
+        addRenderableWidget(new NewCapacitorEnergyWidget(7 + leftPos, 6 + topPos, menu::getEnergyStorage,
                 menu::isCapacitorInstalled));
 
         addRenderableWidget(new RedstoneControlPickerWidget(leftPos + imageWidth - 6 - 16, topPos + 6,
@@ -69,33 +69,33 @@ public class PoweredSpawnerScreen extends MachineScreen<PoweredSpawnerMenu> {
         var overlay = addIOConfigOverlay(1, leftPos + 7, topPos + 93, 162, 87);
         addIOConfigButton(leftPos + imageWidth - 6 - 16, topPos + 6 + (16 + 2) * 2, overlay);
 
-        spawnProgress = addRenderableOnly(NewProgressWidget.bottomUp(leftPos + 82, topPos + 38, 14, 14,
+        spawnProgress = addRenderableWidget(NewProgressWidget.bottomUp(leftPos + 82, topPos + 38, 14, 14,
                 SPAWN_PROGRESS_SPRITE, menu::getSpawnProgress, true));
 
-        captureProgress = addRenderableOnly(NewProgressWidget.leftRight(leftPos + 75, topPos + 43, 24, 16,
+        captureProgress = addRenderableWidget(NewProgressWidget.leftRight(leftPos + 75, topPos + 43, 24, 16,
                 CAPTURE_PROGRESS_SPRITE, menu::getSpawnProgress, true));
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         switch (menu.getMode()) {
         case SPAWN -> {
-            spawnProgress.visible = true;
-            captureProgress.visible = false;
+            spawnProgress.setVisible(true);
+            captureProgress.setVisible(false);
         }
         case CAPTURE -> {
-            spawnProgress.visible = false;
-            captureProgress.visible = true;
+            spawnProgress.setVisible(false);
+            captureProgress.setVisible(true);
         }
         }
 
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+        super.extractRenderState(graphics);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, getBackgroundTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED, getBackgroundTexture(), leftPos, topPos, 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
     private Identifier getBackgroundTexture() {
@@ -106,7 +106,7 @@ public class PoweredSpawnerScreen extends MachineScreen<PoweredSpawnerMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         String modeLabel = Objects.requireNonNull(menu.getMode().getComponent()).getString();
         graphics.text(font, modeLabel, (int) (imageWidth / 2f - font.width(modeLabel) / 2f), 25, CommonColors.DARK_GRAY, false);
 
@@ -116,6 +116,6 @@ public class PoweredSpawnerScreen extends MachineScreen<PoweredSpawnerMenu> {
             graphics.text(font, name, (int) (imageWidth / 2f - font.width(name) / 2f), 65, CommonColors.DARK_GRAY, false);
         }
 
-        super.extractLabels(graphics, mouseX, mouseY);
+        super.extractLabels(graphics);
     }
 }
