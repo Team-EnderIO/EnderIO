@@ -122,7 +122,7 @@ public class ConduitFacadeRendering {
 
                 BlockQuadOutput output = (x, y, z, bakedQuad, quadInstance) -> {
                     SectionBufferBuilder builder;
-                    if (opaque) {
+                    if (!opaque) {
                         builder = context.getOrCreateChunkBuffer(ChunkSectionLayer.TRANSLUCENT);
                         quadInstance.setColor(ARGB.color(85, quadInstance.getColor()));
                     } else {
