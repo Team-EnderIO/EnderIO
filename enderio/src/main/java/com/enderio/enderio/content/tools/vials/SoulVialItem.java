@@ -2,6 +2,7 @@ package com.enderio.enderio.content.tools.vials;
 
 import com.enderio.core.client.item.AdvancedTooltipProvider;
 import com.enderio.core.common.util.TooltipUtil;
+import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.api.soul.Soul;
 import com.enderio.enderio.api.soul.SoulBoundUtils;
 import com.enderio.enderio.config.base.BaseConfig;
@@ -10,12 +11,13 @@ import com.enderio.enderio.foundation.util.EntityCaptureUtils;
 import com.enderio.enderio.init.EIODataComponents;
 import com.enderio.enderio.init.EIOItems;
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
@@ -43,7 +45,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jspecify.annotations.Nullable;
 
@@ -60,8 +61,10 @@ public class SoulVialItem extends Item implements AdvancedTooltipProvider {
      */
     public static final String KEY_HEALTH = "Health";
 
+    public static final ResourceKey<List<DispenseBehavior>> DISPENSE = ResourceKey.create(Registries.DISPENSE_BEHAVIOR, EnderIO.id("soul_vial"));
+
     public SoulVialItem(Properties properties) {
-        super(properties);
+        super(properties.dispensed(DISPENSE));
     }
 
     public static ItemStack forSoul(Soul soul) {
@@ -298,21 +301,13 @@ public class SoulVialItem extends Item implements AdvancedTooltipProvider {
         }
     }
 
-    // TODO 26.4 datagen dispenser
-//    @SubscribeEvent
-//    public static void onCommonSetup(FMLCommonSetupEvent event) {
-//        event.enqueueWork(() -> {
-//            DispenserBlock.registerBehavior(EIOItems.SOUL_VIAL.get(), new SoulVialDispenseBehavior());
-//        });
-//    }
-
     // endregion
 
     // region Dispenser
 
-    private static class SoulVialDispenseBehavior implements DispenseBehavior {
-        private static final SoulVialDispenseBehavior INSTANCE = new SoulVialDispenseBehavior();
-        private static final MapCodec<SoulVialDispenseBehavior> CODEC = MapCodec.unit(INSTANCE);
+    public static class SoulVialDispenseBehavior implements DispenseBehavior {
+        public static final SoulVialDispenseBehavior INSTANCE = new SoulVialDispenseBehavior();
+        public static final MapCodec<SoulVialDispenseBehavior> CODEC = MapCodec.unit(INSTANCE);
 
         @Override
         public DispenseResult execute(BlockSource source, ItemStack stack) {

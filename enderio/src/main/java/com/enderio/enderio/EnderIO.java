@@ -20,6 +20,7 @@ import com.enderio.enderio.init.EIOConsumableTypes;
 import com.enderio.enderio.init.EIOCreativeTabs;
 import com.enderio.enderio.init.EIOCriterions;
 import com.enderio.enderio.init.EIODataComponents;
+import com.enderio.enderio.init.EIODispenseBehavior;
 import com.enderio.enderio.init.EIOEntities;
 import com.enderio.enderio.init.EIOFluids;
 import com.enderio.enderio.init.EIOIngredientTypes;
@@ -119,6 +120,7 @@ public class EnderIO {
         EIOSounds.register(modEventBus);
         EIOConsumableTypes.register(modEventBus);
         EIOSoulIngredientTypes.register(modEventBus);
+        EIODispenseBehavior.register(modEventBus);
 
         // Handle mod compat
         for (Map.Entry<String, Consumer<IEventBus>> entry : MOD_INTEGRATIONS.entrySet()) {
