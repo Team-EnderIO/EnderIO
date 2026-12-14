@@ -18,11 +18,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Prediction;
 import net.minecraft.util.Util;
 import net.minecraft.world.InteractionResult;
@@ -465,6 +467,11 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
         super.removeComponentsFromTag(output);
         output.discard(MachineNBTKeys.IO_CONFIG);
         output.discard(MachineNBTKeys.REDSTONE_CONTROL);
+    }
+
+    @Override
+    public void writeClientSideData(ServerPlayer player, AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+        buffer.writeBlockPos(getBlockPos());
     }
 
     public record SidedEnergy(EnergyHandler storage, CapacitorBankNetwork.SidedPos sidedPos) {}
