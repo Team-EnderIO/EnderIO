@@ -24,6 +24,9 @@ public class SoulFilterSlot extends FilterSlot<Soul> {
 
     @Override
     public Optional<Soul> getResourceFrom(ItemStack itemStack) {
+        if (itemStack.isEmpty()) {
+            return Optional.empty();
+        }
         var soulBindable = ItemAccess.forStack(itemStack).getCapability(EnderIOCapabilities.SOUL_BINDABLE_ITEM);
         if (soulBindable != null) {
             return Optional.of(soulBindable.boundSoul());
