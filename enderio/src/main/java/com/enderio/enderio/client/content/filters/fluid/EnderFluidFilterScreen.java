@@ -122,7 +122,7 @@ public class EnderFluidFilterScreen extends EnderContainerScreen<EnderFluidFilte
 
                         int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
                         int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-                        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, slot.x, slot.y, sprite.getU0() * atlasWidth,
+                        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, getLeftPos() + slot.x, getTopPos() + slot.y, sprite.getU0() * atlasWidth,
                             sprite.getV0() * atlasHeight, 16, 16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
                     }
                 });
