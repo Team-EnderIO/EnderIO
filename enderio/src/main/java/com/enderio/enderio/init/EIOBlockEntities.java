@@ -67,7 +67,7 @@ public class EIOBlockEntities {
             Map<CapacitorTier, DeferredHolder<BlockEntityType<?>, BlockEntityType<CapacitorBankBlockEntity>>> map = new HashMap<>();
             for (CapacitorTier tier : CapacitorTier.values()) {
                 map.put(tier, BLOCK_ENTITY_TYPES
-                    .builder(tier.name().toLowerCase(Locale.ROOT) + "_capacitor_bank",
+                    .builder(tier.name() + "_capacitor_bank",
                         (worldPosition, blockState) -> new CapacitorBankBlockEntity(EIOBlockEntities.CAPACITOR_BANKS.get(tier).get(), worldPosition, blockState, tier),
                         () -> EIOBlocks.CAPACITOR_BANKS.get(tier).get())
                     .capability(Capabilities.EnergyStorage.BLOCK, CapacitorBankBlockEntity.ENERGY_STORAGE_PROVIDER)
