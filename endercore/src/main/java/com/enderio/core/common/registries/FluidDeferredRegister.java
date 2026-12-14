@@ -119,7 +119,7 @@ public class FluidDeferredRegister {
                 fluidProperties = fluidProperties.bucketItem(holders.bucket().key()).soundEvent(SoundEvents.BUCKET_FILL);
             }
 
-            holders.fluid(fluids.register("fluid_" + name, () -> fluidFactory.apply(fluidProperties, holders.block())));
+            holders.fluid(fluids.register(name, () -> fluidFactory.apply(fluidProperties, holders.block())));
 
             // TODO: Properly embrace supplier here
             holders.block(blocks.registerBlock(name, p -> blockFactory.apply(holders.fluid().get(), p), () -> blockProperties));

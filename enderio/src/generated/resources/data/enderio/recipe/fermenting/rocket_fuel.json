@@ -1,13 +1,13 @@
 {
   "type": "enderio:vat_fermenting",
-  "first_reagent": "enderio:blaze_powder",
+  "first_reagent": "enderio:explosives",
   "input": {
     "amount": 1000,
-    "ingredient": "enderio:fluid_hootch"
+    "ingredient": "enderio:hootch"
   },
   "output": {
     "amount": 1000,
-    "id": "enderio:fluid_fire_water"
+    "id": "enderio:rocket_fuel"
   },
   "second_reagent": "c:dusts/redstone",
   "ticks": 400

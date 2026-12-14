@@ -1,13 +1,13 @@
 {
   "type": "enderio:vat_fermenting",
-  "first_reagent": "enderio:seeds",
+  "first_reagent": "enderio:meat",
   "input": {
     "amount": 1000,
     "ingredient": "#minecraft:water"
   },
   "output": {
     "amount": 250,
-    "id": "enderio:fluid_hootch"
+    "id": "enderio:nutrient_distillation"
   },
   "second_reagent": "enderio:crops",
   "ticks": 200

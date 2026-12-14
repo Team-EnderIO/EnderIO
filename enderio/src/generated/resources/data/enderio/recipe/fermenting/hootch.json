@@ -1,14 +1,14 @@
 {
   "type": "enderio:vat_fermenting",
-  "first_reagent": "enderio:natural_lights",
+  "first_reagent": "enderio:seeds",
   "input": {
     "amount": 1000,
     "ingredient": "#minecraft:water"
   },
   "output": {
-    "amount": 1000,
-    "id": "enderio:fluid_liquid_sunshine"
+    "amount": 250,
+    "id": "enderio:hootch"
   },
-  "second_reagent": "enderio:sunflower",
+  "second_reagent": "enderio:crops",
   "ticks": 200
 }

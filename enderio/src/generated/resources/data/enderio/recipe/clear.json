@@ -2,7 +2,7 @@
   "type": "enderio:weather_change",
   "fluid": {
     "amount": 1000,
-    "id": "enderio:fluid_liquid_sunshine"
+    "id": "enderio:liquid_sunshine"
   },
   "mode": "clear"
 }

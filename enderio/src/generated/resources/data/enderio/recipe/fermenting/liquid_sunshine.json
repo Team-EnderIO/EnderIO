@@ -1,14 +1,14 @@
 {
   "type": "enderio:vat_fermenting",
-  "first_reagent": "enderio:meat",
+  "first_reagent": "enderio:natural_lights",
   "input": {
     "amount": 1000,
     "ingredient": "#minecraft:water"
   },
   "output": {
-    "amount": 250,
-    "id": "enderio:fluid_nutrient_distillation"
+    "amount": 1000,
+    "id": "enderio:liquid_sunshine"
   },
-  "second_reagent": "enderio:crops",
+  "second_reagent": "enderio:sunflower",
   "ticks": 200
 }

@@ -3,11 +3,11 @@
   "first_reagent": "enderio:lightning_rod",
   "input": {
     "amount": 1000,
-    "ingredient": "enderio:fluid_cloud_seed"
+    "ingredient": "enderio:cloud_seed"
   },
   "output": {
     "amount": 500,
-    "id": "enderio:fluid_cloud_seed_concentrated"
+    "id": "enderio:cloud_seed_concentrated"
   },
   "second_reagent": "enderio:wind_charges",
   "ticks": 600
