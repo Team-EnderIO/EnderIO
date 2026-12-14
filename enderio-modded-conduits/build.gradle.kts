@@ -25,7 +25,7 @@ sourceSets {
 }
 
 configurations {
-    val localRuntime by creating
+    val localRuntime = create("localRuntime")
 
     runtimeClasspath {
         extendsFrom(localRuntime)
@@ -47,32 +47,32 @@ configurations {
         extendsFrom(annotationProcessor.get())
     }
 
-    val gametestAnnotationProcessor by getting {
+    named("gametestAnnotationProcessor") {
         extendsFrom(annotationProcessor.get())
     }
-    val gametestCompileOnly by getting {
+    named("gametestCompileOnly") {
         extendsFrom(compileOnly.get())
     }
-    val gametestImplementation by getting {
+    named("gametestImplementation") {
         extendsFrom(implementation.get())
     }
-    val gametestRuntimeOnly by getting {
+    named("gametestRuntimeOnly") {
         extendsFrom(runtimeOnly.get())
     }
 
-    val datagenImplementation by getting {
+    named("datagenImplementation") {
         extendsFrom(implementation.get())
     }
 
-    val datagenCompileOnly by getting {
+    named("datagenCompileOnly") {
         extendsFrom(compileOnly.get())
     }
 
-    val datagenRuntimeOnly by getting {
+    named("datagenRuntimeOnly") {
         extendsFrom(runtimeOnly.get())
     }
 
-    val datagenAnnotationProcessor by getting {
+    named("datagenAnnotationProcessor") {
         extendsFrom(annotationProcessor.get())
     }
 }
@@ -111,7 +111,7 @@ dependencies {
     testImplementation(libs.neoforgeTestFramework)
 
     // Setup gametests
-    val gametestImplementation by configurations.getting
+    val gametestImplementation = configurations.named("gametestImplementation")
     gametestImplementation(libs.neoforgeTestFramework) {
         isTransitive = false
     }
@@ -142,7 +142,7 @@ neoForge {
             logLevel = org.slf4j.event.Level.INFO
         }
 
-        val data by creating {
+        create("data"){
             data()
 
             programArguments.addAll(
@@ -226,7 +226,7 @@ tasks.build {
 }
 
 fun getReleaseType(): String {
-    // If we"re doing a proper build
+    // If we're doing a proper build
     if (System.getenv("BUILD_VERSION") != null) {
         val versionString = System.getenv("BUILD_VERSION").lowercase()
 
