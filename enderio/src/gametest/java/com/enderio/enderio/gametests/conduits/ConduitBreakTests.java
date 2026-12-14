@@ -20,6 +20,9 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -183,6 +186,52 @@ public class ConduitBreakTests {
                 helper.setBlock(BUNDLE_POS, Blocks.STONE.defaultBlockState());
 
                 helper.assertBlockPresent(Blocks.STONE, BUNDLE_POS);
+                assertDrops(helper);
+            }).thenSucceed();
+        });
+    }
+
+    @GameTest
+    @TestHolder(description = "Ensures waterlogging and draining a conduit bundle preserves its conduits and filters.")
+    public static void waterloggingBundlePreservesConduits(final DynamicTest test) {
+        test.registerGameTestTemplate(() -> StructureTemplateBuilder.withSize(1, 1, 1));
+
+        test.onGameTest(ConduitGameTestHelper.class, helper -> {
+            var itemConduit = helper.getConduit(EIOConduits.ITEM);
+            var redstoneConduit = helper.getConduit(EIOConduits.REDSTONE);
+
+            helper.startSequence().thenExecute(() -> {
+                prepareBundle(helper);
+                helper.placeConduit(itemConduit, BUNDLE_POS.getX(), BUNDLE_POS.getY(), BUNDLE_POS.getZ());
+                addConduit(helper, redstoneConduit);
+                installItemFilter(helper, itemConduit);
+
+                BlockPos pos = helper.absolutePos(BUNDLE_POS);
+                var level = helper.getLevel();
+
+                // Waterlog the bundle as a water bucket would.
+                var state = level.getBlockState(pos);
+                if (!(state.getBlock() instanceof SimpleWaterloggedBlock waterloggedBlock)
+                    || !waterloggedBlock.placeLiquid(level, pos, state, Fluids.WATER.getSource(false))) {
+                    throw new GameTestAssertException("Could not waterlog the conduit bundle.");
+                }
+
+                if (!level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
+                    throw new GameTestAssertException("Conduit bundle was not waterlogged.");
+                }
+                assertOnlyConduitsRemain(helper, itemConduit, redstoneConduit);
+                assertItemFilterRemains(helper, itemConduit);
+                assertDrops(helper);
+
+                // Drain the water as an empty bucket would.
+                state = level.getBlockState(pos);
+                waterloggedBlock.pickupBlock(helper.getPlayer(), level, pos, state);
+
+                if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
+                    throw new GameTestAssertException("Conduit bundle was not drained.");
+                }
+                assertOnlyConduitsRemain(helper, itemConduit, redstoneConduit);
+                assertItemFilterRemains(helper, itemConduit);
                 assertDrops(helper);
             }).thenSucceed();
         });
