@@ -1,9 +1,9 @@
 [versions]
 almostUnified = "1.21.1-1.0.0"
-jeiVersion = "32.3.0.7"
+jeiVersion = "32.4.0.8"
 ccTweaked = "1.120.3"
 jade = "26.4.1+neoforge"
-athena = "4.8.0"
+athena = "4.9.0"
 ae2 = { strictly = "[26.3.1-alpha,)", prefer = "26.3.1-alpha" }
 mekanism = { strictly = "[26.3-10.8.0.homebaked,)", prefer = "26.3-10.8.0.homebaked" }
 mekanismMod = { strictly = "[10.8.0,)", prefer = "10.8.0" } # workaround for Mek having MC version in the version specifier.
@@ -11,7 +11,7 @@ refinedStorage = { strictly = "[3.0.2,)", prefer = "3.0.5" }
 laserio = "5648871"
 ftbLibrary = { strictly = "[26.1.1.1-SNAPSHOT, 26.2)", prefer = "26.1.1.1-SNAPSHOT" }
 ftbUltimine = { strictly = "[26.1, 26.2)", prefer = "26.1.0.1-SNAPSHOT" }
-curios = "17.0.0-beta.3+26.3"
+curios = "18.0.0-beta.2+26.4"
 sodium = "mc26.4-0.9.4-neoforge"
 iris = "1.12.3+26.3-neoforge"
 mockito = "5.23.0"

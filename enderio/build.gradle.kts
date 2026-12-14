@@ -112,7 +112,7 @@ dependencies {
     //localRuntime(libs.jade)
 
     //Athena ctm
-    //localRuntime(libs.athena)
+    localRuntime(libs.athena)
 
     // AE2
     //localRuntime(libs.ae2)
@@ -140,7 +140,7 @@ dependencies {
 
 	// Curio compat
     compileOnly(libs.curios)
-    //localRuntime(libs.curios)
+    localRuntime(libs.curios)
 
     // Sodium + Iris to test shader compatibility
     compileOnly(libs.iris)
