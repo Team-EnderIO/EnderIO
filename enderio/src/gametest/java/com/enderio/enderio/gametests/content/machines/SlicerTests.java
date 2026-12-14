@@ -1,4 +1,4 @@
-package com.enderio.enderio.gametests.machines;
+package com.enderio.enderio.gametests.content.machines;
 
 import com.enderio.enderio.content.machines.slicer.SlicingRecipe;
 import com.enderio.enderio.gametests.util.EnderGameTestHelper;
@@ -15,7 +15,7 @@ import net.neoforged.testframework.gametest.StructureTemplateBuilder;
 
 import java.util.List;
 
-@ForEachTest(groups = "machines.slicer")
+@ForEachTest(groups = "content.machines.slicer")
 public class SlicerTests {
 
     @GameTest

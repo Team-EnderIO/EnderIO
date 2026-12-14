@@ -1,4 +1,4 @@
-package com.enderio.enderio.gametests.machines;
+package com.enderio.enderio.gametests.content.machines;
 
 import com.enderio.enderio.api.components.GrindingBallData;
 import com.enderio.enderio.content.machines.sag_mill.SagMillingRecipe;
@@ -14,7 +14,7 @@ import net.neoforged.testframework.annotation.TestHolder;
 import net.neoforged.testframework.gametest.GameTest;
 import net.neoforged.testframework.gametest.StructureTemplateBuilder;
 
-@ForEachTest(groups = "machines.sag_mill")
+@ForEachTest(groups = "content.machines.sag_mill")
 public class SagMillTests {
 
     @GameTest

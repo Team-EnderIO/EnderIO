@@ -74,12 +74,21 @@ public class ExperienceRodItem extends Item {
                         int requiredXp = player.getXpNeededForNextLevel();
                         int fluidVolume = requiredXp * ExperienceUtil.EXP_TO_FLUID;
 
-                        int drained = fluidHandler.extract(availableFluid, fluidVolume, transaction);
+                        // See how much we can drain, rounded down to whole XP points.
+                        int availableToDrain;
+                        try (Transaction simulation = Transaction.open(transaction)) {
+                            availableToDrain = fluidHandler.extract(availableFluid, fluidVolume, simulation);
+                        }
+                        int volumeToDrain = availableToDrain - (availableToDrain % ExperienceUtil.EXP_TO_FLUID);
 
-                        if (drained > 0) {
-                            player.giveExperiencePoints(drained / ExperienceUtil.EXP_TO_FLUID);
-                            transaction.commit();
-                            return true;
+                        if (volumeToDrain > 0) {
+                            int drained = fluidHandler.extract(availableFluid, volumeToDrain, transaction);
+                            int xp = drained / ExperienceUtil.EXP_TO_FLUID;
+                            if (xp > 0) {
+                                player.giveExperiencePoints(xp);
+                                transaction.commit();
+                                return true;
+                            }
                         }
                     }
                 }

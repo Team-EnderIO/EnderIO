@@ -1,4 +1,4 @@
-package com.enderio.enderio.gametests.machines;
+package com.enderio.enderio.gametests.content.machines;
 
 import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.content.machines.capacitor_bank.CapacitorTier;
@@ -15,7 +15,7 @@ import net.neoforged.testframework.gametest.StructureTemplateBuilder;
 
 import java.util.function.Supplier;
 
-@ForEachTest(groups = "machines.capacitor_bank")
+@ForEachTest(groups = "content.machines.capacitor_bank")
 public class CapacitorBankTests {
 
     private static final String DOUBLE_CAPACITOR_BANKS = EnderIO.MOD_ID + ":double_capacitor_banks";

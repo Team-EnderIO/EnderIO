@@ -1,4 +1,4 @@
-package com.enderio.enderio.gametests.machines;
+package com.enderio.enderio.gametests.content.machines;
 
 import com.enderio.enderio.api.soul.Soul;
 import com.enderio.enderio.content.machines.soul_binder.SoulBindingRecipe;
@@ -18,7 +18,7 @@ import net.neoforged.testframework.annotation.TestHolder;
 import net.neoforged.testframework.gametest.GameTest;
 import net.neoforged.testframework.gametest.StructureTemplateBuilder;
 
-@ForEachTest(groups = "machines.soul_binder")
+@ForEachTest(groups = "content.machines.soul_binder")
 public class SoulBinderTests {
 
     @GameTest

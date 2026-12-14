@@ -34,6 +34,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
@@ -171,6 +172,13 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
     }
 
     public void drainFluids() {
+        // If the previous scan ran off the end without consuming anything (e.g. the block below can't be drained),
+        // restart from the beginning so we don't stall forever.
+        if (currentIndex >= positions.size()) {
+            currentIndex = 0;
+            fluidFound = false;
+        }
+
         int stop = Math.min(currentIndex + getRange(), positions.size());
         while (currentIndex < stop) {
             if (currentIndex >= positions.size()) {
@@ -195,7 +203,8 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
             }
 
             // Not a valid fluid
-            FluidState fluidState = level.getFluidState(pos);
+            BlockState blockState = level.getBlockState(pos);
+            var fluidState = blockState.getFluidState();
             if (fluidState.isEmpty() || !fluidState.isSource()) {
                 currentIndex++;
                 continue;
@@ -203,6 +212,12 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
 
             // Check if this fluid type is valid using the filter
             if (!fluidStorage.isValid(TANK_SLOT, FluidResource.of(fluidState.getType()))) {
+                currentIndex++;
+                continue;
+            }
+
+            // Only allow draining liquid 'blocks' and waterlogged blocks (and confirm it's logged with water)
+            if (!blockState.liquid() && !(blockState.hasProperty(BlockStateProperties.WATERLOGGED) && fluidState.is(Fluids.WATER))) {
                 currentIndex++;
                 continue;
             }
@@ -217,7 +232,13 @@ public class DrainBlockEntity extends PoweredMachineBlockEntity implements Range
 
                     if (inserted == FluidType.BUCKET_VOLUME) {
                         if (consumed >= ENERGY_PER_BUCKET) {
-                            level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+
+                            if (blockState.liquid()) {
+                                level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
+                            } else {
+                                level.setBlock(pos, blockState.setValue(BlockStateProperties.WATERLOGGED, false), Block.UPDATE_ALL);
+                            }
+
                             transaction.commit();
                             consumed -= ENERGY_PER_BUCKET;
                             currentIndex++;

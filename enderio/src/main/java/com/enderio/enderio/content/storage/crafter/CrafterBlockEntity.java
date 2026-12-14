@@ -181,9 +181,10 @@ public class CrafterBlockEntity extends PoweredMachineBlockEntity {
     }
 
     private boolean canMergeOutput(ItemStack item) {
-        ItemStack output = getInventory().getStack(OUTPUT);
-        return output.isEmpty()
-                || (ItemStack.isSameItemSameComponents(output, item) && (output.getCount() + item.getCount() <= 64));
+        // Simulated insert respects both the item's max stack size and the output slot's limit.
+        try (Transaction transaction = Transaction.openRoot()) {
+            return getInventory().insert(OUTPUT, ItemResource.of(item), item.getCount(), transaction) == item.getCount();
+        }
     }
 
     private void craftItem() {

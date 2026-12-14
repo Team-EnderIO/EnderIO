@@ -439,7 +439,7 @@ public class FarmingStationBlockEntity extends PoweredMachineBlockEntity impleme
     @Override
     public void bindSoul(Soul newSoul) {
         this.boundSoul = newSoul;
-        this.soulData = FarmSoul.RELOAD_LISTENER.matches(newSoul.entityTypeId()).get();
+        this.soulData = FarmSoul.RELOAD_LISTENER.matches(newSoul.entityTypeId()).orElse(null);
     }
 
     @SubscribeEvent
