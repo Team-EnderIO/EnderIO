@@ -31,7 +31,7 @@ public class IOConfigButton extends EnderButton {
     }
 
     @Override
-    public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void renderButtonFace(GuiGraphicsExtractor graphics) {
         graphics.blitSprite(GuiPipeline.TEXTURED, IO_CONFIG, getX(), getY(), width, height);
     }
 

@@ -5,7 +5,6 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -34,7 +33,7 @@ public class IconButton extends EnderButton {
     }
 
     @Override
-    public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void renderButtonFace(GuiGraphicsExtractor graphics) {
         graphics.blitSprite(GuiPipeline.TEXTURED, sprite, getX(), getY(), width, height);
     }
 

@@ -6,7 +6,6 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
-import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -68,7 +67,7 @@ public class ToggleIconButton extends EnderButton {
     private boolean previousValue;
 
     @Override
-    public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void renderButtonFace(GuiGraphicsExtractor graphics) {
         boolean value = getter.get();
         Identifier sprite = spriteFunction.apply(getter.get());
         if (sprite != null) {

@@ -179,7 +179,7 @@ public abstract class BaseEnumPickerWidget<T extends Enum<T>> extends EnderButto
     private T tooltipDisplayCache;
 
     @Override
-    public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+    public void renderButtonFace(GuiGraphicsExtractor graphics) {
         T value = getValue();
         graphics.blitSprite(GuiPipeline.TEXTURED, getValueIcon(value), getX(), getY(), getWidth(), getHeight());
 
@@ -301,7 +301,7 @@ public abstract class BaseEnumPickerWidget<T extends Enum<T>> extends EnderButto
         }
 
         @Override
-        public void renderButtonFace(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTicks) {
+        public void renderButtonFace(GuiGraphicsExtractor graphics) {
             graphics.blitSprite(GuiPipeline.TEXTURED, getValueIcon(value), getX(), getY(), iconWidth, iconHeight);
         }
     }
