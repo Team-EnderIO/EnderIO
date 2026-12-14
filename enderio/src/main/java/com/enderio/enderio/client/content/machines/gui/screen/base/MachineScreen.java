@@ -50,7 +50,7 @@ public abstract class MachineScreen<T extends MachineMenu<?>> extends EnderConta
                     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
                         super.extractWidgetRenderState(graphics);
                         if (slot.hasItem()) {
-                            graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, SLOT_COLOR);
+                            graphics.fill(leftPos + slot.x, topPos +slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, SLOT_COLOR);
                         }
                     }
                 });
