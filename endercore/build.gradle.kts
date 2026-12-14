@@ -1,8 +1,3 @@
-val minecraftVersion: String by project
-val minecraftVersionRange: String by project
-val neoForgeVersionRange: String by project
-val loaderVersionRange: String by project
-
 plugins {
     id("mod-common-conventions")
 }
