@@ -64,20 +64,27 @@ import com.enderio.enderio.init.EIOParticles;
 import com.enderio.enderio.init.EIOPipelineModifiers;
 import com.enderio.enderio.init.EIOSpecialModelRenderers;
 import com.enderio.enderio.init.EIOTravelTargets;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSources;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.ScreenEffectRenderer;
 import net.minecraft.client.renderer.block.BuiltInBlockModels;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
 import net.minecraft.client.renderer.block.dispatch.SingleVariant;
 import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.BlockStateModelWrapper;
+import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.resources.model.SimpleModelWrapper;
 import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -97,6 +104,7 @@ import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import net.neoforged.neoforge.client.event.RegisterItemDecorationsEvent;
 import net.neoforged.neoforge.client.event.RegisterPictureInPictureRenderersEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.client.model.standalone.SimpleUnbakedStandaloneModel;
@@ -345,6 +353,16 @@ public class EnderIOClient {
             event.registerBlock(PaintExtension.INSTANCE, entry.first());
         }
         event.registerBlock(PaintExtension.INSTANCE, EIOBlocks.PAINTED_TRAVEL_ANCHOR);
+
+        for (var fluid : EIOFluids.FLUIDS.fluidsRegister().getEntries()) {
+            event.registerFluid(new IClientFluidExtensions() {
+                @Override
+                public Identifier getRenderOverlayTexture(Minecraft mc) {
+                    return EnderIO.id("textures/misc/" + fluid.getId().getPath() + ".png");
+                }
+
+            }, fluid);
+        }
     }
 
     @SubscribeEvent
