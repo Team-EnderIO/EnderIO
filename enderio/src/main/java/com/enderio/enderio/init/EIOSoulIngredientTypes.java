@@ -13,7 +13,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class EIOSoulIngredientTypes {
-    private static final DeferredRegister<SoulIngredientType<?>> SOUL_INGREDIENT_TYPES = DeferredRegister.create(EnderIORegistries.SOUL_INGREDIENT_TYPES, EnderIO.MOD_ID);
+    private static final DeferredRegister<SoulIngredientType<?>> SOUL_INGREDIENT_TYPES = DeferredRegister.create(EnderIORegistries.Keys.SOUL_INGREDIENT_TYPES, EnderIO.MOD_ID);
 
     public static void register(IEventBus bus) {
         SOUL_INGREDIENT_TYPES.register("simple", () -> SimpleSoulIngredient.TYPE);

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 @SuppressWarnings("unused")
 public class EIOLootModifiers {
     private static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> SERIALIZERS = DeferredRegister
-            .create(NeoForgeRegistries.GLOBAL_LOOT_MODIFIER_SERIALIZERS, EnderIO.MOD_ID);
+            .create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, EnderIO.MOD_ID);
 
     private static final DeferredRegister<MapCodec<? extends LootItemCondition>> CONDITIONS = DeferredRegister
             .create(Registries.LOOT_CONDITION_TYPE, EnderIO.MOD_ID);

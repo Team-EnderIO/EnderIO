@@ -14,7 +14,7 @@ import java.util.function.Supplier;
 
 public class EIOAttachments {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister
-            .create(NeoForgeRegistries.ATTACHMENT_TYPES, EnderIO.MOD_ID);
+            .create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, EnderIO.MOD_ID);
 
     public static final Supplier<AttachmentType<AversionObeliskManager>> AVERSION_OBELISK_MANAGER = ATTACHMENT_TYPES
             .register("aversion_obelisk_manager", () -> AttachmentType.builder(AversionObeliskManager::new).build());

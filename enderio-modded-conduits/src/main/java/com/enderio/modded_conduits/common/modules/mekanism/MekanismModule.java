@@ -75,10 +75,10 @@ public class MekanismModule implements ConduitCommonModule {
     private static final MenuDeferredRegister MENUS = MenuDeferredRegister.create(ModdedConduits.MOD_ID);
 
     private static final DeferredRegister<ConduitType<?, ?>> CONDUIT_TYPES = DeferredRegister
-            .create(EnderIORegistries.CONDUIT_TYPE, ModdedConduits.MOD_ID);
+            .create(EnderIORegistries.Keys.CONDUIT_TYPE, ModdedConduits.MOD_ID);
 
     public static final DeferredRegister<ConnectionConfigType<?>> CONDUIT_CONNECTION_CONFIG_TYPES = DeferredRegister
-            .create(EnderIORegistries.CONDUIT_CONNECTION_CONFIG_TYPE, ModdedConduits.MOD_ID);
+            .create(EnderIORegistries.Keys.CONDUIT_CONNECTION_CONFIG_TYPE, ModdedConduits.MOD_ID);
 
     static {
         CONDUIT_CONNECTION_CONFIG_TYPES.register("chemical", () -> ChemicalConduitConnectionConfig.TYPE);

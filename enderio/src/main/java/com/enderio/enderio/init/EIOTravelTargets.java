@@ -14,10 +14,10 @@ import java.util.function.Supplier;
 
 public class EIOTravelTargets {
     public static final DeferredRegister<TravelTargetType<?>> TRAVEL_TARGET_TYPES = DeferredRegister
-            .create(EnderIORegistries.TRAVEL_TARGET_TYPES, EnderIO.MOD_ID);
+            .create(EnderIORegistries.Keys.TRAVEL_TARGET_TYPES, EnderIO.MOD_ID);
 
     public static final DeferredRegister<TravelTargetSerializer<?>> TRAVEL_TARGET_SERIALIZERS = DeferredRegister
-            .create(EnderIORegistries.TRAVEL_TARGET_SERIALIZERS, EnderIO.MOD_ID);
+            .create(EnderIORegistries.Keys.TRAVEL_TARGET_SERIALIZERS, EnderIO.MOD_ID);
 
     public static final Supplier<TravelTargetType<AnchorTravelTarget>> TRAVEL_ANCHOR_TYPE = registerType(
             "travel_anchor");

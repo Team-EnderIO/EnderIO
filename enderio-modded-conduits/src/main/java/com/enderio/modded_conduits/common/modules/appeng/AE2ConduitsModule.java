@@ -43,13 +43,13 @@ public class AE2ConduitsModule implements ConduitCommonModule {
     private static final ModLoadedCondition CONDITION = new ModLoadedCondition("ae2");
 
     public static final DeferredRegister<ConduitType<?, ?>> CONDUIT_TYPES = DeferredRegister
-            .create(EnderIORegistries.CONDUIT_TYPE, ModdedConduits.MOD_ID);
+            .create(EnderIORegistries.Keys.CONDUIT_TYPE, ModdedConduits.MOD_ID);
 
     public static final DeferredRegister<ConnectionConfigType<?>> CONDUIT_CONNECTION_CONFIG_TYPES = DeferredRegister
-            .create(EnderIORegistries.CONDUIT_CONNECTION_CONFIG_TYPE, ModdedConduits.MOD_ID);
+            .create(EnderIORegistries.Keys.CONDUIT_CONNECTION_CONFIG_TYPE, ModdedConduits.MOD_ID);
 
     public static final DeferredRegister<NodeDataType<?>> CONDUIT_NODE_DATA_TYPES = DeferredRegister
-            .create(EnderIORegistries.CONDUIT_NODE_DATA_TYPE, ModdedConduits.MOD_ID);
+            .create(EnderIORegistries.Keys.CONDUIT_NODE_DATA_TYPE, ModdedConduits.MOD_ID);
 
     public static final DeferredHolder<ConduitType<?, ?>, ConduitType<MEConduit, MEConduitConnectionConfig>> AE2_CONDUIT = CONDUIT_TYPES.register(
             "me",
