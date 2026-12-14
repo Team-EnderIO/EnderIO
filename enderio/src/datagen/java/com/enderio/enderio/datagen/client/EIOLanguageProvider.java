@@ -805,5 +805,6 @@ public class EIOLanguageProvider extends LanguageProvider {
         }
 
         add(key.block().get(), name);
+        add(key.fluid().get(), name);
     }
 }
