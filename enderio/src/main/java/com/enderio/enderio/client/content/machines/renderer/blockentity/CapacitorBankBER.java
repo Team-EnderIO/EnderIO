@@ -4,12 +4,12 @@ import com.enderio.core.client.RenderUtil;
 import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.content.machines.capacitor_bank.CapacitorBankBlockEntity;
 import com.enderio.enderio.content.machines.capacitor_bank.CapacitorBankManager;
+import com.enderio.enderio.content.machines.capacitor_bank.CapacitorTier;
 import com.enderio.enderio.content.machines.capacitor_bank.DisplayMode;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -42,7 +42,7 @@ public class CapacitorBankBER implements BlockEntityRenderer<CapacitorBankBlockE
 
     private static final Direction[] HORIZONTAL_DIRECTIONS = new Direction[] {Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST};
 
-    public CapacitorBankBER(BlockEntityRendererProvider.Context context) {
+    public CapacitorBankBER(BlockEntityRendererProvider.Context context, CapacitorTier tier) {
 
     }
 

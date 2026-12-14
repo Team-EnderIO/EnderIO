@@ -1,8 +1,8 @@
 [versions]
 almostUnified = "1.21.1-1.0.0"
-jeiVersion = "31.17.0.108"
+jeiVersion = "32.3.0.7"
 ccTweaked = "1.120.3"
-jade = "26.3.5+neoforge"
+jade = "26.4.1+neoforge"
 athena = "4.8.0"
 ae2 = { strictly = "[26.3.1-alpha,)", prefer = "26.3.1-alpha" }
 mekanism = { strictly = "[26.3-10.8.0.homebaked,)", prefer = "26.3-10.8.0.homebaked" }
@@ -12,7 +12,7 @@ laserio = "5648871"
 ftbLibrary = { strictly = "[26.1.1.1-SNAPSHOT, 26.2)", prefer = "26.1.1.1-SNAPSHOT" }
 ftbUltimine = { strictly = "[26.1, 26.2)", prefer = "26.1.0.1-SNAPSHOT" }
 curios = "17.0.0-beta.3+26.3"
-sodium = "mc26.3-0.9.4-neoforge"
+sodium = "mc26.4-0.9.4-neoforge"
 iris = "1.12.3+26.3-neoforge"
 mockito = "5.23.0"
 
@@ -21,10 +21,10 @@ jspecify = { group = "org.jspecify", name = "jspecify", version = "1.0.0"}
 jetbrainsAnnotations = { group = "org.jetbrains", name = "annotations", version = "23.0.0"}
 
 #almostUnified = { group = "com.almostreliable.mods", name = "almostunified-neoforge", version.ref = "almostUnified" }
-jeiCommonApi = { group = "mezz.jei", name = "jei-26.3-common-api", version.ref = "jeiVersion" }
-jeiNeoforgeApi = { group = "mezz.jei", name = "jei-26.3-neoforge-api", version.ref = "jeiVersion" }
-jeiCommon = { group = "mezz.jei", name = "jei-26.3-common", version.ref = "jeiVersion" }
-jeiNeoforge = { group = "mezz.jei", name = "jei-26.3-neoforge", version.ref = "jeiVersion" }
+jeiCommonApi = { group = "mezz.jei", name = "jei-26.4-common-api", version.ref = "jeiVersion" }
+jeiNeoforgeApi = { group = "mezz.jei", name = "jei-26.4-neoforge-api", version.ref = "jeiVersion" }
+jeiCommon = { group = "mezz.jei", name = "jei-26.4-common", version.ref = "jeiVersion" }
+jeiNeoforge = { group = "mezz.jei", name = "jei-26.4-neoforge", version.ref = "jeiVersion" }
 ccTweakedCoreApi = { group = "cc.tweaked", name = "cc-tweaked-26.3-core-api", version.ref = "ccTweaked" }
 ccTweakedForgeApi = { group = "cc.tweaked", name = "cc-tweaked-26.3-forge-api", version.ref = "ccTweaked" }
 ccTweakedForge = { group = "cc.tweaked", name = "cc-tweaked-26.3-forge", version.ref = "ccTweaked" }

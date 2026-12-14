@@ -25,15 +25,15 @@ public class EIOBlockEntityRenderers {
     public static void register(IEventBus bus) {
         BLOCK_ENTITY_RENDERERS.register(bus);
     }
-// TODO 26.4 why is this a problem?
-//    public static final Map<CapacitorTier, DeferredHolder<?, ?>> CAPACITOR_BANKS = Util
-//        .make(() -> {
-//            Map<CapacitorTier, DeferredHolder<?, ?>> map = Maps.newHashMap();
-//            for (var tier : CapacitorTier.values()) {
-//                map.put(tier, BLOCK_ENTITY_RENDERERS.registerRenderer(EIOBlockEntities.CAPACITOR_BANKS.get(tier), CapacitorBankBER::new));
-//            }
-//            return ImmutableMap.copyOf(map);
-//        });
+
+    public static final Map<CapacitorTier, DeferredHolder<?, ?>> CAPACITOR_BANKS = Util
+        .make(() -> {
+            Map<CapacitorTier, DeferredHolder<?, ?>> map = Maps.newHashMap();
+            for (var tier : CapacitorTier.values()) {
+                map.put(tier, BLOCK_ENTITY_RENDERERS.registerRenderer(EIOBlockEntities.CAPACITOR_BANKS.get(tier), c -> new CapacitorBankBER(c, tier)));
+            }
+            return ImmutableMap.copyOf(map);
+        });
 
     public static final DeferredHolder<?, ?> NIARD = BLOCK_ENTITY_RENDERERS.registerRenderer(EIOBlockEntities.NIARD, NiardBER::new);
     public static final DeferredHolder<?, ?> XP_OBELISK = BLOCK_ENTITY_RENDERERS.registerRenderer(EIOBlockEntities.XP_OBELISK, _ -> new ObeliskBER(EIOItems.EXPERIENCE_ROD::get));

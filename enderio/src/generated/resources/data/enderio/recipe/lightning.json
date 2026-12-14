@@ -2,7 +2,7 @@
   "type": "enderio:weather_change",
   "fluid": {
     "amount": 1000,
-    "id": "enderio:fluid_cloud_seed_concentrated_still"
+    "id": "enderio:fluid_cloud_seed_concentrated"
   },
   "mode": "lightning"
 }

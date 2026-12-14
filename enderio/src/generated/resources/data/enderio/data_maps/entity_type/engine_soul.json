@@ -1,17 +1,17 @@
 {
   "values": {
     "#enderio:creepers": {
-      "fluid": "enderio:fluid_rocket_fuel_still",
+      "fluid": "enderio:fluid_rocket_fuel",
       "powerPerMb": 800,
       "tickPerMb": 12
     },
     "#enderio:endermen": {
-      "fluid": "enderio:fluid_dew_of_the_void_still",
+      "fluid": "enderio:fluid_dew_of_the_void",
       "powerPerMb": 1200,
       "tickPerMb": 12
     },
     "#enderio:zombies": {
-      "fluid": "enderio:fluid_nutrient_distillation_still",
+      "fluid": "enderio:fluid_nutrient_distillation",
       "powerPerMb": 1000,
       "tickPerMb": 18
     },

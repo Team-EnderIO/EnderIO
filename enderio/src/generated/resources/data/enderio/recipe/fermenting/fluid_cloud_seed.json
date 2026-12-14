@@ -7,7 +7,7 @@
   },
   "output": {
     "amount": 1000,
-    "id": "enderio:fluid_cloud_seed_still"
+    "id": "enderio:fluid_cloud_seed"
   },
   "second_reagent": "enderio:cloud_cold",
   "ticks": 400

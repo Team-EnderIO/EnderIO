@@ -2,13 +2,14 @@ package com.enderio.enderio.init;
 
 import com.enderio.enderio.EnderIO;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class EIOSounds {
-    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(BuiltInRegistries.SOUND_EVENT, EnderIO.MOD_ID);
+    private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, EnderIO.MOD_ID);
 
     public static final DeferredHolder<SoundEvent, SoundEvent> STIRLING = SOUNDS.register("stirling",
         () -> SoundEvent.createVariableRangeEvent(EnderIO.id("block.stirling_generator.burn")));

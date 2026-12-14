@@ -2,7 +2,7 @@
   "type": "enderio:tank",
   "fluid": {
     "amount": 1000,
-    "ingredient": "enderio:fluid_nutrient_distillation_still"
+    "ingredient": "enderio:fluid_nutrient_distillation"
   },
   "input": "minecraft:stick",
   "mode": "fill",

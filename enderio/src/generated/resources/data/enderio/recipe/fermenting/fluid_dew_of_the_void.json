@@ -3,11 +3,11 @@
   "first_reagent": "c:dusts/grains_of_pizeallity",
   "input": {
     "amount": 4000,
-    "ingredient": "enderio:fluid_nutrient_distillation_still"
+    "ingredient": "enderio:fluid_nutrient_distillation"
   },
   "output": {
     "amount": 1000,
-    "id": "enderio:fluid_dew_of_the_void_still"
+    "id": "enderio:fluid_dew_of_the_void"
   },
   "second_reagent": "c:dusts/grains_of_the_end",
   "ticks": 400

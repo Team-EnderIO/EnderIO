@@ -3,11 +3,11 @@
   "first_reagent": "c:dusts/grains_of_pizeallity",
   "input": {
     "amount": 1000,
-    "ingredient": "enderio:fluid_dew_of_the_void_still"
+    "ingredient": "enderio:fluid_dew_of_the_void"
   },
   "output": {
     "amount": 1000,
-    "id": "enderio:fluid_vapor_of_levity_still"
+    "id": "enderio:fluid_vapor_of_levity"
   },
   "second_reagent": "c:dusts/grains_of_prescience",
   "ticks": 400

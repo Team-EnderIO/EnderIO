@@ -3,11 +3,11 @@
   "first_reagent": "enderio:amethyst",
   "input": {
     "amount": 500,
-    "ingredient": "enderio:fluid_liquid_sunshine_still"
+    "ingredient": "enderio:fluid_liquid_sunshine"
   },
   "output": {
     "amount": 1000,
-    "id": "enderio:fluid_liquid_darkness_still"
+    "id": "enderio:fluid_liquid_darkness"
   },
   "second_reagent": "c:dusts/obsidian",
   "ticks": 600
