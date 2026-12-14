@@ -297,11 +297,6 @@ public abstract class BaseEnumPickerWidget<T extends Enum<T>> extends EnderButto
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-
-        }
-
-        @Override
         public void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
         }
 
