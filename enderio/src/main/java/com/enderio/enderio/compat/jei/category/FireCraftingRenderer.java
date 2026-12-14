@@ -80,7 +80,7 @@ public class FireCraftingRenderer extends PictureInPictureRenderer<FireCraftingR
                 QuadInstance quadInstance = new QuadInstance();
                 FluidRenderer.Output output = (_, _, _, _, quad, tintColor, brightness, lightCoords) -> {
                     quadInstance.setColor(tintColor);
-                    quadInstance.setBrightness((short) brightness);
+                    quadInstance.setBrightness((short) 255);
                     quadInstance.setLightCoords(lightCoords);
                     consumer.putBakedQuad(pose, quad, quadInstance);
                 };
