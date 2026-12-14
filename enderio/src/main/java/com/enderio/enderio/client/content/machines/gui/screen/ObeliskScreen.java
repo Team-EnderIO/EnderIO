@@ -98,8 +98,8 @@ public abstract class ObeliskScreen<J extends ObeliskBlockEntity<J>, T extends O
                 protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
                     if (menu.getBlockEntity().requiresFilter() && slot.index == 1 && !slot.hasItem()) {
                         ItemStack stack = new ItemStack(EIOItems.BASIC_SOUL_FILTER.get());
-                        graphics.fakeItem(stack, slot.x, slot.y);
-                        graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, 0x80888888);
+                        graphics.fakeItem(stack, getLeftPos() + slot.x, getTopPos() + slot.y);
+                        graphics.fill(getLeftPos() + slot.x, getTopPos() + slot.y, getLeftPos() + slot.x + 16, getTopPos() + slot.y + 16, 0x80888888);
                     } else {
                         super.extractWidgetRenderState(graphics);
                     }
