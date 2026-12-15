@@ -87,14 +87,14 @@ dependencies {
         classifier("api")
     })
 
-    runtimeOnly(libs.ae2)
+    //runtimeOnly(libs.ae2)
 
     // Mekanism
     compileOnly(variantOf(libs.mekanism) {
         classifier("api")
     })
 
-    runtimeOnly(libs.mekanism)
+    //runtimeOnly(libs.mekanism)
 
     // Refined Storage
     compileOnly(libs.refinedStorage)
