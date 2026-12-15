@@ -1,10 +1,9 @@
 package com.enderio.enderio.init;
 
 import com.enderio.enderio.EnderIO;
-import com.enderio.enderio.client.content.conduits.model.bundle.port.ConduitBlockStateModel;
-import com.enderio.enderio.client.content.conduits.model.bundle.port.ConduitItemModel;
+import com.enderio.enderio.client.content.conduits.model.bundle.ConduitItemModel;
 import com.enderio.enderio.client.content.conduits.model.facades.port.FacadeItemModel;
-import com.enderio.enderio.client.content.paint.model.port.PaintedItemModel;
+import com.enderio.enderio.client.content.paint.model.PaintedItemModel;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.renderer.item.ItemModel;

@@ -1,10 +1,10 @@
 package com.enderio.enderio.datagen.client.models;
 
 import com.enderio.enderio.EnderIO;
-import com.enderio.enderio.client.content.conduits.model.bundle.port.ConduitBlockStateModel;
+import com.enderio.enderio.client.content.conduits.model.bundle.ConduitBlockStateModel;
 import com.enderio.enderio.client.content.glass.GlassItemColor;
 import com.enderio.enderio.client.content.machines.IOOverlayBlockStateModel;
-import com.enderio.enderio.client.content.paint.model.port.PaintedBlockStateModel;
+import com.enderio.enderio.client.content.paint.model.PaintedBlockStateModel;
 import com.enderio.enderio.content.glass.FusedQuartzBlock;
 import com.enderio.enderio.content.machines.solar_panel.SolarPanelBlock;
 import com.enderio.enderio.content.misc_blocks.skull.EnderSkullBlock;

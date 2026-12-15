@@ -1,11 +1,10 @@
-package com.enderio.enderio.client.content.conduits.model.bundle.port;
+package com.enderio.enderio.client.content.conduits.model.bundle;
 
 import com.enderio.core.common.util.Area;
 import com.enderio.core.data.model.ModelHelper;
 import com.enderio.enderio.api.conduits.Conduit;
 import com.enderio.enderio.api.conduits.model.ConduitModelModifier;
 import com.enderio.enderio.client.content.conduits.model.ConduitAdditionalModels;
-import com.enderio.enderio.client.content.conduits.model.bundle.ConduitBundleRenderState;
 import com.enderio.enderio.client.content.conduits.model.facades.ClientFacadeVisibility;
 import com.enderio.enderio.client.content.conduits.model.modifier.ConduitModelModifiers;
 import com.enderio.enderio.content.conduits.OffsetHelper;

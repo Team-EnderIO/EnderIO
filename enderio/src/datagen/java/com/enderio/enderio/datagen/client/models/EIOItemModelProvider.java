@@ -1,10 +1,10 @@
 package com.enderio.enderio.datagen.client.models;
 
 import com.enderio.enderio.EnderIO;
-import com.enderio.enderio.client.content.conduits.model.bundle.port.ConduitItemModel;
+import com.enderio.enderio.client.content.conduits.model.bundle.ConduitItemModel;
 import com.enderio.enderio.client.content.conduits.model.facades.port.FacadeItemModel;
 import com.enderio.enderio.client.content.fluid_tank.FluidTankItemRenderer;
-import com.enderio.enderio.client.content.paint.model.port.PaintedItemModel;
+import com.enderio.enderio.client.content.paint.model.PaintedItemModel;
 import com.enderio.enderio.client.foundation.model.item.HasFluidItemProperty;
 import com.enderio.enderio.client.foundation.model.item.IsSoulBoundItemProperty;
 import com.enderio.enderio.content.conduits.facades.ConduitFacadeItem;
@@ -13,7 +13,6 @@ import com.enderio.enderio.content.fun.EnderiosItem;
 import com.enderio.enderio.content.paint.block.PaintedFenceBlock;
 import com.enderio.enderio.content.paint.block.PaintedStairBlock;
 import com.enderio.enderio.content.paint.block.PaintedWallBlock;
-import com.enderio.enderio.content.tools.vials.VoidVialItem;
 import com.enderio.enderio.init.EIOBlocks;
 import com.enderio.enderio.init.EIOFluids;
 import com.enderio.enderio.init.EIOItems;
@@ -34,14 +33,12 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WallSide;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.model.item.DynamicFluidContainerModel;
 import net.neoforged.neoforge.common.NeoForgeMod;
 
-import java.util.Locale;
 import java.util.Optional;
 import java.util.stream.Stream;
 

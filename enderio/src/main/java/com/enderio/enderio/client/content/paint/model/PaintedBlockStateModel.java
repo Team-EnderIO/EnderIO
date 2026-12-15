@@ -1,4 +1,4 @@
-package com.enderio.enderio.client.content.paint.model.port;
+package com.enderio.enderio.client.content.paint.model;
 
 import com.enderio.core.data.model.ModelHelper;
 import com.enderio.enderio.content.paint.block.entity.SinglePaintedBlockEntity;

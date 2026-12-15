@@ -1,4 +1,4 @@
-package com.enderio.enderio.client.content.conduits.model.bundle.port;
+package com.enderio.enderio.client.content.conduits.model.bundle;
 
 import net.minecraft.client.renderer.block.dispatch.BlockStateModelPart;
 import net.minecraft.client.renderer.texture.SpriteLoader;
@@ -30,7 +30,7 @@ public class ConduitBaker implements ModelBaker {
 
     public ConduitBaker(ModelBaker baker, Material material) {
         this.baker = baker;
-        this.materials = materialBakers.computeIfAbsent(material, ignored -> new ConduitMaterialBaker(this.baker.materials(), material));
+        this.materials = materialBakers.computeIfAbsent(material, ignored -> new ConduitMaterialBaker(material));
     }
 
     @Override
@@ -89,33 +89,21 @@ public class ConduitBaker implements ModelBaker {
     }
 
     static class ConduitMaterialBaker extends MaterialBaker {
-        ConduitMaterialBaker(MaterialBaker materialBaker, Material sprite) {
+        ConduitMaterialBaker(Material sprite) {
             super(Objects.requireNonNull(blockAtlas, "Not ready to bake materials"),
                 Objects.requireNonNull(itemAtlas, "Not ready to bake materials"));
-            this.materialBaker = materialBaker;
             this.sprite = sprite;
         }
 
-        private final MaterialBaker materialBaker;
         private final Material sprite;
-
-        @Override
-        public Material.Baked get(Material material, ModelDebugName modelDebugName) {
-            return materialBaker.get(material, modelDebugName);
-        }
-
-        @Override
-        public Material.Baked reportMissingReference(String name, ModelDebugName debugName) {
-            return materialBaker.reportMissingReference(name, debugName);
-        }
 
         @Override
         public Material.Baked resolveSlot(TextureSlots textureSlots, String name, ModelDebugName modelDebugName) {
             if (sprite != null) {
-                return materialBaker.get(sprite, modelDebugName);
+                return this.get(sprite, modelDebugName);
             }
 
-            return materialBaker.resolveSlot(textureSlots, name, modelDebugName);
+            return super.resolveSlot(textureSlots, name, modelDebugName);
         }
 
     }

@@ -1,9 +1,9 @@
 package com.enderio.enderio.init;
 
 import com.enderio.enderio.EnderIO;
-import com.enderio.enderio.client.content.conduits.model.bundle.port.ConduitBlockStateModel;
+import com.enderio.enderio.client.content.conduits.model.bundle.ConduitBlockStateModel;
 import com.enderio.enderio.client.content.machines.IOOverlayBlockStateModel;
-import com.enderio.enderio.client.content.paint.model.port.PaintedBlockStateModel;
+import com.enderio.enderio.client.content.paint.model.PaintedBlockStateModel;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Holder;
 import net.neoforged.bus.api.IEventBus;

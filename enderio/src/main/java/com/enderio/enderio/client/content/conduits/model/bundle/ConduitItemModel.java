@@ -1,4 +1,4 @@
-package com.enderio.enderio.client.content.conduits.model.bundle.port;
+package com.enderio.enderio.client.content.conduits.model.bundle;
 
 import com.enderio.enderio.api.EnderIODataComponents;
 import com.enderio.enderio.client.content.conduits.model.ConduitAdditionalModels;
