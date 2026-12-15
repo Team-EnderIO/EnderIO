@@ -65,7 +65,7 @@ public class EIOLanguageProvider extends LanguageProvider {
         addAdvancementsLang();
         addCommonLang();
         addKeybindsLang();
-        //addJadeLang(); TODO 26.4 readd when jade is not crashing
+        addJadeLang();
     }
 
     private void addTags() {

@@ -2,7 +2,7 @@
 almostUnified = "1.21.1-1.0.0"
 jeiVersion = "32.4.0.8"
 ccTweaked = "1.120.3"
-jade = "26.4.1+neoforge"
+jade = "26.4.2+neoforge"
 athena = "4.9.0"
 ae2 = { strictly = "[26.3.1-alpha,)", prefer = "26.3.1-alpha" }
 mekanism = { strictly = "[26.3-10.8.0.homebaked,)", prefer = "26.3-10.8.0.homebaked" }
