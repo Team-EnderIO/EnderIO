@@ -99,49 +99,4 @@ public class FireWaterFluid extends BaseFlowingFluid {
             return state.ignitedByLava(level, pos, face);
         }
     }
-
-    @Override
-    public int getAmount(FluidState fluidState) {
-        if (this.isSource(fluidState)) {
-            return 8;
-        }
-        return fluidState.getValue(LEVEL);
-    }
-
-    //TODO 26.4
-//    public static class Flowing extends FireWaterFluid {
-//        public Flowing(Properties properties) {
-//            super(properties);
-//            this.registerDefaultState(this.getStateDefinition().any().setValue(LEVEL, 7));
-//        }
-//
-//        protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-//            super.createFluidStateDefinition(builder);
-//            builder.add(LEVEL);
-//        }
-//
-//        public int getAmount(FluidState state) {
-//            return state.getValue(LEVEL);
-//        }
-//
-//        public boolean isSource(FluidState state) {
-//            return false;
-//        }
-//    }
-//
-//    public static class Source extends FireWaterFluid {
-//        public Source(Properties properties) {
-//            super(properties);
-//        }
-//
-//        @Override
-//        public boolean isSource(FluidState fluidState) {
-//            return true;
-//        }
-//
-//        @Override
-//        public int getAmount(FluidState fluidState) {
-//            return 8;
-//        }
-//    }
 }
