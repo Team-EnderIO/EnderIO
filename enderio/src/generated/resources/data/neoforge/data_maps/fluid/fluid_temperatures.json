@@ -1,0 +1,16 @@
+{
+  "values": {
+    "enderio:fire_water": {
+      "temperature": 2000
+    },
+    "enderio:liquid_darkness": {
+      "temperature": 100
+    },
+    "enderio:liquid_sunshine": {
+      "temperature": 300
+    },
+    "enderio:vapor_of_levity": {
+      "temperature": 5
+    }
+  }
+}

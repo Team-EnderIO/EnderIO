@@ -38,6 +38,7 @@ import net.minecraft.world.level.block.state.properties.WallSide;
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.neoforge.client.model.item.DynamicFluidContainerModel;
 import net.neoforged.neoforge.common.NeoForgeMod;
+import net.neoforged.neoforge.common.Tags;
 
 import java.util.Optional;
 import java.util.stream.Stream;
@@ -205,7 +206,8 @@ public class EIOItemModelProvider extends ModelProvider {
         for (var item : EIOFluids.FLUIDS.itemsRegister().getEntries()) {
             // They should all be bucket items.
             if (item.get() instanceof BucketItem bucketItem) {
-                bucketItem(itemModels, bucketItem, bucketItem.getContent(), false, bucketItem.getContent().getLightEmission() > 0); //TODO 26.4 add gas back
+                Fluid fluid = bucketItem.getContent();
+                bucketItem(itemModels, bucketItem, fluid, fluid.defaultFluidState().is(EIOFluids.VAPOR_OF_LEVITY.fluid()), fluid.getLightEmission() > 0);
             }
         }
 

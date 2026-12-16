@@ -8,6 +8,7 @@ import com.enderio.enderio.datagen.client.models.EIOModelProvider;
 import com.enderio.enderio.datagen.client.models.block.AthenaProvider;
 import com.enderio.enderio.datagen.common.advancement.EIOAdvancementGenerator;
 import com.enderio.enderio.datagen.common.advancement.MachinesAdvancementGenerator;
+import com.enderio.enderio.datagen.common.data_maps.FluidTemperatureProvider;
 import com.enderio.enderio.datagen.common.data_maps.SoulDataMapProvider;
 import com.enderio.enderio.datagen.common.data_maps.GrindingBallDataMapProvider;
 import com.enderio.enderio.datagen.common.data_maps.RangeExtenderDataMapProvider;
@@ -81,6 +82,7 @@ public class EnderIODataGen {
         event.addProvider(ReagentDataMapProvider::new);
         event.addProvider(RangeExtenderDataMapProvider::new);
         event.addProvider(SoulDataMapProvider::new);
+        event.addProvider(FluidTemperatureProvider::new);
 
         event.addProvider(EIOLootModifiersProvider::new);
 
