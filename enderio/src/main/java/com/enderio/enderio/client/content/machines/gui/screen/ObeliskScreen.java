@@ -90,23 +90,18 @@ public abstract class ObeliskScreen<J extends ObeliskBlockEntity<J>, T extends O
     }
 
     @Override
-    protected void updateSlotWidgets() {
-        List<SlotWidget> widgets = new ArrayList<>();
-        for (Slot slot : this.menu.slots) {
-            widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
-                @Override
-                protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-                    if (menu.getBlockEntity().requiresFilter() && slot.index == 1 && !slot.hasItem()) {
-                        ItemStack stack = new ItemStack(EIOItems.BASIC_SOUL_FILTER.get());
-                        graphics.fakeItem(stack, getLeftPos() + slot.x, getTopPos() + slot.y);
-                        graphics.fill(getLeftPos() + slot.x, getTopPos() + slot.y, getLeftPos() + slot.x + 16, getTopPos() + slot.y + 16, 0x80888888);
-                    } else {
-                        super.extractWidgetRenderState(graphics);
-                    }
+    public SlotWidget addSlot(Slot slot) {
+        return new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+            @Override
+            protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                if (menu.getBlockEntity().requiresFilter() && slot.index == 1 && !slot.hasItem()) {
+                    ItemStack stack = new ItemStack(EIOItems.BASIC_SOUL_FILTER.get());
+                    graphics.fakeItem(stack, getLeftPos() + slot.x, getTopPos() + slot.y);
+                    graphics.fill(getLeftPos() + slot.x, getTopPos() + slot.y, getLeftPos() + slot.x + 16, getTopPos() + slot.y + 16, 0x80888888);
+                } else {
+                    super.extractWidgetRenderState(graphics);
                 }
-            });
-        }
-
-        setSlotWidgets(widgets);
+            }
+        };
     }
 }

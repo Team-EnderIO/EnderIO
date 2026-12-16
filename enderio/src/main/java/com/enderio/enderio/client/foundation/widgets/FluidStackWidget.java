@@ -45,18 +45,18 @@ public class FluidStackWidget extends EIOWidget {
             float capacity = fluidTank.capacity();
             // Avoid growing beyond 100%, see GH-1106.
             float filledVolume = Math.min(1.0f, stored / capacity);
-            int renderableHeight = (int) (filledVolume * height);
+            int renderableHeight = (int) (filledVolume * getHeight());
 
             int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
             int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
 
             graphics.pose().pushMatrix();
-            graphics.pose().translate(0, height - 16);
+            graphics.pose().translate(0, getHeight() - 16);
             for (int i = 0; i < Math.ceil(renderableHeight / 16f); i++) {
                 int drawingHeight = Math.min(16, renderableHeight - 16 * i);
                 int notDrawingHeight = 16 - drawingHeight;
-                graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y + notDrawingHeight, sprite.getU0() * atlasWidth,
-                    sprite.getV0() * atlasHeight + notDrawingHeight, width, drawingHeight, atlasWidth, atlasHeight, color);
+                graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, getX(), getY() + notDrawingHeight, sprite.getU0() * atlasWidth,
+                    sprite.getV0() * atlasHeight + notDrawingHeight, getWidth(), drawingHeight, atlasWidth, atlasHeight, color);
                 graphics.pose().translate(0, -16);
             }
 

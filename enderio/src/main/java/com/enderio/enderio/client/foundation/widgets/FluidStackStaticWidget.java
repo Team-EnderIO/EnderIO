@@ -42,8 +42,8 @@ public class FluidStackStaticWidget extends EIOWidget {
 
             int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
             int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-            graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, width,
-                height, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+            graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, getX(), getY(), sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, getWidth(),
+                getHeight(), sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
 
             renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
         }

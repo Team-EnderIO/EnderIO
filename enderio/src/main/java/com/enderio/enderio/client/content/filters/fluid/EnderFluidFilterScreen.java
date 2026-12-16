@@ -100,46 +100,40 @@ public class EnderFluidFilterScreen extends EnderContainerScreen<EnderFluidFilte
     }
 
     @Override
-    protected void updateSlotWidgets() {
-        List<SlotWidget> widgets = new ArrayList<>();
-        for (Slot slot : this.menu.slots) {
-            if (slot instanceof FluidFilterSlot fluidFilterSlot) {
-                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
-                    @Override
-                    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-                        var fluidStack = fluidFilterSlot.getResource();
-                        if (fluidStack.isEmpty()) {
-                            return;
-                        }
-
-                        FluidModel fluidModel = minecraft.getModelManager().getFluidStateModelSet().get(fluidStack.getFluid().defaultFluidState());
-                        TextureAtlasSprite sprite = fluidModel.stillMaterial().sprite();
-
-                        int color = 0xFFFFFFFF;
-                        if (fluidModel.fluidTintSource() != null) {
-                            color = fluidModel.fluidTintSource().colorAsStack(fluidStack);
-                        }
-
-                        int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
-                        int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-                        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, getLeftPos() + slot.x, getTopPos() + slot.y, sprite.getU0() * atlasWidth,
-                            sprite.getV0() * atlasHeight, 16, 16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+    public SlotWidget addSlot(Slot slot) {
+        if (slot instanceof FluidFilterSlot fluidFilterSlot) {
+            return new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                @Override
+                protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                    var fluidStack = fluidFilterSlot.getResource();
+                    if (fluidStack.isEmpty()) {
+                        return;
                     }
-                });
-            } else {
-                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
-            }
-        }
 
-        setSlotWidgets(widgets);
+                    FluidModel fluidModel = minecraft.getModelManager().getFluidStateModelSet().get(fluidStack.getFluid().defaultFluidState());
+                    TextureAtlasSprite sprite = fluidModel.stillMaterial().sprite();
+
+                    int color = 0xFFFFFFFF;
+                    if (fluidModel.fluidTintSource() != null) {
+                        color = fluidModel.fluidTintSource().colorAsStack(fluidStack);
+                    }
+
+                    int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
+                    int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
+                    graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, getLeftPos() + slot.x, getTopPos() + slot.y, sprite.getU0() * atlasWidth,
+                        sprite.getV0() * atlasHeight, 16, 16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+                }
+            };
+        }
+        return super.addSlot(slot);
     }
 
     @Override
-    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
+    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics) {
         if (this.menu.getCarried().isEmpty() && this.getRawHoveredSlot() instanceof FluidFilterSlot fluidFilterSlot) {
             FluidStack value = fluidFilterSlot.getResource();
             if (!value.isEmpty()) {
-                graphics.setTooltipForNextFrame(this.font, value.getHoverName(), x, y);
+                graphics.setTooltipForNextFrame(this.font, value.getHoverName(), graphics.mouseX(), graphics.mouseY());
                 return true;
             }
         }

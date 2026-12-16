@@ -105,11 +105,11 @@ public class EnderChemicalFilterScreen extends EnderContainerScreen<EnderChemica
 //    }
 
     @Override
-    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
+    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics) {
         if (this.menu.getCarried().isEmpty() && this.getRawHoveredSlot() instanceof ChemicalFilterSlot chemicalFilterSlot) {
             ChemicalStack value = chemicalFilterSlot.getResource();
             if (!value.isEmpty()) {
-                graphics.setTooltipForNextFrame(this.font, Component.translatable(value.getTranslationKey()), x, y);
+                graphics.setTooltipForNextFrame(this.font, Component.translatable(value.getTranslationKey()), graphics.mouseX(), graphics.mouseY());
                 return true;
             }
         }

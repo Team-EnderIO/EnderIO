@@ -33,22 +33,22 @@ public class ExperienceCraftingWidget extends EIOWidget {
         int k = 1;
         if (maxXP.get() > 0) {
             k = (int) (((fluidStorageSupplier.get().contents().getAmount()
-                    / ((float) ExperienceUtil.getFluidFromLevel(maxXP.get()))) * this.width) - 1);
+                    / ((float) ExperienceUtil.getFluidFromLevel(maxXP.get()))) * this.getWidth()) - 1);
             if (k > this.width - 1) {
                 k = this.width - 1;
             }
         }
 
-        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, this.x, this.y, this.width, this.height);
-        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, this.x, this.y, k, 5);
+        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_BACKGROUND_SPRITE, this.getX(), this.getY(), this.getWidth(), this.getHeight());
+        graphics.blitSprite(GuiPipeline.TEXTURED, EXPERIENCE_BAR_PROGRESS_SPRITE, 182, 5, 0, 0, this.getX(), this.getY(), k, 5);
 
         var font = Minecraft.getInstance().font;
         String s = "" + maxXP.get();
-        graphics.text(font, s, (int) (this.x + this.width / 2f + 1), this.y - this.height - 3, CommonColors.BLACK, false);
-        graphics.text(font, s, (int) (this.x + this.width / 2f - 1), (int) this.y - this.height - 3, CommonColors.BLACK, false);
-        graphics.text(font, s, (int) (this.x + this.width / 2f), (this.y - this.height - 3 + 1), CommonColors.BLACK, false);
-        graphics.text(font, s, (int) (this.x + this.width / 2f), (this.y - this.height - 3 - 1), CommonColors.BLACK, false);
-        graphics.text(font, s, (int) (this.x + this.width / 2f),  this.y - this.height - 3, 0xFF80FF20, false);
+        graphics.text(font, s, (int) (this.getX() + this.getWidth() / 2f + 1), this.getY() - this.getHeight() - 3, CommonColors.BLACK, false);
+        graphics.text(font, s, (int) (this.getX() + this.getWidth() / 2f - 1), this.getY() - this.getHeight() - 3, CommonColors.BLACK, false);
+        graphics.text(font, s, (int) (this.getX() + this.getWidth() / 2f), this.getY() - this.getHeight() - 3 + 1, CommonColors.BLACK, false);
+        graphics.text(font, s, (int) (this.getX() + this.getWidth() / 2f), this.getY() - this.getHeight() - 3 - 1, CommonColors.BLACK, false);
+        graphics.text(font, s, (int) (this.getX() + this.getWidth() / 2f),  this.getY() - this.getHeight() - 3, 0xFF80FF20, false);
 
         if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();

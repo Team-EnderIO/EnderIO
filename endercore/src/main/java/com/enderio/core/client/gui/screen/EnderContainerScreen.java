@@ -11,6 +11,7 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.CharacterEvent;
@@ -19,9 +20,12 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.Slot;
 import org.jspecify.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -52,8 +56,50 @@ public abstract class EnderContainerScreen<T extends AbstractContainerMenu> exte
     }
 
     @Override
+    protected void updateSlotWidgets() {
+        List<SlotWidget> widgets = new ArrayList<>();
+
+        for(Slot slot : this.menu.slots) {
+            widgets.add(addSlot(slot));
+        }
+
+        this.setSlotWidgets(widgets);
+    }
+
+    public SlotWidget addSlot(Slot slot) {
+        return new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+            @Override
+            protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                super.extractWidgetRenderState(graphics);
+                if (slot instanceof SlotWithOverlay slotWithOverlay) {
+                    if (slotWithOverlay.getForegroundSprite() != null) {
+                        graphics.blitSprite(GuiPipeline.TEXTURED, slotWithOverlay.getForegroundSprite(), getLeftPos() + slot.x, getTopPos() + slot.y, 16, 16);
+                    }
+                }
+            }
+        };
+    }
+
+    @Override
     public void extractContents(GuiGraphicsExtractor graphics) {
-        super.extractContents(graphics);
+        boolean hasOverlays = false;
+
+        for (var layer : overlayWidgets.keySet()) {
+            for (var overlay : overlayWidgets.get(layer)) {
+                if (!(overlay instanceof AbstractWidget widget) || widget.isActive()) {
+                    if (overlay.isMouseOver(graphics.mouseX(), graphics.mouseY())) {
+                        hasOverlays = true;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (hasOverlays) {
+            graphics.extractWithoutMouse(() -> super.extractContents(graphics));
+        } else {
+            super.extractContents(graphics);
+        }
 
         for (var layer : overlayRenderables.keySet()) {
             for (var overlay : overlayRenderables.get(layer)) {
@@ -61,6 +107,11 @@ public abstract class EnderContainerScreen<T extends AbstractContainerMenu> exte
                     overlay.extractRenderState(graphics);
                 }
             }
+        }
+
+
+        if (!renderCustomTooltip(graphics)) {
+
         }
     }
 
@@ -71,41 +122,11 @@ public abstract class EnderContainerScreen<T extends AbstractContainerMenu> exte
         }
     }
 
-    //@Override TODO 26.4
-//    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-//        // Do not render tooltips if the mouse is over an overlay.
-//        for (var layer : overlayWidgets.keySet()) {
-//            for (var overlay : overlayWidgets.get(layer)) {
-//                if (!(overlay instanceof AbstractWidget widget) || widget.isActive()) {
-//                    if (overlay.isMouseOver(mouseX, mouseY)) {
-//                        return;
-//                    }
-//                }
-//            }
-//        }
-//
-//        if (!renderCustomTooltip(graphics, mouseX, mouseY)) {
-//            super.extractTooltip(graphics, mouseX, mouseY);
-//        }
-//    }
-
     // Return true to cancel normal tooltips
     //TODO this is no longer the case
-    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
+    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics) {
         return false;
     }
-
-//    @Override TODO 26.4 move to slot class?
-//    protected void renderSlotContents(GuiGraphicsExtractor graphics, ItemStack itemstack, Slot slot,
-//            @Nullable String countString) {
-//        super.renderSlotContents(graphics, itemstack, slot, countString);
-//
-//        if (slot instanceof SlotWithOverlay slotWithOverlay) {
-//            if (slotWithOverlay.getForegroundSprite() != null) {
-//                graphics.blitSprite(GuiPipeline.TEXTURED, slotWithOverlay.getForegroundSprite(), slot.x, slot.y, 16, 16);
-//            }
-//        }
-//    }
 
     public <U extends StateRestoringWidget> U addRestorableState(String key, U widget) {
         stateRestoringWidgets.put(key, widget);
