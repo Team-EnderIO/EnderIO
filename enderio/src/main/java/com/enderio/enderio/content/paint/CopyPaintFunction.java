@@ -56,7 +56,7 @@ public class CopyPaintFunction extends LootItemConditionalFunction {
 
     @Override
     protected void validateCustom(ValidationContext validationContext) {
-        //TODO 26.4
+
     }
 
     public static Builder<?> copyPrimary() {
