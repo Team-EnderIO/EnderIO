@@ -49,15 +49,15 @@ public class EnergyWidget extends EIOWidget {
 
         graphics.pose().popMatrix();
 
-        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
+        renderToolTip(graphics);
     }
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
     }
 
-    public void renderToolTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (isHovered(mouseX, mouseY)) {
+    public void renderToolTip(GuiGraphicsExtractor graphics) {
+        if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();
 
             EnergyStorageInfo storage = storageSupplier.get();
@@ -65,7 +65,7 @@ public class EnergyWidget extends EIOWidget {
             NumberFormat fmt = NumberFormat.getInstance(Locale.ENGLISH);
             graphics.setTooltipForNextFrame(minecraft.font,
                 TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT, fmt.format(storage.energy()) + "/" + fmt.format(
-               storage.capacity())), mouseX, mouseY);
+               storage.capacity())), graphics.mouseX(), graphics.mouseY());
         }
     }
 }

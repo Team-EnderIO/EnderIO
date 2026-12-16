@@ -30,14 +30,14 @@ public class CapacitorEnergyWidget extends EnergyWidget {
             renderCapacitor(graphics);
 
             if (isHovered() || isFocused()) {
-                renderCapacitorTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+                renderCapacitorTooltip(graphics);
             }
             return;
         }
         super.extractWidgetRenderState(graphics);
     }
 
-    public void renderCapacitorTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    public void renderCapacitorTooltip(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         List<Component> list = new ArrayList<>();
         list.add(MachinesLang.NOCAP_TITLE.withStyle(ChatFormatting.DARK_AQUA));
@@ -49,7 +49,7 @@ public class CapacitorEnergyWidget extends EnergyWidget {
         Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();
         pose.translate(0,0);
-        graphics.setComponentTooltipForNextFrame(minecraft.font, list, mouseX, mouseY);
+        graphics.setComponentTooltipForNextFrame(minecraft.font, list, graphics.mouseX(), graphics.mouseY());
         pose.popMatrix();
     }
 

@@ -63,7 +63,7 @@ public class FluidStackWidget extends EIOWidget {
             graphics.pose().popMatrix();
         }
 
-        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
+        renderToolTip(graphics);
     }
 
     @Override
@@ -71,17 +71,17 @@ public class FluidStackWidget extends EIOWidget {
 
     }
 
-    public void renderToolTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (isHovered(mouseX, mouseY)) {
+    public void renderToolTip(GuiGraphicsExtractor graphics) {
+        if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();
 
             var storage = fluidStorageSupplier.get();
 
             if (storage.contents().isEmpty()) {
-                graphics.setComponentTooltipForNextFrame(minecraft.font, List.of(MachinesLang.GUI_NO_FLUID), mouseX, mouseY);
+                graphics.setComponentTooltipForNextFrame(minecraft.font, List.of(MachinesLang.GUI_NO_FLUID), graphics.mouseX(), graphics.mouseY());
             } else {
                 graphics.setTooltipForNextFrame(minecraft.font, Arrays.asList(storage.contents().getHoverName().getVisualOrderText(),
-                    Component.literal(storage.contents().getAmount() + "mB").getVisualOrderText()), mouseX, mouseY);
+                    Component.literal(storage.contents().getAmount() + "mB").getVisualOrderText()), graphics.mouseX(), graphics.mouseY());
             }
 
         }
