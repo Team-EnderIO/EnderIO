@@ -103,34 +103,28 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
     }
 
     @Override
-    protected void updateSlotWidgets() {
-        List<SlotWidget> widgets = new ArrayList<>();
-        for (Slot slot : this.menu.slots) {
-            if (slot instanceof SoulFilterSlot soulFilterSlot) {
-                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
-                    @Override
-                    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-                        var soul = soulFilterSlot.getResource();
-                        if (!soul.hasEntity()) {
-                            return;
-                        }
-
-                        ItemStack renderStack = getRenderStack(soul);
-                        this.overrideItemToRender(renderStack, null);
-                        super.extractWidgetRenderState(graphics);
-
+    public SlotWidget addSlot(Slot slot) {
+        if (slot instanceof SoulFilterSlot soulFilterSlot) {
+            return new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                @Override
+                protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                    var soul = soulFilterSlot.getResource();
+                    if (!soul.hasEntity()) {
+                        return;
                     }
-                });
-            } else {
-                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
-            }
-        }
 
-        setSlotWidgets(widgets);
+                    ItemStack renderStack = getRenderStack(soul);
+                    this.overrideItemToRender(renderStack, null);
+                    super.extractWidgetRenderState(graphics);
+
+                }
+            };
+        }
+        return super.addSlot(slot);
     }
 
     @Override
-    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
+    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics) {
         if (this.menu.getCarried().isEmpty() && this.getRawHoveredSlot() instanceof SoulFilterSlot soulFilterSlot) {
             var soul = soulFilterSlot.getResource();
             if (!soul.hasEntity()) {
@@ -139,11 +133,11 @@ public class EnderSoulFilterScreen extends EnderContainerScreen<EnderSoulFilterM
 
             ItemStack renderStack = getRenderStack(soul);
             // TODO: Maybe add extra tooltip to show there is entity NBT?
-            graphics.setTooltipForNextFrame(font, getTooltipFromItem(Minecraft.getInstance(), renderStack), renderStack.getTooltipImage(), renderStack, x, y);
+            graphics.setTooltipForNextFrame(font, getTooltipFromItem(Minecraft.getInstance(), renderStack), renderStack.getTooltipImage(), renderStack, graphics.mouseX(), graphics.mouseY());
             return true;
         }
 
-        return super.renderCustomTooltip(graphics, x, y);
+        return super.renderCustomTooltip(graphics);
     }
 
     private ItemStack getRenderStack(Soul soul) {

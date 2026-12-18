@@ -42,10 +42,10 @@ public class FluidStackStaticWidget extends EIOWidget {
 
             int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
             int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-            graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, x, y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, width,
-                height, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+            graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, getX(), getY(), sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, getWidth(),
+                getHeight(), sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
 
-            renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
+            renderToolTip(graphics);
         }
 
     }
@@ -55,11 +55,11 @@ public class FluidStackStaticWidget extends EIOWidget {
 
     }
 
-    public void renderToolTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (isHovered(mouseX, mouseY)) {
+    public void renderToolTip(GuiGraphicsExtractor graphics) {
+        if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();
             graphics.setTooltipForNextFrame(minecraft.font, Arrays.asList(fluidStorageSupplier.get().contents().getHoverName().getVisualOrderText(),
-                Component.literal(fluidStorageSupplier.get().contents().getAmount() + "mB").getVisualOrderText()), mouseX, mouseY);
+                Component.literal(fluidStorageSupplier.get().contents().getAmount() + "mB").getVisualOrderText()), graphics.mouseX(), graphics.mouseY());
         }
     }
 }

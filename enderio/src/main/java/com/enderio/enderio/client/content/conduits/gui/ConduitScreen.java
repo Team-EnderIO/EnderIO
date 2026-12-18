@@ -113,20 +113,20 @@ public class ConduitScreen extends EnderContainerScreen<ConduitMenu> {
         }
     }
     @Override
-    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics) {
         if (this.getHoveredSlot() != null && !this.getHoveredSlot().slot().hasItem()) {
             if (this.getHoveredSlot().slot() instanceof ResourceHandlerSlot handlerSlot) {
                 if (handlerSlot.getResourceHandler() == this.menu.getConduitInventory()) {
                     Component tooltipText = this.menu.getConduit().value().getSlotTooltip(handlerSlot.index);
                     if (!tooltipText.getString().isEmpty()) {
-                        graphics.setTooltipForNextFrame(this.font, tooltipText, mouseX, mouseY);
+                        graphics.setTooltipForNextFrame(this.font, tooltipText, graphics.mouseX(), graphics.mouseY());
                         return true;
                     }
                 }
             }
         }
 
-        return super.renderCustomTooltip(graphics, mouseX, mouseY);
+        return super.renderCustomTooltip(graphics);
     }
 
     // Due to the generics, the menu data access and screen type need to be

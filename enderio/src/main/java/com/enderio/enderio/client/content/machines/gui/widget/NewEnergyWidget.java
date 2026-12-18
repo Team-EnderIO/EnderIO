@@ -37,20 +37,20 @@ public class NewEnergyWidget extends EIOWidget {
 
         // Avoid growing beyond 100%, see GH-1106.
         float filledVolume = Math.min(1.0f, (float)(storage.energy() / (double) storage.capacity()));
-        int renderableHeight = (int)(filledVolume * height);
-        int hiddenHeight = height - renderableHeight;
+        int renderableHeight = (int)(filledVolume * getHeight());
+        int hiddenHeight = getHeight() - renderableHeight;
 
-        graphics.blitSprite(GuiPipeline.TEXTURED, ENERGY_BAR_FILL_SPRITE, width, height, 0, hiddenHeight, x, y + hiddenHeight, width, renderableHeight);
+        graphics.blitSprite(GuiPipeline.TEXTURED, ENERGY_BAR_FILL_SPRITE, getWidth(), getHeight(), 0, hiddenHeight, getX(), getY() + hiddenHeight, getWidth(), renderableHeight);
 
-        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
+        renderToolTip(graphics);
     }
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
     }
 
-    public void renderToolTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (isHovered(mouseX, mouseY)) {
+    public void renderToolTip(GuiGraphicsExtractor graphics) {
+        if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();
 
             EnergyStorageInfo storage = storageSupplier.get();
@@ -58,7 +58,7 @@ public class NewEnergyWidget extends EIOWidget {
             NumberFormat fmt = NumberFormat.getInstance(Locale.ENGLISH);
             graphics.setTooltipForNextFrame(minecraft.font,
                 TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT, fmt.format(storage.energy()) + "/" + fmt.format(
-               storage.capacity())), mouseX, mouseY);
+               storage.capacity())), graphics.mouseX(), graphics.mouseY());
         }
     }
 }

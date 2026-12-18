@@ -41,24 +41,18 @@ public abstract class MachineScreen<T extends MachineMenu<?>> extends EnderConta
     }
 
     @Override
-    protected void updateSlotWidgets() {
-        List<SlotWidget> widgets = new ArrayList<>();
-        for (Slot slot : this.menu.slots) {
-            if (slot instanceof GhostMachineSlot || slot instanceof PreviewMachineSlot) {
-                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
-                    @Override
-                    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
-                        super.extractWidgetRenderState(graphics);
-                        if (slot.hasItem()) {
-                            graphics.fill(leftPos + slot.x, topPos +slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, SLOT_COLOR);
-                        }
+    public SlotWidget addSlot(Slot slot) {
+        if (slot instanceof GhostMachineSlot || slot instanceof PreviewMachineSlot) {
+            return new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+                @Override
+                protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                    super.extractWidgetRenderState(graphics);
+                    if (slot.hasItem()) {
+                        graphics.fill(leftPos + slot.x, topPos +slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, SLOT_COLOR);
                     }
-                });
-            } else {
-                widgets.add(new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)));
-            }
+                }
+            };
         }
-
-        setSlotWidgets(widgets);
+        return super.addSlot(slot);
     }
 }

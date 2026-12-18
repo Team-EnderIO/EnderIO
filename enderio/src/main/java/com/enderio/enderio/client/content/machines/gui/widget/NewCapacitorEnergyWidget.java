@@ -28,10 +28,10 @@ public class NewCapacitorEnergyWidget extends NewEnergyWidget {
     @Override
     public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
         if (!cap.get()) {
-            graphics.blitSprite(GuiPipeline.TEXTURED, ENERGY_BAR_ERROR_SPRITE, x, y, width, height);
+            graphics.blitSprite(GuiPipeline.TEXTURED, ENERGY_BAR_ERROR_SPRITE, getX(), getY(), getWidth(), getHeight());
 
             if (isHovered() || isFocused()) {
-                renderCapacitorTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+                renderCapacitorTooltip(graphics);
             }
 
             return;
@@ -40,7 +40,7 @@ public class NewCapacitorEnergyWidget extends NewEnergyWidget {
         super.extractWidgetRenderState(graphics);
     }
 
-    public void renderCapacitorTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    public void renderCapacitorTooltip(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         List<Component> list = new ArrayList<>();
         list.add(MachinesLang.NOCAP_TITLE.withStyle(ChatFormatting.DARK_AQUA));
@@ -49,6 +49,6 @@ public class NewCapacitorEnergyWidget extends NewEnergyWidget {
             list.add(Component.literal(s.stripLeading().stripTrailing()));
         }
 
-        graphics.setComponentTooltipForNextFrame(minecraft.font, list, mouseX, mouseY);
+        graphics.setComponentTooltipForNextFrame(minecraft.font, list, graphics.mouseX(), graphics.mouseY());
     }
 }

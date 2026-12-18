@@ -30,14 +30,14 @@ public class CapacitorEnergyWidget extends EnergyWidget {
             renderCapacitor(graphics);
 
             if (isHovered() || isFocused()) {
-                renderCapacitorTooltip(graphics, graphics.mouseX(), graphics.mouseY());
+                renderCapacitorTooltip(graphics);
             }
             return;
         }
         super.extractWidgetRenderState(graphics);
     }
 
-    public void renderCapacitorTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    public void renderCapacitorTooltip(GuiGraphicsExtractor graphics) {
         Minecraft minecraft = Minecraft.getInstance();
         List<Component> list = new ArrayList<>();
         list.add(MachinesLang.NOCAP_TITLE.withStyle(ChatFormatting.DARK_AQUA));
@@ -49,7 +49,7 @@ public class CapacitorEnergyWidget extends EnergyWidget {
         Matrix3x2fStack pose = graphics.pose();
         pose.pushMatrix();
         pose.translate(0,0);
-        graphics.setComponentTooltipForNextFrame(minecraft.font, list, mouseX, mouseY);
+        graphics.setComponentTooltipForNextFrame(minecraft.font, list, graphics.mouseX(), graphics.mouseY());
         pose.popMatrix();
     }
 
@@ -62,9 +62,9 @@ public class CapacitorEnergyWidget extends EnergyWidget {
         long tick = level.getGameTime() % 90;
 
         int heightModifier = (int) Math.round(Math.sin(level.getGameTime() * 0.05) * 12);
-        graphics.fakeItem(CAPACITOR, x - 4, y + height/2 - 8 + heightModifier);
+        graphics.fakeItem(CAPACITOR, getX() - 4, getY() + getHeight()/2 - 8 + heightModifier);
 
         //noinspection IntegerDivisionInFloatingPointContext
-        graphics.blit(GuiPipeline.TEXTURED, WIDGETS, x, y + height/2 + 6, 160 + tick / 10 * 9, 128, width, height, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, WIDGETS, getX(), getY() + getHeight()/2 + 6, 160 + tick / 10 * 9, 128, getWidth(), getHeight(), 256, 256);
     }
 }

@@ -12,8 +12,10 @@ import mekanism.api.chemical.ChemicalStack;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -80,36 +82,40 @@ public class EnderChemicalFilterScreen extends EnderContainerScreen<EnderChemica
         graphics.blit(GuiPipeline.TEXTURED, backgroundTexture, getLeftPos(), getTopPos(), 0, 0, imageWidth, imageHeight, 256, 256);
     }
 
-    // TODO 26.4
-//    @Override
-//    protected void extractSlot(GuiGraphicsExtractor graphics, Slot slot, int mouseX, int mouseY) {
-//        super.extractSlot(graphics, slot, mouseX, mouseY);
-//
-//        if (!(slot instanceof ChemicalFilterSlot chemicalFilterSlot)) {
-//            return;
-//        }
-//
-//        var chemicalStack = chemicalFilterSlot.getResource();
-//        if (chemicalStack.isEmpty()) {
-//            return;
-//        }
-//
-//        TextureAtlasSprite sprite = minecraft.getAtlasManager()
-//            .getAtlasOrThrow(net.minecraft.data.AtlasIds.BLOCKS).getSprite(chemicalStack.getChemical().icon());
-//        int color = chemicalStack.getChemical().tint();
-//
-//        int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
-//        int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
-//        graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, slot.x, slot.y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, 16,
-//            16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
-//    }
+    @Override
+    public SlotWidget addSlot(Slot slot) {
+        if (slot instanceof ChemicalFilterSlot chemicalFilterSlot) {
+            return new SlotWidget(slot, this.minecraft, this.imageWidth, this.leftPos, this.topPos, SlotWidget.defaultTooltip(this.minecraft)) {
+
+                @Override
+                protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+                    super.extractWidgetRenderState(graphics);
+                    var chemicalStack = chemicalFilterSlot.getResource();
+
+                    if (chemicalStack.isEmpty()) {
+                        return;
+                    }
+
+                    TextureAtlasSprite sprite = this.minecraft.getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS).getSprite(chemicalStack.getChemical().icon());
+                    int color = chemicalStack.getChemical().tint();
+
+                    int atlasWidth = (int) (sprite.contents().width() / (sprite.getU1() - sprite.getU0()));
+                    int atlasHeight = (int) (sprite.contents().height() / (sprite.getV1() - sprite.getV0()));
+                    graphics.blit(GuiPipeline.TEXTURED, TextureAtlas.LOCATION_BLOCKS, leftPos + slot.x, topPos + slot.y, sprite.getU0() * atlasWidth, sprite.getV0() * atlasHeight, 16,
+                        16, sprite.contents().width(), sprite.contents().height(), atlasWidth, atlasHeight, color);
+                }
+
+            };
+        }
+        return super.addSlot(slot);
+    }
 
     @Override
-    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics, int x, int y) {
+    protected boolean renderCustomTooltip(GuiGraphicsExtractor graphics) {
         if (this.menu.getCarried().isEmpty() && this.getRawHoveredSlot() instanceof ChemicalFilterSlot chemicalFilterSlot) {
             ChemicalStack value = chemicalFilterSlot.getResource();
             if (!value.isEmpty()) {
-                graphics.setTooltipForNextFrame(this.font, Component.translatable(value.getTranslationKey()), x, y);
+                graphics.setTooltipForNextFrame(this.font, Component.translatable(value.getTranslationKey()), graphics.mouseX(), graphics.mouseY());
                 return true;
             }
         }

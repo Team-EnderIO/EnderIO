@@ -36,28 +36,28 @@ public class EnergyWidget extends EIOWidget {
 
         // Avoid growing beyond 100%, see GH-1106.
         float filledVolume = Math.min(1.0f, (float)(storage.energy() / (double) storage.capacity()));
-        int renderableHeight = (int)(filledVolume * height);
+        int renderableHeight = (int)(filledVolume * getHeight());
 
         graphics.pose().pushMatrix();
-        graphics.pose().translate(0, height-16);
+        graphics.pose().translate(0, getHeight()-16);
         for (int i = 0; i < Math.ceil(renderableHeight / 16f); i++) {
             int drawingHeight = Math.min(16, renderableHeight - 16*i);
             int notDrawingHeight = 16 - drawingHeight;
-            graphics.blit(GuiPipeline.TEXTURED, WIDGETS, x, y + notDrawingHeight, 0, 128 + notDrawingHeight, width, drawingHeight, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, WIDGETS, getX(), getY() + notDrawingHeight, 0, 128 + notDrawingHeight, getWidth(), drawingHeight, 256, 256);
             graphics.pose().translate(0,-16);
         }
 
         graphics.pose().popMatrix();
 
-        renderToolTip(graphics, graphics.mouseX(), graphics.mouseY());
+        renderToolTip(graphics);
     }
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput narrationElementOutput) {
     }
 
-    public void renderToolTip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        if (isHovered(mouseX, mouseY)) {
+    public void renderToolTip(GuiGraphicsExtractor graphics) {
+        if (isHovered(graphics.mouseX(), graphics.mouseY())) {
             Minecraft minecraft = Minecraft.getInstance();
 
             EnergyStorageInfo storage = storageSupplier.get();
@@ -65,7 +65,7 @@ public class EnergyWidget extends EIOWidget {
             NumberFormat fmt = NumberFormat.getInstance(Locale.ENGLISH);
             graphics.setTooltipForNextFrame(minecraft.font,
                 TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT, fmt.format(storage.energy()) + "/" + fmt.format(
-               storage.capacity())), mouseX, mouseY);
+               storage.capacity())), graphics.mouseX(), graphics.mouseY());
         }
     }
 }
