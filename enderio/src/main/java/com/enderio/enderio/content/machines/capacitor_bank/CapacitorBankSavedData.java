@@ -65,6 +65,12 @@ public class CapacitorBankSavedData extends SavedData {
         return null;
     }
 
+    public void returnNode(BlockPos pos, CapacitorBankNode node) {
+        if (!unclaimedNodes.containsKey(pos)) {
+            unclaimedNodes.put(pos, node);
+        }
+    }
+
     public static void onNetworkCreated(ServerLevel level, CapacitorBankNetwork network) {
         get(level).onNetworkCreated(network);
     }
