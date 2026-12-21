@@ -2,7 +2,7 @@
 almostUnified = "1.21.1-1.0.0"
 jeiVersion = "29.5.0.28"
 ccTweaked = "1.113.1"
-jade = "26.0.6+neoforge"
+jade = "26.1.12+neoforge"
 athena = "4.7.3"
 energyMeter = "26.1.2-0.6.0+neoforge"
 ae2 = { strictly = "[26.1.6-alpha,)", prefer = "26.1.6-alpha" }

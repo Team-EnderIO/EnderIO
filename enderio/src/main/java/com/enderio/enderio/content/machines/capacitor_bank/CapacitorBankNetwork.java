@@ -2,7 +2,6 @@ package com.enderio.enderio.content.machines.capacitor_bank;
 
 import com.enderio.core.common.graph.Network;
 import com.enderio.enderio.api.io.RedstoneControl;
-import com.enderio.enderio.foundation.block.entity.multienergy.CapacityTier;
 import com.enderio.enderio.foundation.network.packets.ClientBoundRemoveCapacitorBankPacket;
 import com.enderio.enderio.foundation.network.packets.ClientBoundSyncCapacitorBankPacket;
 import com.mojang.serialization.Codec;
@@ -164,7 +163,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
         long energyAfter = Math.min(energyBefore + amount, getTotalMaxEnergyStored());
         int result = Math.toIntExact(Mth.clamp(energyAfter - energyBefore, 0, Integer.MAX_VALUE));
 
-        this.energyJournal.createSnapshot();
+        this.energyJournal.updateSnapshots(transaction);
         this.totalEnergyStored = energyAfter;
         if (side != null) {
             long io = energyIO.getOrDefault(new SidedPos(pos, side), 0L);
@@ -177,7 +176,7 @@ public class CapacitorBankNetwork extends Network<CapacitorBankNetwork, Capacito
     public int extractEnergy(BlockPos pos, @Nullable Direction side, int amount, TransactionContext transaction) {
         long extracted = Math.min(getTotalEnergyStored(), amount);
 
-        this.energyJournal.createSnapshot();
+        this.energyJournal.updateSnapshots(transaction);
         this.totalEnergyStored -= extracted;
         if (side != null) {
             long io = energyIO.getOrDefault(new SidedPos(pos, side), 0L);

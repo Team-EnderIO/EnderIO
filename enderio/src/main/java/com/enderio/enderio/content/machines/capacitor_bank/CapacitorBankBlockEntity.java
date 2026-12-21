@@ -163,13 +163,13 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
     }
 
     @Override
-    public void neighborChanged(Block neighborBlock, BlockPos neighborPos) {
-        super.neighborChanged(neighborBlock, neighborPos);
+    public void onNeighbourBlockChanged(Block neighborBlock, BlockPos neighborPos) {
+        super.onNeighbourBlockChanged(neighborBlock, neighborPos);
 
         if (!level.isClientSide()) {
             isValidPushTargetCacheDirty = true;
         }
-        super.onNeighbourBlockChanged(neighborBlock, neighborPos);
+
     }
 
     Set<SidedEnergy> getValidPushTargets() {

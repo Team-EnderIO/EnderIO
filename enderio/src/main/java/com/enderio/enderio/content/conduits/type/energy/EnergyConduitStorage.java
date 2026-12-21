@@ -11,6 +11,10 @@ import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
+
 public record EnergyConduitStorage(Direction side, @Nullable ConduitNode node) implements EnergyHandler {
     private static final ThreadLocal<Set<ConduitNetwork>> ACTIVE_NETWORKS =
         ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
@@ -45,7 +49,7 @@ public record EnergyConduitStorage(Direction side, @Nullable ConduitNode node) i
         }
 
         try {
-            return receiveEnergyIntoNetwork(network, amount, simulate);
+            return receiveEnergyIntoNetwork(network, amount, transaction);
         } finally {
             activeNetworks.remove(network);
             if (activeNetworks.isEmpty()) {
@@ -54,7 +58,7 @@ public record EnergyConduitStorage(Direction side, @Nullable ConduitNode node) i
         }
     }
 
-    private int receiveEnergyIntoNetwork(ConduitNetwork network, int amount, boolean simulate) {
+    private int receiveEnergyIntoNetwork(ConduitNetwork network, int amount, TransactionContext transaction) {
         var inserts = network.insertConnectionsFrom(new ConduitBlockConnection(node, side));
 
         int energyToSend = Math.min(amount, getTransferRate());
@@ -85,7 +89,6 @@ public record EnergyConduitStorage(Direction side, @Nullable ConduitNode node) i
                 return energyAccepted;
             }
         }
-
         return energyAccepted;
     }
 

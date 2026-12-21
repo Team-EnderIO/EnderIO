@@ -109,13 +109,13 @@ dependencies {
 
     // Jade for conduit addon
     compileOnly(libs.jade)
-    localRuntime(libs.jade)
+    //localRuntime(libs.jade)
 
     //Athena ctm
     localRuntime(libs.athena)
 
     // Energy Meter
-    localRuntime(libs.energyMeter)
+    //localRuntime(libs.energyMeter)
 
     // AE2
 //    compileOnly(variantOf(libs.ae2) {
