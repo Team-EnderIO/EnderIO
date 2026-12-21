@@ -11,7 +11,6 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -213,11 +212,11 @@ public class ConduitBreakTests {
                 var state = level.getBlockState(pos);
                 if (!(state.getBlock() instanceof SimpleWaterloggedBlock waterloggedBlock)
                     || !waterloggedBlock.placeLiquid(level, pos, state, Fluids.WATER.getSource(false))) {
-                    throw new GameTestAssertException("Could not waterlog the conduit bundle.");
+                    throw helper.assertionException("Could not waterlog the conduit bundle.");
                 }
 
                 if (!level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-                    throw new GameTestAssertException("Conduit bundle was not waterlogged.");
+                    throw helper.assertionException("Conduit bundle was not waterlogged.");
                 }
                 assertOnlyConduitsRemain(helper, itemConduit, redstoneConduit);
                 assertItemFilterRemains(helper, itemConduit);
@@ -228,7 +227,7 @@ public class ConduitBreakTests {
                 waterloggedBlock.pickupBlock(helper.getPlayer(), level, pos, state);
 
                 if (level.getBlockState(pos).getValue(BlockStateProperties.WATERLOGGED)) {
-                    throw new GameTestAssertException("Conduit bundle was not drained.");
+                    throw helper.assertionException("Conduit bundle was not drained.");
                 }
                 assertOnlyConduitsRemain(helper, itemConduit, redstoneConduit);
                 assertItemFilterRemains(helper, itemConduit);

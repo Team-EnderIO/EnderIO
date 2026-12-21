@@ -6,7 +6,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
-import net.neoforged.neoforge.energy.IEnergyStorage;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -21,54 +22,43 @@ public class EnergyProxyBlock extends Block {
     }
 
     public static void registerCapabilities(RegisterCapabilitiesEvent event, Block block) {
-        event.registerBlock(Capabilities.EnergyStorage.BLOCK,
+        event.registerBlock(Capabilities.Energy.BLOCK,
             (level, pos, state, blockEntity, side) -> side == null ? null : new ProxyEnergyStorage(level, pos, side), block);
     }
 
     /**
      * @param side the face of the proxy block being accessed.
      */
-    private record ProxyEnergyStorage(Level level, BlockPos pos, Direction side) implements IEnergyStorage {
+    private record ProxyEnergyStorage(Level level, BlockPos pos, Direction side) implements EnergyHandler {
 
         @Nullable
-        private IEnergyStorage target() {
+        private EnergyHandler target() {
             // The target sits on the opposite face, and is accessed from its face that touches the proxy.
-            return level.getCapability(Capabilities.EnergyStorage.BLOCK, pos.relative(side.getOpposite()), side);
+            return level.getCapability(Capabilities.Energy.BLOCK, pos.relative(side.getOpposite()), side);
         }
 
         @Override
-        public int receiveEnergy(int amount, boolean simulate) {
+        public long getAmountAsLong() {
             var target = target();
-            return target == null ? 0 : target.receiveEnergy(amount, simulate);
+            return target == null ? 0 : target.getAmountAsLong();
         }
 
         @Override
-        public int extractEnergy(int amount, boolean simulate) {
+        public long getCapacityAsLong() {
             var target = target();
-            return target == null ? 0 : target.extractEnergy(amount, simulate);
+            return target == null ? 0 : target.getCapacityAsLong();
         }
 
         @Override
-        public int getEnergyStored() {
+        public int insert(int amount, TransactionContext transaction) {
             var target = target();
-            return target == null ? 0 : target.getEnergyStored();
+            return target == null ? 0 : target.insert(amount, transaction);
         }
 
         @Override
-        public int getMaxEnergyStored() {
+        public int extract(int amount, TransactionContext transaction) {
             var target = target();
-            return target == null ? 0 : target.getMaxEnergyStored();
-        }
-
-        @Override
-        public boolean canExtract() {
-            return true;
-        }
-
-        @Override
-        public boolean canReceive() {
-            // Always advertise as a receiver so conduits connect and insert into it.
-            return true;
+            return target == null ? 0 : target.extract(amount, transaction);
         }
     }
 }
