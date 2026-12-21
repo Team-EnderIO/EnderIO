@@ -152,7 +152,20 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
     }
 
     @Override
-    public void onNeighbourBlockChanged(Block neighborBlock, BlockPos neighborPos) {
+    public void onChunkUnloaded() {
+        super.onChunkUnloaded();
+
+        if (level instanceof ServerLevel serverLevel) {
+            var data = CapacitorBankSavedData.get(serverLevel);
+            this.node.unload();
+            data.returnNode(this.getBlockPos(), this.node);
+        }
+    }
+
+    @Override
+    public void neighborChanged(Block neighborBlock, BlockPos neighborPos) {
+        super.neighborChanged(neighborBlock, neighborPos);
+
         if (!level.isClientSide()) {
             isValidPushTargetCacheDirty = true;
         }
@@ -167,10 +180,6 @@ public class CapacitorBankBlockEntity extends EIOBlockEntity implements MenuProv
         if (isValidPushTargetCacheDirty) {
             validPushTargetCache.clear();
             for (Direction side : Direction.values()) {
-                if (side == Direction.UP) {
-                    continue;
-                }
-
                 var cache = energyStorageCaches.computeIfAbsent(side, ignored -> BlockCapabilityCache.create(
                     Capabilities.Energy.BLOCK,
                     serverLevel,

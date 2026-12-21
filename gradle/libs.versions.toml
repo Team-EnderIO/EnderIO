@@ -4,6 +4,7 @@ jeiVersion = "29.5.0.28"
 ccTweaked = "1.113.1"
 jade = "26.0.6+neoforge"
 athena = "4.7.3"
+energyMeter = "26.1.2-0.6.0+neoforge"
 ae2 = { strictly = "[26.1.6-alpha,)", prefer = "26.1.6-alpha" }
 mekanism = { strictly = "[1.21.1-10.7.0,)", prefer = "1.21.1-10.7.16.82" }
 mekanismMod = { strictly = "[10.7.0,)", prefer = "10.7.16.82" } # workaround for Mek having MC version in the version specifier.
@@ -31,6 +32,7 @@ jeiNeoforge = { group = "mezz.jei", name = "jei-26.1.2-neoforge", version.ref = 
 #ccTweakedForge = { group = "cc.tweaked", name = "cc-tweaked-1.21.1-forge", version.ref = "ccTweaked" }
 jade = { group = "maven.modrinth", name = "jade", version.ref = "jade" }
 athena = { group = "maven.modrinth", name = "athena-ctm", version.ref = "athena" }
+energyMeter = { group = "maven.modrinth", name = "energymeter", version.ref = "energyMeter" }
 ae2 = { group = "org.appliedenergistics", name = "appliedenergistics2", version.ref = "ae2" }
 #mekanism = { group = "mekanism", name = "Mekanism", version.ref = "mekanism" }
 refinedStorage = { group = "com.refinedmods.refinedstorage", name = "refinedstorage-neoforge", version.ref = "refinedStorage" }

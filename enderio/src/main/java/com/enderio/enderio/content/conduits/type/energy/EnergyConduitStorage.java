@@ -1,6 +1,7 @@
 package com.enderio.enderio.content.conduits.type.energy;
 
 import com.enderio.enderio.api.conduits.connection.ConduitBlockConnection;
+import com.enderio.enderio.api.conduits.network.ConduitNetwork;
 import com.enderio.enderio.api.conduits.network.node.ConduitNode;
 import com.enderio.enderio.init.EIOConduitTypes;
 import net.minecraft.core.Direction;
@@ -11,6 +12,9 @@ import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import org.jetbrains.annotations.Nullable;
 
 public record EnergyConduitStorage(Direction side, @Nullable ConduitNode node) implements EnergyHandler {
+    private static final ThreadLocal<Set<ConduitNetwork>> ACTIVE_NETWORKS =
+        ThreadLocal.withInitial(() -> Collections.newSetFromMap(new IdentityHashMap<>()));
+
 
     @Override
     public long getAmountAsLong() {
@@ -33,6 +37,24 @@ public record EnergyConduitStorage(Direction side, @Nullable ConduitNode node) i
         }
 
         var network = node.getNetwork();
+        var activeNetworks = ACTIVE_NETWORKS.get();
+        // GH-1466: External capabilities can synchronously proxy energy back into this network,
+        // even while simulating. Reject that branch without blocking transfers to other networks.
+        if (!activeNetworks.add(network)) {
+            return 0;
+        }
+
+        try {
+            return receiveEnergyIntoNetwork(network, amount, simulate);
+        } finally {
+            activeNetworks.remove(network);
+            if (activeNetworks.isEmpty()) {
+                ACTIVE_NETWORKS.remove();
+            }
+        }
+    }
+
+    private int receiveEnergyIntoNetwork(ConduitNetwork network, int amount, boolean simulate) {
         var inserts = network.insertConnectionsFrom(new ConduitBlockConnection(node, side));
 
         int energyToSend = Math.min(amount, getTransferRate());

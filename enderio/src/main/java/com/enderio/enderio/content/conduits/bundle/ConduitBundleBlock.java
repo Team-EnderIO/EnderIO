@@ -362,6 +362,17 @@ public class ConduitBundleBlock extends Block implements EntityBlock, SimpleWate
         return false;
     }
 
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        // Wipe out all conduits and facades before the block is removed - this sends the relevant notifications to neighboring conduits
+        // TODO: I think conduits would do well to interact over capabilities instead of relying on manual block entity manipulation. A topic for 26.1.
+        // Only do this if the block is actually being replaced - state changes (e.g. waterlogging) keep the same block entity.
+        if (!level.isClientSide() && !state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof ConduitBundleBlockEntity conduitBundle) {
+            conduitBundle.clearContent();
+        }
+
+        super.onRemove(state, level, pos, newState, movedByPiston);
+    }
     // endregion
 
     // region Interactions

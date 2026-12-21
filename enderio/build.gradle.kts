@@ -28,7 +28,7 @@ sourceSets {
 }
 
 configurations {
-    val localRuntime by creating
+    val localRuntime = create("localRuntime")
 
     runtimeClasspath {
         extendsFrom(localRuntime)
@@ -38,42 +38,42 @@ configurations {
         extendsFrom(implementation.get())
     }
 
-    testCompileOnly  {
+    testCompileOnly {
         extendsFrom(compileOnly.get())
     }
 
-    testRuntimeOnly  {
+    testRuntimeOnly {
         // TODO: Mekanism breaks our unit tests...
         exclude(group = "mekanism", module = "Mekanism")
         extendsFrom(runtimeOnly.get())
     }
 
-    testAnnotationProcessor  {
+    testAnnotationProcessor {
         extendsFrom(annotationProcessor.get())
     }
 
-    val datagenImplementation by getting {
+    named("datagenImplementation") {
         extendsFrom(implementation.get())
     }
-    val datagenCompileOnly by getting {
+    named("datagenCompileOnly") {
         extendsFrom(compileOnly.get())
     }
-    val datagenRuntimeOnly by getting {
+    named("datagenRuntimeOnly") {
         extendsFrom(runtimeOnly.get())
     }
-    val datagenAnnotationProcessor by getting {
+    named("datagenAnnotationProcessor") {
         extendsFrom(annotationProcessor.get())
     }
-    val gametestImplementation by getting {
+    named("gametestImplementation") {
         extendsFrom(implementation.get())
     }
-    val gametestCompileOnly by getting {
+    named("gametestCompileOnly") {
         extendsFrom(compileOnly.get())
     }
-    val gametestRuntimeOnly by getting {
+    named("gametestRuntimeOnly") {
         extendsFrom(runtimeOnly.get())
     }
-    val gametestAnnotationProcessor by getting {
+    named("gametestAnnotationProcessor") {
         extendsFrom(annotationProcessor.get())
     }
 }
@@ -84,7 +84,7 @@ val neoforgeVersionRange: String by project
 val mockitoAgent = configurations.create("mockitoAgent")
 
 dependencies {
-    val localRuntime by configurations.getting
+    val localRuntime = configurations.named("localRuntime")
 
     // EnderIO bundles EnderCore.
     api(project(":endercore"))
@@ -113,6 +113,9 @@ dependencies {
 
     //Athena ctm
     localRuntime(libs.athena)
+
+    // Energy Meter
+    localRuntime(libs.energyMeter)
 
     // AE2
 //    compileOnly(variantOf(libs.ae2) {
@@ -147,7 +150,7 @@ dependencies {
 //    localRuntime(libs.ftbUltimine)
 //    localRuntime(libs.ftbLibrary)
 
-	// Curio compat
+    // Curio compat
     compileOnly(libs.curios)
     localRuntime(libs.curios)
 
@@ -192,12 +195,12 @@ neoForge {
     addModdingDependenciesTo(sourceSets.getByName("datagen"))
     addModdingDependenciesTo(sourceSets.getByName("gametest"))
 
-    val modEnderio by mods.creating {
+    val modEnderio = mods.create("modEnderio"){
         sourceSet(sourceSets.getByName("datagen"))
         sourceSet(sourceSets.getByName("main"))
     }
 
-    val modEnderioGametests by mods.creating {
+    val modEnderioGametests =  mods.create("modEnderioGametests") {
         sourceSet(sourceSets.getByName("gametest"))
     }
 
@@ -208,16 +211,16 @@ neoForge {
 
         // Client & Server runs contain default addons for ease.
         // Data + Game Test focus purely on the core mod.
-        val client by creating {
+        create("client") {
             client()
             loadedMods = listOf(modEnderio)
         }
 
-        val server by creating {
+        create("server"){
             server()
             loadedMods = listOf(modEnderio)
 
-            gameDirectory = project.file("run/server")
+            gameDirectory = layout.projectDirectory.file("run/server").asFile
         }
 
         val data by creating {
@@ -232,7 +235,7 @@ neoForge {
             )
         }
 
-        val gameTestServer by creating {
+        create("gameTestServer"){
             type = "gameTestServer"
             loadedMods = listOf(modEnderio, modEnderioGametests)
             sourceSet = sourceSets["gametest"]
@@ -242,7 +245,7 @@ neoForge {
         }
 
         // Useful for debugging tests, but will include the gametest datapack so I separated the run config.
-        val gameTestClient by creating {
+        create("gameTestClient"){
             client()
             loadedMods = listOf(modEnderio, modEnderioGametests)
         }
@@ -262,7 +265,7 @@ var generateModMetadata = tasks.register<ProcessResources>("generateModMetadata"
             "minecraft_version_range" to minecraftVersionRange,
             "neoforge_version" to neoforgeVersionRange,
             "ftb_ultimine_version_range" to libs.versions.ftbUltimine.get(),
-			"curios_version_range" to libs.versions.curios.get()
+            "curios_version_range" to libs.versions.curios.get()
     )
 
     inputs.properties(replaceProperties)

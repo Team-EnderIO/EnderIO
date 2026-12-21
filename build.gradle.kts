@@ -19,7 +19,7 @@ idea {
 // ============
 
 fun getReleaseType(): String {
-    // If we"re doing a proper build
+    // If we're doing a proper build
     if (System.getenv("BUILD_VERSION") != null) {
         val versionString = System.getenv("BUILD_VERSION").lowercase()
 

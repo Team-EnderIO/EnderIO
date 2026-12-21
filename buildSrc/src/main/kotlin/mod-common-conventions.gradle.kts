@@ -61,7 +61,7 @@ publishing {
 }
 
 // TODO: Make this work outside of a git context.
-val versionDetails: groovy.lang.Closure<VersionDetails> by extra
+val versionDetails = extra["versionDetails"] as groovy.lang.Closure<VersionDetails>
 var details = versionDetails()
 
 // TODO: Palantir doesn't let us filter for v prefixes on tags, this could cause issues if we tag anything else.
