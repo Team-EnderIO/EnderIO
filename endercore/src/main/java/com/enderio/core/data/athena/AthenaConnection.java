@@ -50,7 +50,7 @@ public interface AthenaConnection {
         public JsonObject toJson() {
             JsonObject jsonObject = new JsonObject();
             jsonObject.addProperty("type", "tag");
-            jsonObject.addProperty("tag", tag.toString());
+            jsonObject.addProperty("tag", tag.location().toString());
             return jsonObject;
         }
 
