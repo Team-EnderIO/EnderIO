@@ -24,15 +24,15 @@ public class RedstoneTimerFilter implements RedstoneInputFilter {
 
     @Override
     public int getInputSignal(Level level, BlockPos pos, Direction direction) {
-        int ticks = getTicks();
+        long ticks = getTicks(); //ensure no overflow
         ticks += 2; //TODO Conduits tick every 2 ticks, so make this clear in the gui
+        ticks = Math.min(ticks, Integer.MAX_VALUE);
         int maxTicks = getMaxTicks();
         if (ticks >= maxTicks) {
-            ticks = 0;
-            setTimer(ticks, maxTicks);
+            setTimer(0, maxTicks);
             return 15;
         }
-        setTimer(ticks, maxTicks);
+        setTimer(Math.toIntExact(ticks), maxTicks);
         return 0;
     }
 
@@ -60,8 +60,8 @@ public class RedstoneTimerFilter implements RedstoneInputFilter {
 
     public record Component(int ticks, int maxTicks) {
         public static final Codec<Component> CODEC = RecordCodecBuilder.create(instance ->
-            instance.group(ExtraCodecs.POSITIVE_INT.fieldOf("ticks").forGetter(r -> r.maxTicks),
-                    ExtraCodecs.POSITIVE_INT.fieldOf("maxTicks").forGetter(r -> r.maxTicks))
+            instance.group(ExtraCodecs.NON_NEGATIVE_INT.fieldOf("ticks").forGetter(Component::ticks),
+                    ExtraCodecs.NON_NEGATIVE_INT.fieldOf("maxTicks").forGetter(Component::maxTicks))
                 .apply(instance, Component::new)
         );
 
