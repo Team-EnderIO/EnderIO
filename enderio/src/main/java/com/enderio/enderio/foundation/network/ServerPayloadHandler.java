@@ -63,7 +63,7 @@ public class ServerPayloadHandler {
                 return;
             }
 
-            if (!target.get().canTeleportTo()) {
+            if (!target.get().canTeleportTo() && !target.get().canJumpTo()) { //TODO future travel POI rework
                 player.displayClientMessage(EIOCommonLang.ERROR_INVALID_DESTINATION, true);
                 return;
             }
