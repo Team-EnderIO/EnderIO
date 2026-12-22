@@ -29,11 +29,10 @@ public class RedstoneTimerFilter implements RedstoneInputFilter {
         ticks = Math.min(ticks, Integer.MAX_VALUE);
         int maxTicks = getMaxTicks();
         if (ticks >= maxTicks) {
-            ticks = 0;
-            setTimer(ticks, maxTicks);
+            setTimer(0, maxTicks);
             return 15;
         }
-        setTimer(ticks, maxTicks);
+        setTimer(Math.toIntExact(ticks), maxTicks);
         return 0;
     }
 
