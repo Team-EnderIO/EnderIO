@@ -76,8 +76,8 @@ public class MachinePayloadHandler {
                 var player = context.player();
                 var level = player.level();
 
-                // Never load chunks or touch blocks the player cannot reach.
-                if (!level.hasChunkAt(packet.pos()) || !player.canInteractWithBlock(packet.pos(), 0)) {
+                // Never load chunks
+                if (!level.hasChunkAt(packet.pos())) {
                     return;
                 }
 
