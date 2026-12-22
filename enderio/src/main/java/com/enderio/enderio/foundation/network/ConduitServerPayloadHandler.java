@@ -46,7 +46,7 @@ public class ConduitServerPayloadHandler {
         context.enqueueWork(() -> {
             ItemStack mainHandItem = context.player().getMainHandItem();
             var channels = mainHandItem.getCapability(EnderIOCapabilities.REDSTONE_EXTRACT_FILTER);
-            if (channels instanceof RedstoneTimerFilter timer && packet.ticks() >= 0 && packet.maxTicks() > 0) {
+            if (channels instanceof RedstoneTimerFilter timer && packet.ticks() >= 0 && packet.maxTicks() >= 0) {
                 timer.setTimer(packet.ticks(), packet.maxTicks());
             }
         });

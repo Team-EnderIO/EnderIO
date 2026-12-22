@@ -69,7 +69,7 @@ public class ServerPayloadHandler {
             }
 
             // Standing on a teleport block uses the block range, otherwise the held item's range applies.
-            int range = canBlockTeleport ? target.get().block2BlockRange() : target.get().item2BlockRange();
+            int range = canBlockTeleport ? Math.max(target.get().block2BlockRange(), target.get().item2BlockRange()) : target.get().item2BlockRange();
             if (packet.pos().distSqr(player.getOnPos()) > (double) range * range) {
                 player.displayClientMessage(EIOCommonLang.ERROR_TOO_FAR, true);
                 return;
