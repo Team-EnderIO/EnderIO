@@ -23,7 +23,7 @@ public class ServerPayloadHandler {
             var level = player.level();
 
             // The player must be within interaction range of the block
-            if (!level.hasChunkAt(change.pos()) || !player.canInteractWithBlock(change.pos(), player.blockInteractionRange())) {
+            if (!level.hasChunkAt(change.pos()) || !player.canInteractWithBlock(change.pos(), 0)) {
                 return;
             }
 
