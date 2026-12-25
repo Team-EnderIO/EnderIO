@@ -45,7 +45,8 @@ public class FluidConduitTicker extends ConduitTickerBase<FluidConduit> {
                 }
 
                 final var extractConduit = extractConnection.node().conduit(conduitType());
-                final int fluidRate = extractConduit.value().transferRatePerTick() * conduitType().getTickRate(extractConduit);
+                final int tickRate = conduitType().getTickRate(extractConduit);
+                final int fluidRate = extractConduit.value().transferRatePerTick() * tickRate;
 
                 int remaining = fluidRate;
 
@@ -55,14 +56,14 @@ public class FluidConduitTicker extends ConduitTickerBase<FluidConduit> {
                     }
 
                     FluidStack fluid = extractHandler.getFluidInTank(i);
-                    remaining = doFluidTransfer(fluid, remaining, extractConnection, insertPaths, insertedPerPath);
+                    remaining = doFluidTransfer(fluid, remaining, extractConnection, insertPaths, insertedPerPath, tickRate);
                 }
             }
         }
     }
 
     private int doFluidTransfer(FluidStack fluid, int maxTransfer, ConduitBlockConnection extractConnection,
-        List<ConduitConnectionPath> insertPaths, Map<ConduitConnectionPath, Integer> insertedPerPath) {
+        List<ConduitConnectionPath> insertPaths, Map<ConduitConnectionPath, Integer> insertedPerPath, int tickRate) {
         var extractHandler = Objects
             .requireNonNull(extractConnection.getSidedCapability(Capabilities.FluidHandler.BLOCK));
 
@@ -88,7 +89,7 @@ public class FluidConduitTicker extends ConduitTickerBase<FluidConduit> {
         // Insert into any available blocks
         for (var insertPath : insertPaths) {
             var insertConnection = insertPath.end();
-            final int maxInsertSpeed = insertPath.property(FluidConduit.PATH_MAX_TRANSFER_RATE);
+            final int maxInsertSpeed = insertPath.property(FluidConduit.PATH_MAX_TRANSFER_RATE) * tickRate;
 
             // Calculate remaining 'speed' for this path
             int remaining = maxInsertSpeed - insertedPerPath.getOrDefault(insertPath, 0);
@@ -104,9 +105,7 @@ public class FluidConduitTicker extends ConduitTickerBase<FluidConduit> {
             var fluidToInsert = extractedFluid.copy();
 
             // Limit to path's max speed
-            if (fluidToInsert.getAmount() > remaining) {
-                fluidToInsert.setAmount(remaining);
-            }
+            fluidToInsert.setAmount(Math.min(fluidToInsert.getAmount(), Math.min(remaining, maxTransfer)));
 
             // Test fluid against insert filter.
             var insertFilter = insertConnection.inventory()

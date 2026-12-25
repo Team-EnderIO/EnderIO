@@ -38,7 +38,8 @@ public class ChemicalTicker extends ConduitTickerBase<ChemicalConduit> {
                 }
 
                 var extractConduit = extractConnection.node().conduit(conduitType());
-                final long transferRate = extractConduit.value().transferRatePerTick() * conduitType().getTickRate(extractConduit);
+                final int tickRate = conduitType().getTickRate(extractConduit);
+                final long transferRate = extractConduit.value().transferRatePerTick() * tickRate;
 
                 IChemicalHandler extractHandler = extractConnection
                         .getSidedCapability(MekanismModule.Capabilities.CHEMICAL);
@@ -54,14 +55,14 @@ public class ChemicalTicker extends ConduitTickerBase<ChemicalConduit> {
                     }
 
                     Chemical chemical = extractHandler.getChemicalInTank(i).getChemical();
-                    remaining = doChemicalTransfer(chemical, remaining, extractConnection, insertPaths, insertedPerPath);
+                    remaining = doChemicalTransfer(chemical, remaining, extractConnection, insertPaths, insertedPerPath, tickRate);
                 }
             }
         }
     }
 
     private long doChemicalTransfer(Chemical chemical, long maxTransfer, ConduitBlockConnection extractConnection,
-            List<ConduitConnectionPath> insertPaths, Map<ConduitConnectionPath, Long> insertedPerPath) {
+            List<ConduitConnectionPath> insertPaths, Map<ConduitConnectionPath, Long> insertedPerPath, int tickRate) {
         var receiverHandler = Objects
                 .requireNonNull(extractConnection.getSidedCapability(MekanismModule.Capabilities.CHEMICAL));
 
@@ -87,7 +88,7 @@ public class ChemicalTicker extends ConduitTickerBase<ChemicalConduit> {
         // Insert into any available blocks
         for (var insertPath : insertPaths) {
             var insertConnection = insertPath.end();
-            final long maxInsertSpeed = insertPath.property(ChemicalConduit.PATH_MAX_TRANSFER_RATE);
+            final long maxInsertSpeed = insertPath.property(ChemicalConduit.PATH_MAX_TRANSFER_RATE) * tickRate;
 
             // Calculate remaining 'speed' for this path
             long remaining = maxInsertSpeed - insertedPerPath.getOrDefault(insertPath, 0L);
@@ -103,9 +104,7 @@ public class ChemicalTicker extends ConduitTickerBase<ChemicalConduit> {
             var chemicalToInsert = extractedChemical.copy();
 
             // Limit to path's max speed
-            if (chemicalToInsert.getAmount() > remaining) {
-                chemicalToInsert.setAmount(remaining);
-            }
+            chemicalToInsert.setAmount(Math.min(chemicalToInsert.getAmount(), Math.min(remaining, maxTransfer)));
 
             // Test fluid against insert filter.
             var insertFilter = insertConnection.inventory()
