@@ -186,6 +186,34 @@ public class FluidConduitTests {
             .thenSucceed();
     }
 
+    @GameTest(template = TWO_TANKS)
+    @TestHolder(description = "Ensures a fluid conduit reaches its full transfer rate with a single target.")
+    public static void fluidConduitReachesFullRate(final ConduitGameTestHelper helper) {
+        var fluidConduit = helper.getConduit(EIOConduits.FLUID);
+        final int tickRate = fluidConduit.value().type().getTickRate(fluidConduit);
+        final int expected = 200 * tickRate;
+
+        helper.startSequence()
+            // Destroy the previous conduit
+            .thenExecute(() -> helper.fillAir(1, 1, 0, 1, 1, 0))
+            // Place a conduit between the tanks
+            .thenExecute(() -> helper.fillConduits(fluidConduit, 1, 1, 0, 1, 1, 0))
+            // Configure the insert end
+            .thenExecute(() -> helper
+                .getConduitBundle(1, 1, 0, false)
+                .setConnectionConfig(fluidConduit, Direction.EAST, FluidConduitConnectionConfig.DEFAULT.withIsExtract(false).withIsInsert(true)))
+            // Configure the extract end
+            .thenExecute(() -> helper
+                .getConduitBundle(1, 1, 0, false)
+                .setConnectionConfig(fluidConduit, Direction.WEST,
+                    FluidConduitConnectionConfig.DEFAULT.withIsExtract(true).withIsInsert(false).withExtractRedstoneControl(RedstoneControl.ALWAYS_ACTIVE)))
+            // Put more fluid in the tank than a single cycle can move
+            .thenExecute(() -> helper.fillContainer(0, 1, 0, Fluids.WATER, expected * 2))
+            // Ensure a full cycle worth of fluid was moved
+            .thenExecuteAfter(tickRate, () -> helper.assertContainerHasExactly(2, 1, 0, Fluids.WATER, expected))
+            .thenSucceed();
+    }
+
     // TODO: Test round robin when we add it
 
     // TODO: Test fluid filters?
