@@ -242,6 +242,7 @@ public class SagMillBlockEntity extends PoweredMachineBlockEntity {
     @Override
     public void removeComponentsFromTag(ValueOutput output) {
         super.removeComponentsFromTag(output);
+        output.discard(MachineNBTKeys.CRAFTING_TASK);
         output.discard(KEY_GRINDING_BALL);
         output.discard(KEY_GRINDING_BALL_DAMAGE);
     }
