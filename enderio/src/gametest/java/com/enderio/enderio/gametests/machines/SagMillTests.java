@@ -1,5 +1,6 @@
 package com.enderio.enderio.gametests.machines;
 
+import com.enderio.enderio.config.machines.MachinesConfig;
 import com.enderio.enderio.api.components.GrindingBallData;
 import com.enderio.enderio.content.machines.sag_mill.SagMillingRecipe;
 import com.enderio.enderio.gametests.util.EnderGameTestHelper;
@@ -44,9 +45,8 @@ public class SagMillTests {
                     // Ensure energy was consumed correctly
                     var input = new SagMillingRecipe.Input(new ItemStack(Items.STONE, 1), GrindingBallData.IDENTITY);
                     var recipe = helper.getLevel().recipeAccess().getRecipeFor(EIORecipeTypes.SAG_MILLING.get(), input, helper.getLevel()).orElseThrow();
-                    // TODO.
-//                    int expectedEnergy = energyToAdd - recipe.value().getBaseEnergyCost() * 2;
-//                    helper.assertEnergyStored(0, 0, 0, expectedEnergy);
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, recipe.value().getOperationTime(input),
+                        MachinesConfig.COMMON.ENERGY.SAG_MILL_USAGE.get(), 2);
                 })
                 .thenSucceed();
         });
@@ -80,9 +80,8 @@ public class SagMillTests {
                     // Ensure energy was consumed correctly
                     var input = new SagMillingRecipe.Input(new ItemStack(Items.COPPER_ORE, 1), GrindingBallData.IDENTITY);
                     var recipe = helper.getLevel().recipeAccess().getRecipeFor(EIORecipeTypes.SAG_MILLING.get(), input, helper.getLevel()).orElseThrow();
-                    // TODO.
-//                    int expectedEnergy = energyToAdd - recipe.value().getBaseEnergyCost() * 2;
-//                    helper.assertEnergyStored(0, 0, 0, expectedEnergy);
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, recipe.value().getOperationTime(input),
+                        MachinesConfig.COMMON.ENERGY.SAG_MILL_USAGE.get(), 2);
                 })
                 .thenSucceed();
         });
@@ -115,9 +114,8 @@ public class SagMillTests {
                     // Ensure energy was consumed correctly
                     var input = new SagMillingRecipe.Input(new ItemStack(Items.RAW_COPPER, 1), GrindingBallData.IDENTITY);
                     var recipe = helper.getLevel().recipeAccess().getRecipeFor(EIORecipeTypes.SAG_MILLING.get(), input, helper.getLevel()).orElseThrow();
-                    // TODO.
-//                    int expectedEnergy = energyToAdd - recipe.value().getBaseEnergyCost() * 2;
-//                    helper.assertEnergyStored(0, 0, 0, expectedEnergy);
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, recipe.value().getOperationTime(input),
+                        MachinesConfig.COMMON.ENERGY.SAG_MILL_USAGE.get(), 2);
                 })
                 .thenSucceed();
         });

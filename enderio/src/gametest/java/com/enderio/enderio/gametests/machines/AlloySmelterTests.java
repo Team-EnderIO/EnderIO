@@ -60,8 +60,8 @@ public class AlloySmelterTests {
 
                     // Ensure energy was consumed correctly
                     var recipe = AlloySmeltingRecipeManager.findRecipe(helper.getLevel().recipeAccess().recipeMap(), input, helper.getLevel()).orElseThrow();
-                    int baseCost = recipe.value().getOperationTime(input) * MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get();
-                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, baseCost, 1);
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, recipe.value().getOperationTime(input),
+                        MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get(), 1);
                 })
                 .thenSucceed();
         });
@@ -100,8 +100,8 @@ public class AlloySmelterTests {
                         ));
 
                     var recipe = AlloySmeltingRecipeManager.findRecipe(helper.getLevel().recipeAccess().recipeMap(), input, helper.getLevel()).orElseThrow();
-                    int baseCost = recipe.value().getOperationTime(input) * MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get();
-                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, baseCost, 1);
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, recipe.value().getOperationTime(input),
+                        MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get(), 1);
                 })
                 .thenSucceed();
         });

@@ -1,5 +1,6 @@
 package com.enderio.enderio.gametests.machines;
 
+import com.enderio.enderio.config.machines.MachinesConfig;
 import com.enderio.enderio.api.soul.Soul;
 import com.enderio.enderio.content.machines.soul_binder.SoulBindingRecipe;
 import com.enderio.enderio.content.tools.vials.SoulVialItem;
@@ -60,9 +61,8 @@ public class SoulBinderTests {
                 );
 
                 var recipe = helper.getLevel().recipeAccess().getRecipeFor(EIORecipeTypes.SOUL_BINDING.get(), input, helper.getLevel()).orElseThrow();
-                // TODO.
-//                int expectedEnergy = energyToAdd - recipe.value().energy();
-//                helper.assertEnergyStored(0, 0, 0, expectedEnergy);
+                helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, recipe.value().getOperationTime(input),
+                    MachinesConfig.COMMON.ENERGY.SOUL_BINDER_USAGE.get(), 1);
             })
             .thenSucceed());
     }
