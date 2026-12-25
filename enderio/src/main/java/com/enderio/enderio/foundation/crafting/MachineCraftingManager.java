@@ -143,6 +143,7 @@ public final class MachineCraftingManager<T extends Recipe<U>, U extends RecipeI
         }
 
         // Attempt to finish the recipe
+        randomSource.setSeed(randomSeed);
         if (context.tryCompleteCraft(currentRecipeHolder.value(), randomSource)) {
             clearRecipe();
 

@@ -2,6 +2,7 @@ package com.enderio.enderio.tests.foundation.crafting;
 
 import com.enderio.enderio.foundation.crafting.MachineCraftingContext;
 import com.enderio.enderio.foundation.crafting.MachineCraftingManager;
+import com.enderio.enderio.foundation.crafting.MachineCraftingState;
 import com.enderio.enderio.foundation.crafting.MachineCraftingStatus;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -9,6 +10,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ProblemReporter;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeManager;
@@ -28,7 +30,10 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 
 import static org.mockito.Mockito.*;
 
@@ -269,5 +274,81 @@ public class MachineCraftingManagerTests {
         Assertions.assertEquals(steakRecipe, manager.currentRecipe());
         Assertions.assertEquals(2 / 3f, manager.craftingProgress());
         Assertions.assertEquals(MachineCraftingStatus.ACTIVE, manager.status());
+    }
+
+    @Test
+    public void blockedOutput_RetriesWithSameRandom(MinecraftServer server) {
+        // Arrange.
+        when(context.recipeInput()).thenReturn(new SingleRecipeInput(new ItemStack(Items.BEEF)));
+        when(context.tryProgressCraft(any())).thenReturn(true);
+        when(context.getCraftingTicks(any())).thenReturn(1);
+        var rolls = recordRolls(false);
+
+        var manager = new MachineCraftingManager<>(RecipeType.SMELTING, context);
+
+        // Act.
+        for (int i = 0; i < 5; i++) {
+            manager.tick();
+        }
+
+        // Assert - otherwise chance based outputs re-roll until they fit.
+        Assertions.assertEquals(5, rolls.size());
+        Assertions.assertEquals(1, Set.copyOf(rolls).size(), "Every attempt at the same craft should use the same random values");
+    }
+
+    @Test
+    public void newCraft_UsesDifferentRandom(MinecraftServer server) {
+        // Arrange.
+        when(context.recipeInput()).thenReturn(new SingleRecipeInput(new ItemStack(Items.BEEF)));
+        when(context.tryProgressCraft(any())).thenReturn(true);
+        when(context.getCraftingTicks(any())).thenReturn(1);
+        var rolls = recordRolls(true);
+
+        var manager = new MachineCraftingManager<>(RecipeType.SMELTING, context);
+
+        // Act.
+        for (int i = 0; i < 5; i++) {
+            manager.tick();
+        }
+
+        // Assert.
+        Assertions.assertEquals(5, rolls.size());
+        Assertions.assertEquals(5, Set.copyOf(rolls).size(), "Every craft should use new random values");
+    }
+
+    @Test
+    public void loadedCraft_UsesSavedRandomSeed(MinecraftServer server) {
+        // Arrange.
+        var input = new SingleRecipeInput(new ItemStack(Items.BEEF));
+        var steakRecipe = server.getRecipeManager().getRecipeFor(RecipeType.SMELTING, input, level).get();
+
+        when(context.recipeInput()).thenReturn(input);
+        when(context.getCraftingTicks(any())).thenReturn(1);
+        var rolls = recordRolls(true);
+
+        var state = new MachineCraftingState(steakRecipe.id(), 1, 1234567890L);
+
+        // Act - load the same state into two separate machines.
+        for (int i = 0; i < 2; i++) {
+            var manager = new MachineCraftingManager<>(RecipeType.SMELTING, context);
+            manager.applyCraftingState(state);
+            manager.tick();
+        }
+
+        // Assert.
+        Assertions.assertEquals(2, rolls.size());
+        Assertions.assertEquals(rolls.get(0), rolls.get(1), "The saved random seed should decide the outcome of the craft");
+    }
+
+    /**
+     * Records the first random value seen by each attempt to complete a craft.
+     */
+    private List<Long> recordRolls(boolean canComplete) {
+        var rolls = new ArrayList<Long>();
+        when(context.tryCompleteCraft(any(), any())).thenAnswer(invocation -> {
+            rolls.add(invocation.getArgument(1, RandomSource.class).nextLong());
+            return canComplete;
+        });
+        return rolls;
     }
 }
