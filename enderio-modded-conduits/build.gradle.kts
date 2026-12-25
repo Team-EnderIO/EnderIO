@@ -94,7 +94,7 @@ dependencies {
         classifier("api")
     })
 
-    //runtimeOnly(libs.mekanism)
+    runtimeOnly(libs.mekanism)
 
     // Refined Storage
     compileOnly(libs.refinedStorage)

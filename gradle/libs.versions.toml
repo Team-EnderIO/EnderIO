@@ -1,11 +1,11 @@
 [versions]
 almostUnified = "1.21.1-1.0.0"
-jeiVersion = "32.4.0.8"
+jeiVersion = "32.5.0.18"
 ccTweaked = "1.120.3"
 jade = "26.4.2+neoforge"
 athena = "4.9.0"
 ae2 = { strictly = "[26.3.1-alpha,)", prefer = "26.3.1-alpha" }
-mekanism = { strictly = "[26.3-10.8.0.homebaked,)", prefer = "26.3-10.8.0.homebaked" }
+mekanism = { strictly = "[26.4.1-10.8.0.89,)", prefer = "26.4.1-10.8.0.89" }
 mekanismMod = { strictly = "[10.8.0,)", prefer = "10.8.0" } # workaround for Mek having MC version in the version specifier.
 refinedStorage = { strictly = "[3.0.2,)", prefer = "3.0.5" }
 laserio = "5648871"
@@ -21,10 +21,10 @@ jspecify = { group = "org.jspecify", name = "jspecify", version = "1.0.0"}
 jetbrainsAnnotations = { group = "org.jetbrains", name = "annotations", version = "23.0.0"}
 
 #almostUnified = { group = "com.almostreliable.mods", name = "almostunified-neoforge", version.ref = "almostUnified" }
-jeiCommonApi = { group = "mezz.jei", name = "jei-26.4-common-api", version.ref = "jeiVersion" }
-jeiNeoforgeApi = { group = "mezz.jei", name = "jei-26.4-neoforge-api", version.ref = "jeiVersion" }
-jeiCommon = { group = "mezz.jei", name = "jei-26.4-common", version.ref = "jeiVersion" }
-jeiNeoforge = { group = "mezz.jei", name = "jei-26.4-neoforge", version.ref = "jeiVersion" }
+jeiCommonApi = { group = "mezz.jei", name = "jei-26.4.1-common-api", version.ref = "jeiVersion" }
+jeiNeoforgeApi = { group = "mezz.jei", name = "jei-26.4.1-neoforge-api", version.ref = "jeiVersion" }
+jeiCommon = { group = "mezz.jei", name = "jei-26.4.1-common", version.ref = "jeiVersion" }
+jeiNeoforge = { group = "mezz.jei", name = "jei-26.4.1-neoforge", version.ref = "jeiVersion" }
 ccTweakedCoreApi = { group = "cc.tweaked", name = "cc-tweaked-26.3-core-api", version.ref = "ccTweaked" }
 ccTweakedForgeApi = { group = "cc.tweaked", name = "cc-tweaked-26.3-forge-api", version.ref = "ccTweaked" }
 ccTweakedForge = { group = "cc.tweaked", name = "cc-tweaked-26.3-forge", version.ref = "ccTweaked" }

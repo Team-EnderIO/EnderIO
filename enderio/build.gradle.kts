@@ -124,7 +124,7 @@ dependencies {
         classifier("api")
     })
 
-    //localRuntime(libs.mekanism)
+    localRuntime(libs.mekanism)
 
     //Laserio
 //    compileOnly(libs.laserio)

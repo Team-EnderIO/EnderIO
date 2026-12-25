@@ -25,6 +25,10 @@ public class ChemicalFilterSlot extends FilterSlot<ChemicalStack> {
 
     @Override
     public Optional<ChemicalStack> getResourceFrom(ItemStack itemStack) {
+        if (itemStack.isEmpty()) {
+            return Optional.empty();
+        }
+
         ResourceHandler<ChemicalResource> capability = ItemAccess.forStack(itemStack).getCapability(MekanismModule.Capabilities.Item.CHEMICAL);
         if (capability != null) {
             for (int i = 0; i < capability.size(); i++) {
