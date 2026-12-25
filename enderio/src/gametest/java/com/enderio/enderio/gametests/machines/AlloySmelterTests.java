@@ -1,5 +1,6 @@
 package com.enderio.enderio.gametests.machines;
 
+import com.enderio.enderio.config.machines.MachinesConfig;
 import com.enderio.enderio.content.machines.alloy.AlloySmelterMode;
 import com.enderio.enderio.content.machines.alloy.AlloySmeltingRecipe;
 import com.enderio.enderio.content.machines.alloy.AlloySmeltingRecipeManager;
@@ -59,8 +60,8 @@ public class AlloySmelterTests {
 
                     // Ensure energy was consumed correctly
                     var recipe = AlloySmeltingRecipeManager.findRecipe(helper.getLevel().recipeAccess().recipeMap(), input, helper.getLevel()).orElseThrow();
-                    int expectedEnergy = energyToAdd - Math.round(recipe.value().getOperationTime(input) / 16f) * 320;
-                    helper.assertEnergyStored(0, 0, 0, expectedEnergy);
+                    int baseCost = recipe.value().getOperationTime(input) * MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get();
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, baseCost, 1);
                 })
                 .thenSucceed();
         });
@@ -99,8 +100,8 @@ public class AlloySmelterTests {
                         ));
 
                     var recipe = AlloySmeltingRecipeManager.findRecipe(helper.getLevel().recipeAccess().recipeMap(), input, helper.getLevel()).orElseThrow();
-                    int expectedEnergy = energyToAdd - Math.round(recipe.value().getOperationTime(input) / 16f) * 320;
-                    helper.assertEnergyStored(0, 0, 0, expectedEnergy);
+                    int baseCost = recipe.value().getOperationTime(input) * MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get();
+                    helper.assertCraftingEnergyUsed(0, 0, 0, energyToAdd, baseCost, 1);
                 })
                 .thenSucceed();
         });

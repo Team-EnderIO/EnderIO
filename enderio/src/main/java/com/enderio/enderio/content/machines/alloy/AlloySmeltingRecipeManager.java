@@ -86,8 +86,10 @@ public final class AlloySmeltingRecipeManager {
     }
 
     public static AlloySmeltingRecipe createWrapper(SmeltingRecipe recipe) {
-        return new WrappedAlloySmeltingRecipe(recipe, Math.round(
-            MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_VANILLA_ITEM_ENERGY.get() / 20f));
+        // Convert the set energy cost back into an operation time.
+        // TODO: Do we change how this is configured?
+        int operationTime = MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_VANILLA_ITEM_ENERGY.get() / MachinesConfig.COMMON.ENERGY.ALLOY_SMELTER_USAGE.get();
+        return new WrappedAlloySmeltingRecipe(recipe, operationTime);
     }
 
     @SubscribeEvent

@@ -5,6 +5,7 @@ import com.enderio.core.common.storage.ResourceStorage;
 import com.enderio.core.common.storage.slot.ResourceSlotId;
 import com.enderio.enderio.api.io.IOConfigurable;
 import com.enderio.enderio.foundation.energy.MachineEnergyHandler;
+import com.enderio.enderio.foundation.block.entity.PoweredMachineBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestInfo;
@@ -424,5 +425,21 @@ public class EnderGameTestHelper extends ExtendedGameTestHelper {
         }
 
         return energyHandler.getAmountAsInt();
+    }
+
+    /**
+     * Assert that a machine used exactly the right amount of energy for a number of identical crafts.
+     * The installed capacitor scales the energy used per tick, and shortens the craft to match.
+     * As a craft lasts a whole number of ticks, its total cost depends on the capacitor too.
+     *
+     * @param operationTime the operation time of the recipe, in ticks at the base usage.
+     * @param baseUsage     the energy usage of the machine per tick, before capacitor scaling.
+     */
+    public void assertCraftingEnergyUsed(int x, int y, int z, int startingEnergy, int operationTime, int baseUsage, int crafts) {
+        int scaledUsage = getBlockEntity(x, y, z, PoweredMachineBlockEntity.class).getMaxEnergyUse();
+        // Even the fastest craft takes a tick, otherwise it would be free.
+        int craftingTicks = Math.max(1, Math.round(operationTime * (baseUsage / (float) scaledUsage)));
+
+        assertEnergyStored(x, y, z, startingEnergy - craftingTicks * scaledUsage * crafts);
     }
 }
