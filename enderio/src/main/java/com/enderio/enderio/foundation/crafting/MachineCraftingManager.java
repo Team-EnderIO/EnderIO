@@ -130,6 +130,8 @@ public final class MachineCraftingManager<T extends Recipe<U>, U extends RecipeI
             return;
         }
 
+        updateTotalCraftingTicks();
+
         // If we're not done yet, attempt to make progress
         if (craftingTicks < totalCraftingTicks) {
             if (context.tryProgressCraft(currentRecipeHolder.value())) {
@@ -177,6 +179,23 @@ public final class MachineCraftingManager<T extends Recipe<U>, U extends RecipeI
             setRecipe(newRecipe);
             this.randomSeed = RandomSupport.generateUniqueSeed();
         });
+    }
+
+    /**
+     * The length of a craft can change part way through, for example if the capacitor is swapped.
+     * Keeps the same proportion of the craft complete, rounding down so that swapping never gains progress.
+     */
+    private void updateTotalCraftingTicks() {
+        int newTotal = context.getCraftingTicks(currentRecipeHolder);
+        if (newTotal == totalCraftingTicks) {
+            return;
+        }
+
+        if (totalCraftingTicks > 0) {
+            craftingTicks = (int) ((long) craftingTicks * newTotal / totalCraftingTicks);
+        }
+
+        totalCraftingTicks = newTotal;
     }
 
     private void setRecipe(RecipeHolder<T> recipe) {
