@@ -6,6 +6,7 @@ import com.enderio.enderio.api.components.GrindingBallData;
 import com.enderio.enderio.compat.jei.JEILang;
 import com.enderio.enderio.compat.jei.JEIUtils;
 import com.enderio.enderio.compat.jei_machines_to_merge.util.MachineRecipeCategory;
+import com.enderio.enderio.content.machines.sag_mill.SagMillBlockEntity;
 import com.enderio.enderio.content.machines.MachinesLang;
 import com.enderio.enderio.content.machines.sag_mill.SagMillingRecipe;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
@@ -169,8 +170,6 @@ public class SagMillCategory extends MachineRecipeCategory<RecipeHolder<SagMilli
             data = GrindingBallData.IDENTITY;
         }
 
-//        return TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT, NumberFormat.getIntegerInstance(Locale.ENGLISH)
-//                .format(recipe.value().getEnergyCost(data)));
-        return Component.literal("TODO");
+        return getEnergyString(recipe.value().getOperationTime(data), SagMillBlockEntity.USAGE.base().get());
     }
 }

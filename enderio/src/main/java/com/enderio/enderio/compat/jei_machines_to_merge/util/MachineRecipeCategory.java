@@ -1,12 +1,10 @@
 package com.enderio.enderio.compat.jei_machines_to_merge.util;
 
 import com.enderio.core.common.util.TooltipUtil;
-import com.enderio.enderio.foundation.MachineRecipe;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.crafting.RecipeHolder;
 import org.jspecify.annotations.Nullable;
 
 import java.text.NumberFormat;
@@ -28,15 +26,12 @@ public abstract class MachineRecipeCategory<T> implements IRecipeCategory<T> {
         return cost < 40 && cost <= player.experienceLevel;
     }
 
-    protected static <T extends MachineRecipe<?>> Component getBasicEnergyString(RecipeHolder<T> recipe) {
-//        return TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT,
-//                NumberFormat.getIntegerInstance(Locale.ENGLISH).format(recipe.value().getBaseEnergyCost()));
-        return Component.literal("TODO");
-    }
-
-    protected static <T extends MachineRecipe<?>> Component getBasicEnergyString(T recipe) {
-//        return TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT,
-//                NumberFormat.getIntegerInstance(ocale.ENGLISH).format(recipe.getBaseEnergyCost()));
-        return Component.literal("TODO");
+    /**
+     * @param operationTime the operation time of the recipe, in ticks at the base usage.
+     * @param baseUsage     the energy usage of the machine per tick, before capacitor scaling.
+     */
+    protected static Component getEnergyString(int operationTime, int baseUsage) {
+        return TooltipUtil.withArgs(EIOCommonLang.ENERGY_AMOUNT,
+                NumberFormat.getIntegerInstance(Locale.ENGLISH).format((long) operationTime * baseUsage));
     }
 }

@@ -7,6 +7,7 @@ import com.enderio.enderio.compat.jei.JEILang;
 import com.enderio.enderio.compat.jei.JEIUtils;
 import com.enderio.enderio.compat.jei_machines_to_merge.util.MachineRecipeCategory;
 import com.enderio.enderio.compat.jei_machines_to_merge.util.RecipeUtil;
+import com.enderio.enderio.content.machines.alloy.AlloySmelterBlockEntity;
 import com.enderio.enderio.content.machines.alloy.AlloySmeltingRecipe;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
 import com.enderio.enderio.init.EIOBlocks;
@@ -111,13 +112,13 @@ public class AlloySmeltingCategory extends MachineRecipeCategory<RecipeHolder<Al
         background.draw(guiGraphics);
         animatedFlame.draw(guiGraphics, 3, 29);
         animatedFlame.draw(guiGraphics, 51, 29);
-        guiGraphics.text(Minecraft.getInstance().font, getBasicEnergyString(recipe), 60, 50, 0xff808080, false);
+        guiGraphics.text(Minecraft.getInstance().font, getEnergyString(recipe.value().operationTime(), AlloySmelterBlockEntity.USAGE.base().get()), 60, 50, 0xff808080, false);
     }
 
     @Override
     public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<AlloySmeltingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         Minecraft mc = Minecraft.getInstance();
-        if (mouseX > 60 && mouseY > 50 && mouseX < 60 + mc.font.width(getBasicEnergyString(recipe))
+        if (mouseX > 60 && mouseY > 50 && mouseX < 60 + mc.font.width(getEnergyString(recipe.value().operationTime(), AlloySmelterBlockEntity.USAGE.base().get()))
             && mouseY < 50 + mc.font.lineHeight) {
             tooltip.add(EIOCommonLang.TOOLTIP_ENERGY_EQUIVALENCE);
         }

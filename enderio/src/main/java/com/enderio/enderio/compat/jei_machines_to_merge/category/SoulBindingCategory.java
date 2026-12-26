@@ -7,6 +7,7 @@ import com.enderio.enderio.compat.jei.JEILang;
 import com.enderio.enderio.compat.jei.JEIUtils;
 import com.enderio.enderio.compat.jei_machines_to_merge.util.MachineRecipeCategory;
 import com.enderio.enderio.compat.jei_machines_to_merge.util.RecipeUtil;
+import com.enderio.enderio.content.machines.soul_binder.SoulBinderBlockEntity;
 import com.enderio.enderio.content.machines.soul_binder.SoulBindingRecipe;
 import com.enderio.enderio.content.tools.vials.SoulVialItem;
 import com.enderio.enderio.foundation.lang.EIOCommonLang;
@@ -153,13 +154,13 @@ public class SoulBindingCategory extends MachineRecipeCategory<RecipeHolder<Soul
         int mainColor = playerHasEnoughLevels(player, cost) ? 0xFF80FF20 : 0xFFFF6060;
         guiGraphics.text(minecraft.font, text, 5, 24, mainColor);
 
-        guiGraphics.text(Minecraft.getInstance().font, getBasicEnergyString(recipe), 5, 34, 0xff808080, false);
+        guiGraphics.text(Minecraft.getInstance().font, getEnergyString(recipe.value().operationTime(), SoulBinderBlockEntity.USAGE.base().get()), 5, 34, 0xff808080, false);
     }
 
     @Override
     public void getTooltip(ITooltipBuilder tooltip, RecipeHolder<SoulBindingRecipe> recipe, IRecipeSlotsView recipeSlotsView, double mouseX, double mouseY) {
         Minecraft mc = Minecraft.getInstance();
-        if (mouseX > 5 && mouseY > 34 && mouseX < 5 + mc.font.width(getBasicEnergyString(recipe))
+        if (mouseX > 5 && mouseY > 34 && mouseX < 5 + mc.font.width(getEnergyString(recipe.value().operationTime(), SoulBinderBlockEntity.USAGE.base().get()))
             && mouseY < 34 + mc.font.lineHeight) {
             tooltip.add(EIOCommonLang.TOOLTIP_ENERGY_EQUIVALENCE);
         }
