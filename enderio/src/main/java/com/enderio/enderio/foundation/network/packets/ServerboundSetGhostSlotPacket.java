@@ -1,6 +1,7 @@
 package com.enderio.enderio.foundation.network.packets;
 
 import com.enderio.enderio.EnderIO;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -14,7 +15,8 @@ public record ServerboundSetGhostSlotPacket(int containerId, int slotIndex, Item
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundSetGhostSlotPacket> STREAM_CODEC = StreamCodec.composite(
         ByteBufCodecs.INT, ServerboundSetGhostSlotPacket::containerId, ByteBufCodecs.INT, ServerboundSetGhostSlotPacket::slotIndex,
-        ItemStack.STREAM_CODEC, ServerboundSetGhostSlotPacket::itemStack, ServerboundSetGhostSlotPacket::new);
+        ByteBufCodecs.fromCodec(ItemStack.CODEC, () -> new NbtAccounter(2097152L, 128)), ServerboundSetGhostSlotPacket::itemStack, //This ensures that the data send to the server is limited
+        ServerboundSetGhostSlotPacket::new);
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
