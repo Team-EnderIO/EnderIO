@@ -16,8 +16,8 @@ public record ServerboundUpdateCrafterTemplatePacket(List<ItemStack> recipeInput
 
     public static final Type<ServerboundUpdateCrafterTemplatePacket> TYPE = new Type<>(EnderIO.rl("update_crafter_template"));
 
-    public static final StreamCodec<ByteBuf, ServerboundUpdateCrafterTemplatePacket> STREAM_CODEC =
-        ByteBufCodecs.fromCodec(ItemStack.OPTIONAL_CODEC, () -> new NbtAccounter(2097152L, 128)).apply(ByteBufCodecs.list())
+    public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundUpdateCrafterTemplatePacket> STREAM_CODEC =
+        ByteBufCodecs.fromCodecWithRegistries(ItemStack.OPTIONAL_CODEC, () -> new NbtAccounter(2097152L, 128)).apply(ByteBufCodecs.list())
             .map(ServerboundUpdateCrafterTemplatePacket::new, ServerboundUpdateCrafterTemplatePacket::recipeInputs); //This ensures that the data send to the server is limited
 
     @Override
