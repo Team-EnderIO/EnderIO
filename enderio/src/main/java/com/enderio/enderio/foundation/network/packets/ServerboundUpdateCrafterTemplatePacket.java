@@ -1,6 +1,9 @@
 package com.enderio.enderio.foundation.network.packets;
 
 import com.enderio.enderio.EnderIO;
+import io.netty.buffer.ByteBuf;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -14,8 +17,8 @@ public record ServerboundUpdateCrafterTemplatePacket(List<ItemStack> recipeInput
     public static final Type<ServerboundUpdateCrafterTemplatePacket> TYPE = new Type<>(EnderIO.rl("update_crafter_template"));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ServerboundUpdateCrafterTemplatePacket> STREAM_CODEC =
-        ItemStack.OPTIONAL_STREAM_CODEC.apply(ByteBufCodecs.list())
-            .map(ServerboundUpdateCrafterTemplatePacket::new, ServerboundUpdateCrafterTemplatePacket::recipeInputs);
+        ByteBufCodecs.fromCodecWithRegistries(ItemStack.OPTIONAL_CODEC, () -> new NbtAccounter(2097152L, 128)).apply(ByteBufCodecs.list())
+            .map(ServerboundUpdateCrafterTemplatePacket::new, ServerboundUpdateCrafterTemplatePacket::recipeInputs); //This ensures that the data send to the server is limited
 
     @Override
     public Type<? extends CustomPacketPayload> type() {
