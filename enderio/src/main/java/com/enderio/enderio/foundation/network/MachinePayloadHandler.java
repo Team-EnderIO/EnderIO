@@ -16,6 +16,7 @@ import com.enderio.enderio.foundation.souldata.EngineSoul;
 import com.enderio.enderio.foundation.souldata.FarmSoul;
 import com.enderio.enderio.foundation.souldata.SolarSoul;
 import com.enderio.enderio.foundation.souldata.SpawnerSoul;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
@@ -111,7 +112,8 @@ public class MachinePayloadHandler {
 
         public void handleTransferItems(ServerboundTransferItemsPacket packet, IPayloadContext context) {
             context.enqueueWork(() -> {
-                AbstractContainerMenu menu = context.player().containerMenu;
+                Player player = context.player();
+                AbstractContainerMenu menu = player.containerMenu;
                 for (int i = packet.endslot(); i < menu.slots.size(); i++) {
                     for (int j = packet.startslot(); j < packet.endslot(); j++) {
                         int relative = j - packet.startslot();
@@ -119,6 +121,10 @@ public class MachinePayloadHandler {
                         Slot invSlot = menu.getSlot(i);
 
                         if (recipeSlot.getItem().isEmpty()) {
+                            continue;
+                        }
+
+                        if (!invSlot.mayPickup(player)) { //ignore slots that can not be taken from
                             continue;
                         }
 
@@ -132,15 +138,26 @@ public class MachinePayloadHandler {
                                     break;
                                 }
 
-                                recipeSlot.set(invSlot.getItem().copyWithCount(actual +  recipeSlot.getItem().getCount()));
-                                invSlot.getItem().shrink(actual);
+                                var invItem = invSlot.safeTake(actual, Integer.MAX_VALUE, player); //Try to take the item
+                                if (invItem.isEmpty()) {
+                                    break;
+                                }
+                                actual = Math.min(invItem.getCount(), toTransfer); //update the count
+
+                                var result = recipeSlot.safeInsert(invItem.copyWithCount(actual)); //Insert the item
+                                actual -= result.getCount(); //update the count again
+                                invSlot.safeInsert(result); //return the leftover items
 
                                 if (actual == toTransfer) {
                                     break;
                                 }
                             } else if (recipeSlot.getItem().isEmpty()) {
-                                recipeSlot.set(invSlot.getItem().copyWithCount(1));
-                                invSlot.getItem().shrink(1);
+                                var invItem = invSlot.safeTake(1, Integer.MAX_VALUE, player);  //Try to take the item
+                                if (invItem.isEmpty()) {
+                                    break;
+                                }
+                                var result = recipeSlot.safeInsert(invItem.copyWithCount(1)); //Insert the item
+                                invSlot.safeInsert(result); //return the leftover items
                                 break;
                             }
                         }
