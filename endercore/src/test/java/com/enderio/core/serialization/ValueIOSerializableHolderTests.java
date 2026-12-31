@@ -102,4 +102,13 @@ public class ValueIOSerializableHolderTests {
         Assertions.assertEquals(itemStackStorage.getResource(0), decodedHolder.get().getResource(0));
         Assertions.assertEquals(itemStackStorage.getAmountAsInt(0), decodedHolder.get().getAmountAsInt(0));
     }
+
+    @Test
+    public void holder_encodeNullReturnsErrorWithoutNpe(MinecraftServer server) {
+        var codec = ValueIOSerializableHolder.<ItemStacksResourceHandler>codec();
+        var ops = server.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+
+        var encoded = codec.encode(null, ops, ops.empty());
+        Assertions.assertTrue(encoded.isError());
+    }
 }
