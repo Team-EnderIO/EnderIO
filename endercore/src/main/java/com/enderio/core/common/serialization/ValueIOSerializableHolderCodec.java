@@ -17,7 +17,9 @@ class ValueIOSerializableHolderCodec<A extends ValueIOSerializable> implements C
     @Override
     public <T> DataResult<T> encode(ValueIOSerializableHolder<A> input, DynamicOps<T> ops, T prefix) {
         DataResult<CompoundTag> tag;
-        if (input.unpacked != null) {
+        if (input == null) {
+            tag = DataResult.error(() -> "Unable to encode, input is null.");
+        } else if (input.unpacked != null) {
             tag = input.toCompound(ops);
         } else if (input.serialized != null) {
             tag = DataResult.success(input.serialized);

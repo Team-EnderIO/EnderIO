@@ -25,13 +25,16 @@ import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.util.Optional;
 import java.util.Set;
 
 public final class MEConduitNodeData implements NodeData, IInWorldGridNodeHost {
 
     public static final MapCodec<MEConduitNodeData> CODEC = RecordCodecBuilder.mapCodec(inst -> inst
-        .group(ValueIOSerializableHolder.<IManagedGridNode>codec().fieldOf("main_node").forGetter(data -> data.mainNodeHolder))
-        .apply(inst, MEConduitNodeData::new));
+        .group(ValueIOSerializableHolder.<IManagedGridNode>codec()
+            .optionalFieldOf("main_node")
+            .forGetter(data -> Optional.ofNullable(data.mainNodeHolder)))
+        .apply(inst, mainNodeHolder -> new MEConduitNodeData(mainNodeHolder.orElse(null))));
 
     public static final NodeDataType<MEConduitNodeData> TYPE = new NodeDataType<>(CODEC, MEConduitNodeData::new);
 
@@ -47,7 +50,7 @@ public final class MEConduitNodeData implements NodeData, IInWorldGridNodeHost {
     public MEConduitNodeData() {
     }
 
-    private MEConduitNodeData(ValueIOSerializableHolder<IManagedGridNode> mainNodeHolder) {
+    private MEConduitNodeData(@Nullable ValueIOSerializableHolder<IManagedGridNode> mainNodeHolder) {
         this.mainNodeHolder = mainNodeHolder;
     }
 
@@ -103,11 +106,14 @@ public final class MEConduitNodeData implements NodeData, IInWorldGridNodeHost {
             mainNodeHolder.get().setOwningPlayer(player);
         }
 
-        GridHelper.onFirstTick(level.getBlockEntity(pos), _ -> {
-            if (!mainNodeHolder.get().isReady()) {
-                mainNodeHolder.get().create(level, pos);
-            }
-        });
+        var blockEntity = level.getBlockEntity(pos);
+        if (blockEntity != null) {
+            GridHelper.onFirstTick(blockEntity, _ -> {
+                if (isMainNodeInitialized() && !mainNodeHolder.get().isReady()) {
+                    mainNodeHolder.get().create(level, pos);
+                }
+            });
+        }
     }
 
     public void destroy(Level level, BlockPos pos) {

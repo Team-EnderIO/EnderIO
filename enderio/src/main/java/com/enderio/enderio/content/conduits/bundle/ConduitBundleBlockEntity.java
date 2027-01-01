@@ -79,6 +79,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -139,6 +140,9 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
 
     // TODO: Temporary fix for GH-1140
     private boolean isLoading = false;
+
+    // Tracks server-side conduits whose onCreated callback has already fired for this block entity.
+    private final Set<Holder<Conduit<?, ?>>> createdConduits = new HashSet<>();
 
     public ConduitBundleBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(EIOBlockEntities.CONDUIT.get(), worldPosition, blockState);
@@ -204,9 +208,9 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
         updateNeighborRedstone();
 
         if (level != null && !level.isClientSide()) {
-            // Fire on-created events
+            // Fire on-created events for conduits that haven't been created yet (e.g. loaded from disk)
             for (var conduit : conduits) {
-                conduit.value().onCreated(conduitNodes.get(conduit), level, getBlockPos(), null);
+                notifyConduitCreated(conduit, conduitNodes.get(conduit), null);
 
                 // For any side that has connected as loaded, query canConnectToBlock once. This will establish any relevant capability caches
                 // TODO: Maybe we *should* just tryConnectTo any blocks on load (in case of datapack change, mod update etc.)
@@ -572,6 +576,7 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
 
             if (!level.isClientSide()) {
                 ConduitNodeImpl oldNode = conduitNodes.remove(replacementCandidate.get());
+                createdConduits.remove(replacementCandidate.get());
 
                 ConduitNodeImpl newNode;
                 if (oldNode != null) {
@@ -585,7 +590,7 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
                 }
 
                 setNode(conduit, newNode);
-                conduit.value().onCreated(newNode, level, getBlockPos(), player);
+                notifyConduitCreated(conduit, newNode, player);
             }
 
             result = new AddConduitResult.Upgrade(replacementCandidate.get());
@@ -620,12 +625,10 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
                 // Add the node
                 setNode(conduit, node);
 
-                // NeoForge contains a patch that calls onLoad after the conduit has been placed
-                // if it's the first one, so onCreated would be called twice. it's easier to
-                // detect here
-                if (conduits.size() != 1) {
-                    conduit.value().onCreated(node, level, getBlockPos(), player);
-                }
+                // Fire onCreated immediately; onLoad skips conduits already tracked in createdConduits
+                // so newly placed bundles don't fire onCreated twice while already-loaded (e.g. facade-only)
+                // bundles still initialize their new conduits.
+                notifyConduitCreated(conduit, node, player);
             }
 
             result = new AddConduitResult.Insert();
@@ -685,6 +688,7 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
         if (!level.isClientSide()) {
             var node = getConduitNode(conduit);
             conduit.value().onRemoved(node, level, getBlockPos());
+            createdConduits.remove(conduit);
             node.detach();
 
             // Remove from the graph.
@@ -796,6 +800,13 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
 
         // Attach to the node to provide connection data and inventory.
         loadedNode.attach(this);
+    }
+
+    @UseOnly(LogicalSide.SERVER)
+    private void notifyConduitCreated(Holder<Conduit<?, ?>> conduit, @Nullable ConduitNodeImpl node, @Nullable Player player) {
+        if (level != null && node != null && createdConduits.add(conduit)) {
+            conduit.value().onCreated(node, level, getBlockPos(), player);
+        }
     }
 
     // endregion
@@ -1268,6 +1279,8 @@ public final class ConduitBundleBlockEntity extends EnderBlockEntity
                 node.detach();
                 savedData.returnNode(conduit, this.worldPosition, node);
             }
+
+            createdConduits.clear();
         } else {
             ResourceKey<Level> dimension = level.dimension();
             getChunkFacadesForDimension(dimension).remove(SectionPos.asLong(worldPosition));
