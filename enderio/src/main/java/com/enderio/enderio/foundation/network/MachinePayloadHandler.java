@@ -1,13 +1,17 @@
 package com.enderio.enderio.foundation.network;
 
+import com.enderio.enderio.api.armory.upgrades.DarkSteelUpgrade;
 import com.enderio.enderio.api.io.IOConfigurable;
+import com.enderio.enderio.content.armory.ItemDarkSteelUpgrades;
+import com.enderio.enderio.content.armory.items.DarkSteelUpgradeItem;
+import com.enderio.enderio.content.armory.workbench.DarkSteelSmithingTableMenu;
 import com.enderio.enderio.content.enderface.EnderfaceBlockEntity;
 import com.enderio.enderio.content.storage.crafter.CrafterMenu;
-import com.enderio.enderio.foundation.block.entity.MachineBlockEntity;
 import com.enderio.enderio.foundation.network.packets.ClientboundFarmStationSoulPacket;
 import com.enderio.enderio.foundation.network.packets.ClientboundPoweredSpawnerSoulPacket;
 import com.enderio.enderio.foundation.network.packets.ClientboundSolarSoulPacket;
 import com.enderio.enderio.foundation.network.packets.ClientboundSoulEngineSoulPacket;
+import com.enderio.enderio.foundation.network.packets.ServerBoundRemoveUpgradePacket;
 import com.enderio.enderio.foundation.network.packets.ServerboundCycleIOConfigPacket;
 import com.enderio.enderio.foundation.network.packets.ServerboundEnderfaceInteractPacket;
 import com.enderio.enderio.foundation.network.packets.ServerboundTransferItemsPacket;
@@ -16,11 +20,16 @@ import com.enderio.enderio.foundation.souldata.EngineSoul;
 import com.enderio.enderio.foundation.souldata.FarmSoul;
 import com.enderio.enderio.foundation.souldata.SolarSoul;
 import com.enderio.enderio.foundation.souldata.SpawnerSoul;
+import com.enderio.enderio.init.EIODataComponents;
+import net.minecraft.core.Holder;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class MachinePayloadHandler {
     public static class Client {
@@ -123,6 +132,20 @@ public class MachinePayloadHandler {
                         }
                     }
                 }
+            });
+        }
+
+        public void handleRemoveUpgrade(ServerBoundRemoveUpgradePacket packet, IPayloadContext context) {
+            context.enqueueWork(() -> {
+               if (context.player().containerMenu instanceof DarkSteelSmithingTableMenu menu) {
+                   ItemStack tool = menu.getSlot(0).getItem();
+                   var upgrades = tool.get(EIODataComponents.DARK_STEEL_UPGRADES);
+                   if (upgrades != null) {
+                       if (upgrades.upgrades().contains(packet.upgrade())) {
+                           menu.getSlot(3).set(DarkSteelUpgradeItem.getStackFor(packet.upgrade()));
+                       }
+                   }
+               }
             });
         }
     }

@@ -2,6 +2,7 @@ package com.enderio.enderio.init;
 
 import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.api.soul.Soul;
+import com.enderio.enderio.content.armory.workbench.DarkSteelSmithingTableBlock;
 import com.enderio.enderio.content.cold_fire.ColdFireBlock;
 import com.enderio.enderio.content.conduits.bundle.ConduitBundleBlock;
 import com.enderio.enderio.content.enchanter.EnchanterBlock;
@@ -504,6 +505,10 @@ public class EIOBlocks {
 
     public static final DeferredBlock<MachineBlock<WeatherObeliskBlockEntity>> WEATHER_OBELISK =
         obelisk("weather_obelisk", () -> EIOBlockEntities.WEATHER_OBELISK::get);
+
+    public static final DeferredBlock<DarkSteelSmithingTableBlock> DARK_STEEL_SMITHING_TABLE = registerWithItem("dark_steel_smithing_table",
+        DarkSteelSmithingTableBlock::new,
+        BlockBehaviour.Properties.of().strength(2.5f, 8));
 
     // Items that need capabilities (exposed as DeferredItems)
     public static final DeferredItem<FluidTankBlockItem> FLUID_TANK_ITEM = ITEMS.register("fluid_tank",

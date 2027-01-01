@@ -1,6 +1,7 @@
 package com.enderio.enderio.client;
 
 import com.enderio.enderio.client.content.armory.ClientSocketedCapacitorTooltip;
+import com.enderio.enderio.client.content.armory.DarkSteelSmithingTableScreen;
 import com.enderio.enderio.client.content.armory.SocketedCapacitorTooltip;
 import com.enderio.enderio.client.foundation.tooltip.ClientEnergyBarTooltip;
 import com.enderio.enderio.client.foundation.tooltip.EnergyBarTooltip;
@@ -255,6 +256,7 @@ public class EnderIOClient {
         event.register(EIOMenus.COORDINATE.get(), CoordinateMenuScreen::new);
         event.register(EIOMenus.CONDUIT_MENU.get(), ConduitScreen::new);
         event.register(EIOMenus.ENCHANTER.get(), EnchanterScreen::new);
+        event.register(EIOMenus.DARK_STEEL_SMITHING_TABLE.get(), DarkSteelSmithingTableScreen::new);
     }
 
     @SubscribeEvent

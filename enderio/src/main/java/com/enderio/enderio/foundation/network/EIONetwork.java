@@ -11,6 +11,7 @@ import com.enderio.enderio.foundation.network.packets.ClientboundSoulEngineSoulP
 import com.enderio.enderio.foundation.network.packets.ClientboundSyncTravelDataPacket;
 import com.enderio.enderio.foundation.network.packets.ClientboundTravelTargetRemovedPacket;
 import com.enderio.enderio.foundation.network.packets.ClientboundTravelTargetUpdatedPacket;
+import com.enderio.enderio.foundation.network.packets.ServerBoundRemoveUpgradePacket;
 import com.enderio.enderio.foundation.network.packets.ServerboundCountFilterPacket;
 import com.enderio.enderio.foundation.network.packets.ServerboundCycleIOConfigPacket;
 import com.enderio.enderio.foundation.network.packets.ServerboundDoubleChannelPacket;
@@ -142,6 +143,9 @@ public class EIONetwork {
 
         registrar.playToServer(ServerboundTransferItemsPacket.TYPE, ServerboundTransferItemsPacket.STREAM_CODEC,
             MachinePayloadHandler.Server.getInstance()::handleTransferItems);
+
+        registrar.playToServer(ServerBoundRemoveUpgradePacket.TYPE, ServerBoundRemoveUpgradePacket.STREAM_CODEC,
+            MachinePayloadHandler.Server.getInstance()::handleRemoveUpgrade);
     }
 
 }

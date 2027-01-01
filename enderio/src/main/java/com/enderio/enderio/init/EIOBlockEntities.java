@@ -3,6 +3,7 @@ package com.enderio.enderio.init;
 import com.enderio.core.common.registries.BlockEntityTypeDeferredRegister;
 import com.enderio.enderio.EnderIO;
 import com.enderio.enderio.api.EnderIOCapabilities;
+import com.enderio.enderio.content.armory.workbench.DarkSteelSmithingTableBlockEntity;
 import com.enderio.enderio.content.conduits.bundle.ConduitBundleBlockEntity;
 import com.enderio.enderio.content.dev_tools.CreativePowerBlockEntity;
 import com.enderio.enderio.content.enchanter.EnchanterBlockEntity;
@@ -324,6 +325,9 @@ public class EIOBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EnderSkullBlockEntity>> ENDER_SKULL = BLOCK_ENTITY_TYPES.register("ender_skull",
         EnderSkullBlockEntity::new, EIOBlocks.WALL_ENDERMAN_HEAD::get, EIOBlocks.ENDERMAN_HEAD::get);
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<DarkSteelSmithingTableBlockEntity>> DARK_STEEL_SMITHING_TABLE = BLOCK_ENTITY_TYPES
+        .register("dark_steel_smithing_table", DarkSteelSmithingTableBlockEntity::new, EIOBlocks.DARK_STEEL_SMITHING_TABLE::get);
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITY_TYPES.register(eventBus);

@@ -2,6 +2,7 @@ package com.enderio.enderio.init;
 
 import com.enderio.core.common.registries.MenuDeferredRegister;
 import com.enderio.enderio.EnderIO;
+import com.enderio.enderio.content.armory.workbench.DarkSteelSmithingTableMenu;
 import com.enderio.enderio.content.conduits.menu.ConduitMenu;
 import com.enderio.enderio.content.enchanter.EnchanterMenu;
 import com.enderio.enderio.content.filters.fluid.EnderFluidFilterItem;
@@ -158,6 +159,9 @@ public class EIOMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<ConduitMenu>> CONDUIT_MENU = MENUS.register("conduit", ConduitMenu::new);
 
     public static final DeferredHolder<MenuType<?>, MenuType<EnchanterMenu>> ENCHANTER = MENUS.register("enchanter", EnchanterMenu::new);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<DarkSteelSmithingTableMenu>> DARK_STEEL_SMITHING_TABLE = MENUS.register(
+        "dark_steel_smithing_table", DarkSteelSmithingTableMenu::new);
 
     public static void register(IEventBus eventBus) {
         MENUS.register(eventBus);
