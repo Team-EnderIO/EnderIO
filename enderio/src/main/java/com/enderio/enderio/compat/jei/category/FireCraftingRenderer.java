@@ -146,7 +146,7 @@ public class FireCraftingRenderer extends PictureInPictureRenderer<FireCraftingR
                 float u = UVPair.unpackU(packedUv);
                 float v = UVPair.unpackV(packedUv);
                 // Neo: apply baked normals from the quad
-                applyBakedNormals(normal, quad.bakedNormals(), vertex, pose.normal());
+                applyBakedNormals(normal, quad.bakedNormals(), vertex, pose);
                 this.addVertex(pos.x(), pos.y(), pos.z(), vertexColor, u, v, instance.overlayCoords(), light, normal.x(), normal.y(), normal.z());
             }
         }
